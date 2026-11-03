@@ -576,14 +576,60 @@ def compile_layout(spec: Dict[str, Any], margin: float = 40.0) -> Dict[str, Any]
 _LABEL_TYPES = {"text", "callout"}
 
 
+_BACKGROUND_ROLES = {"background", "backdrop", "decor", "decoration"}
+
+
+def _is_background_shape(el: Dict[str, Any], canvas_w: float, canvas_h: float) -> bool:
+    """True for full-canvas backdrop/decorative fills that must not trigger parking.
+
+    A background box covers the whole frame, so every label "overlaps" it and
+    parking against its right edge pushes labels off-canvas. An element is
+    background when explicitly marked (``background: true``, or ``role``/``layer``
+    naming the background), or when it is a filled area (box/ellipse/circle)
+    covering most of both canvas dimensions.
+    """
+    if el.get("background") is True:
+        return True
+    if str(el.get("role", "")).lower() in _BACKGROUND_ROLES:
+        return True
+    if str(el.get("layer", "")).lower() in _BACKGROUND_ROLES:
+        return True
+    if el.get("type") not in ("box", "ellipse", "circle"):
+        return False
+    bbox = _element_bbox(el)
+    if bbox is None:
+        return False
+    covers_w = (bbox[2] - bbox[0]) >= 0.75 * canvas_w
+    covers_h = (bbox[3] - bbox[1]) >= 0.75 * canvas_h
+    return covers_w and covers_h
+
+
 def _park_labels(spec: Dict[str, Any], gutter: float = 12.0) -> None:
-    """Move free text/callout labels out of overlapping shape AABBs (in place)."""
+    """Move free text/callout labels out of overlapping shape AABBs (in place).
+
+    Background/decorative shapes are excluded from collision detection, and
+    parking never moves a label outside the canvas bounds: if the right side of
+    the hit shape does not fit, the left side is tried; if neither fits, the
+    label keeps the builder's placement (the canvas will grow around it).
+    """
     elements = spec.get("elements") or []
-    shapes = [el for el in elements if el.get("type") not in _LABEL_TYPES]
+    canvas = dict(spec.get("canvas") or {})
+    canvas_w = float(canvas.get("width", 1200) or 1200)
+    canvas_h = float(canvas.get("height", 800) or 800)
+    max_c = canvas_w / 2.0
+    shapes = [
+        el for el in elements
+        if el.get("type") not in _LABEL_TYPES
+        and not _is_background_shape(el, canvas_w, canvas_h)
+    ]
     labels = [el for el in elements if el.get("type") in _LABEL_TYPES]
     for label in labels:
         if "x" not in label or "y" not in label:
             continue
+        orig_x = label["x"]
+        text = str(label.get("text", ""))
+        font = float(label.get("font_size", 14) or 14)
+        half_w = max(len(text) * font * 0.6, 8.0) / 2.0
         for _ in range(8):
             lb = _element_bbox(label)
             if lb is None:
@@ -596,7 +642,16 @@ def _park_labels(spec: Dict[str, Any], gutter: float = 12.0) -> None:
                     break
             if hit is None:
                 break
-            text = str(label.get("text", ""))
-            font = float(label.get("font_size", 14) or 14)
-            half_w = max(len(text) * font * 0.6, 8.0) / 2.0
-            label["x"] = hit[2] + float(gutter) + half_w
+            right = hit[2] + float(gutter) + half_w
+            left = hit[0] - float(gutter) - half_w
+            fits_right = (right - half_w >= -max_c) and (right + half_w <= max_c)
+            fits_left = (left - half_w >= -max_c) and (left + half_w <= max_c)
+            if fits_right:
+                label["x"] = right
+            elif fits_left:
+                label["x"] = left
+            else:
+                # Neither side fits inside the canvas: keep the builder's placement
+                # instead of dragging the label off-frame.
+                label["x"] = orig_x
+                break
