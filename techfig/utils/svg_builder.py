@@ -647,7 +647,7 @@ class SVGBuilder:
             ax=ax,
         )
         buf = io.StringIO()
-        fig.savefig(buf, format="svg", bbox_inches="tight")
+        fig.savefig(buf, format="svg", bbox_inches="tight", metadata={"Date": None, "Creator": None})
         plt.close(fig)
         raw_svg = buf.getvalue()
 
@@ -656,6 +656,8 @@ class SVGBuilder:
         # behaves like a native diagram element when embedded.
         inner = re.sub(r"<\?xml.*?\?>\s*", "", raw_svg, count=1, flags=re.DOTALL)
         inner = re.sub(r"<!DOCTYPE.*?>\s*", "", inner, count=1, flags=re.DOTALL)
+        inner = re.sub(r"<metadata[\s\S]*?</metadata>\s*", "", inner, count=1)
+        inner = re.sub(r'\s(clip-path|id|xlink:href)="[^"]*m[0-9a-f]{6,}"', "", inner)
         inner = inner.strip()
 
         viewbox = re.search(r'viewBox="([^"]+)"', inner)

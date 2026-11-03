@@ -829,7 +829,11 @@ def _readout_bindings(
 
     label = el.get("label")
     if label:
-        text_js = f"{json.dumps(label + ': ')} + ({val_js})"
+        if isinstance(label, str) and _BINDING_RE.search(label):
+            label_js, _ = _value_to_js(label, extra_funcs=model_funcs)
+            text_js = f"({label_js}) + ': ' + ({val_js})"
+        else:
+            text_js = f"{json.dumps(str(label) + ': ')} + ({val_js})"
     else:
         text_js = val_js
 
@@ -943,17 +947,38 @@ def _build_bindings(
 _RUNTIME_JS = r"""(function () {
   function __tf_round_even(v, p) {
     p = p || 0;
-    var factor = Math.pow(10, p);
-    var n = v * factor;
-    var floor = Math.floor(n);
-    var diff = n - floor;
-    var rounded;
-    if (Math.abs(diff - 0.5) < 1e-12) {
-      rounded = (floor % 2 === 0) ? floor : floor + 1;
-    } else {
-      rounded = Math.round(n);
+    v = Number(v);
+    if (!isFinite(v)) return v;
+    var sign = v < 0 ? -1 : 1;
+    var abs = Math.abs(v);
+    var s = abs.toPrecision(18);
+    var expMatch = /e([+-]?\d+)$/i.exec(s);
+    var exp = 0;
+    if (expMatch) {
+      exp = parseInt(expMatch[1], 10);
+      s = s.slice(0, expMatch.index);
     }
-    return rounded / factor;
+    var parts = s.split(".");
+    var intPart = parts[0] || "0";
+    var fracPart = parts[1] || "";
+    var digits = intPart + fracPart;
+    var intLen = intPart.length;
+    var decPos = intLen + exp;
+    while (decPos < 1) { digits = "0" + digits; decPos += 1; }
+    while (digits.length < decPos + p + 2) digits += "0";
+    var keepLen = decPos + p;
+    if (keepLen < 0) return 0;
+    var keep = digits.slice(0, keepLen);
+    var next = parseInt(digits.charAt(keepLen) || "0", 10);
+    var restNonZero = /[1-9]/.test(digits.slice(keepLen + 1));
+    var n = keep.length ? parseInt(keep, 10) : 0;
+    if (next > 5 || (next === 5 && restNonZero) || (next === 5 && !restNonZero && n % 2 !== 0)) {
+      n += 1;
+    }
+    if (p <= 0) return sign * n;
+    var strN = String(n);
+    while (strN.length <= p) strN = "0" + strN;
+    return sign * Number(strN.slice(0, strN.length - p) + "." + strN.slice(strN.length - p));
   }
   function __fmt(x, spec) {
     var v = Number(x);
@@ -1004,7 +1029,7 @@ _RUNTIME_JS = r"""(function () {
     model = model || {};
     var paramNames = Object.keys(params);
     var modelNames = Object.keys(model);
-    var args = paramNames.concat(modelNames).concat(["__fmt", "__tf_sum", "__tf_d", "__tf_series_d"]);
+    var args = paramNames.concat(modelNames).concat(["__fmt", "__tf_sum", "__tf_d", "__tf_series_d", "__tf_round_even"]);
     if (!b._fn) {
       b._fn = new Function(args.join(","), "return (" + b.js + ");");
     }
@@ -1015,7 +1040,7 @@ _RUNTIME_JS = r"""(function () {
     for (var j = 0; j < modelNames.length; j++) {
       vals.push(model[modelNames[j]]);
     }
-    vals.push(__fmt, __tf_sum, __tf_d, __tf_series_d);
+    vals.push(__fmt, __tf_sum, __tf_d, __tf_series_d, __tf_round_even);
     return b._fn.apply(null, vals);
   }
 

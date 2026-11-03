@@ -1,0 +1,23 @@
+```file:spec.json
+{
+  "canvas": {"width": 1000, "height": 420},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -170, "text": "Photolithography Process Flow", "font_size": 22, "color": "#0F172A"},
+    {"type": "text", "id": "subtitle", "x": 0, "y": -140, "text": "Wet chemistry steps in amber, optical steps in blue", "font_size": 13, "color": "#52514E"},
+
+    {"type": "box", "id": "s1", "x": -380, "y": 0, "w": 150, "h": 80, "text": "Substrate clean", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 0.55},
+    {"type": "box", "id": "s2", "x": -190, "y": 0, "w": 150, "h": 80, "text": "Photoresist spin-coat", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 0.55},
+    {"type": "box", "id": "s3", "x": 0, "y": 0, "w": 150, "h": 80, "text": "UV exposure through mask", "color": "#2A78D6", "stroke_color": "#1E3A8A", "fill_opacity": 0.55},
+    {"type": "box", "id": "s4", "x": 190, "y": 0, "w": 150, "h": 80, "text": "Development", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 0.55},
+    {"type": "box", "id": "s5", "x": 380, "y": 0, "w": 150, "h": 80, "text": "Etch", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 0.55},
+
+    {"type": "arrow", "id": "a1", "x1": -305, "y1": 0, "x2": -265, "y2": 0, "color": "#52514E"},
+    {"type": "arrow", "id": "a2", "x1": -115, "y1": 0, "x2": -75, "y2": 0, "color": "#52514E"},
+    {"type": "arrow", "id": "a3", "x1": 75, "y1": 0, "x2": 115, "y2": 0, "color": "#52514E"},
+    {"type": "arrow", "id": "a4", "x1": 265, "y1": 0, "x2": 305, "y2": 0, "color": "#52514E"},
+
+    {"type": "text", "id": "note", "x": 0, "y": 140, "text": "Resist tone determines whether exposed regions are removed or retained.", "font_size": 12, "color": "#52514E"}
+  ]
+}
+```

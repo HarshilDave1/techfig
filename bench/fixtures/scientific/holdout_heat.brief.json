@@ -1,0 +1,16 @@
+{
+  "goal": "Show passive net heat transfer between a 373 K body and a 273 K body.",
+  "constraints": [
+    "Exactly two boxes: hot and cold.",
+    "A single directed connection labeled Q.",
+    "No external work or refrigerator."
+  ],
+  "domain_notes": [
+    "Passive net heat transfer proceeds from higher temperature to lower temperature."
+  ],
+  "done_when": [
+    "The arrow is uniquely hot-to-cold and both temperatures with kelvin units are visible."
+  ],
+  "needs_clarification": false,
+  "reply": "I can build this from the supplied temperatures and direction constraint."
+}

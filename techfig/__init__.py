@@ -1,7 +1,7 @@
-"""TechFig — Technical Graphic Agent.
+"""TechFig: technical graphic toolkit.
 
-AI-assisted toolkit for scientists to create publication-quality
-figures, editable SVG diagrams, and PowerPoint presentations.
+Code-first figures for research: editable SVG diagrams, journal-styled
+charts, and PowerPoint decks.
 """
 
 __version__ = "1.1.0"

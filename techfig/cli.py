@@ -479,14 +479,25 @@ def main():
             print("Error: spec has no 'model' block", file=sys.stderr)
             sys.exit(1)
         source = load_model_source(spec["model"], str(Path(args.input).parent))
-        param_ranges = {
-            p["name"]: (p["min"], p["max"])
-            for p in spec.get("params", [])
-            if isinstance(p, dict) and "min" in p and "max" in p
-        }
-        report = verify_model(source, param_ranges, n_samples=args.samples)
+        param_ranges = {}
+        for p in spec.get("params", []):
+            if isinstance(p, dict) and "min" in p and "max" in p:
+                try:
+                    param_ranges[p["name"]] = (float(p["min"]), float(p["max"]))
+                except (TypeError, ValueError) as exc:
+                    print(f"Error: param {p.get('name')!r} min/max not numeric: {exc}", file=sys.stderr)
+                    sys.exit(1)
+        extra_ranges = {}
+        model_block = spec.get("model") or {}
+        if isinstance(model_block, dict):
+            verify_block = model_block.get("verify")
+            if isinstance(verify_block, dict):
+                extra_ranges = verify_block
+        report = verify_model(
+            source, param_ranges, n_samples=args.samples, extra_ranges=extra_ranges
+        )
         print(json.dumps(report, indent=2))
-        if not report.get("ok"):
+        if report.get("ok") is False:
             sys.exit(1)
 
     elif args.command == "explain":

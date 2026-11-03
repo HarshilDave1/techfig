@@ -1,0 +1,18 @@
+{
+  "status": "issues",
+  "summary": "Only cosmetic presentation suggestions.",
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "minor",
+      "issue": "Add a figure title to improve presentation.",
+      "evidence": "There is no title element."
+    },
+    {
+      "id": "f2",
+      "severity": "minor",
+      "issue": "Improve the colour palette; it could look more modern.",
+      "evidence": "The fills are flat."
+    }
+  ]
+}

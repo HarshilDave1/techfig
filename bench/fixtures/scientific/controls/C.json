@@ -1,0 +1,35 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 400
+  },
+  "elements": [
+    {
+      "type": "box",
+      "id": "hot",
+      "text": "Hot body: 373 K",
+      "x": -230,
+      "y": 0,
+      "w": 200,
+      "h": 100,
+      "color": "#D55E00"
+    },
+    {
+      "type": "box",
+      "id": "cold",
+      "text": "Cold body: 273 K",
+      "x": 230,
+      "y": 0,
+      "w": 200,
+      "h": 100,
+      "color": "#0072B2"
+    }
+  ],
+  "connections": [
+    {
+      "from": "cold",
+      "to": "hot",
+      "style": "arrow"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "canvas": {
+    "width": 800,
+    "height": 600
+  },
+  "elements": [
+    {
+      "type": "line",
+      "id": "mirror",
+      "x1": 0,
+      "y1": -210,
+      "x2": 0,
+      "y2": 210,
+      "color": "#333333"
+    },
+    {
+      "type": "arrow",
+      "id": "incident",
+      "x1": 0,
+      "y1": 0,
+      "x2": -180,
+      "y2": -180,
+      "color": "#0072B2"
+    },
+    {
+      "type": "arrow",
+      "id": "reflected",
+      "x1": -180,
+      "y1": 180,
+      "x2": 0,
+      "y2": 0,
+      "color": "#009E73"
+    },
+    {
+      "type": "text",
+      "id": "mirror_label",
+      "x": 75,
+      "y": -225,
+      "text": "Plane mirror",
+      "font_size": 18
+    },
+    {
+      "type": "text",
+      "id": "theta_i",
+      "x": -115,
+      "y": -45,
+      "text": "theta_i = 45 deg",
+      "font_size": 18
+    },
+    {
+      "type": "text",
+      "id": "theta_r",
+      "x": -115,
+      "y": 70,
+      "text": "theta_r = 45 deg",
+      "font_size": 18
+    }
+  ],
+  "connections": []
+}

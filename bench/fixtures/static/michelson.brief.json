@@ -1,0 +1,8 @@
+{
+  "goal": "An optical bench schematic of a Michelson interferometer with labelled arms.",
+  "constraints": ["perpendicular arms", "beam paths drawn between components", "every component labelled", "arm lengths L1 and L2 marked"],
+  "domain_notes": ["Beamsplitter at 45 degrees splits the beam into the two arms."],
+  "done_when": ["five components labelled", "both arm lengths marked", "beam segments drawn", "perpendicular geometry"],
+  "needs_clarification": false,
+  "reply": "Laying out the interferometer with perpendicular arms."
+}

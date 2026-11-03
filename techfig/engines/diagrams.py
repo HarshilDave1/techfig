@@ -35,6 +35,8 @@ def _estimate_text_bbox(el: Dict[str, Any], default_font_size: float = 14.0) -> 
     x = float(el.get("x", 0))
     y = float(el.get("y", 0))
     text = el.get("text", "")
+    if not isinstance(text, str):
+        text = "" if text is None else str(text)
     font_size = float(el.get("font_size", default_font_size))
     w = max(len(text) * font_size * 0.6, 1.0)
     h = font_size
@@ -58,15 +60,19 @@ def _bboxes_overlap(
     )
 
 
-def _resolve_text_overlaps(elements: List[Dict[str, Any]], default_font_size: float = 14.0) -> List[Dict[str, Any]]:
+def _resolve_text_overlaps(
+    elements: List[Dict[str, Any]], default_font_size: float = 14.0,
+    canvas_width: float = 1200, canvas_height: float = 800,
+) -> List[Dict[str, Any]]:
     """Auto-displace text labels that overlap each other or shapes.
 
     Phase 1: Groups text elements at nearly-identical (x, y) and stacks
     them vertically with line spacing.
-    Phase 2: Nudges text elements that overlap shapes downward.
-    Phase 3: Greedy pairwise text-text de-collision — iterates all
-    text-text bbox pairs and pushes overlapping labels down by one line
-    height. Repeats until no overlaps remain or max iterations reached.
+    Phase 2: Clears shape boundaries, excluding background fills and preserving
+    boxes that fully contained each original label as intentional panels.
+    Phase 3: Greedy pairwise text-text de-collision within the same constraints.
+    It tries either direction and either label; if no valid position exists,
+    containment takes priority over moving a label outside its panel.
     This runs LAST so it catches any collisions introduced by phase 2.
 
     Returns a new list of elements with adjusted coordinates.
@@ -77,6 +83,46 @@ def _resolve_text_overlaps(elements: List[Dict[str, Any]], default_font_size: fl
     result = [dict(el) for el in elements]  # shallow copy each element
 
     line_height = default_font_size * 1.4
+
+    # Share the linter's explicit-role and canvas-coverage backdrop policy.
+    # Import locally: geo_linter is also used by sketch_interpreter.
+    from techfig.engines.geo_linter import _is_background_shape
+
+    shapes = []
+    for el in result:
+        if el.get("type") not in SUPPORTED_SHAPES:
+            continue
+        if _is_background_shape(el, canvas_width, canvas_height):
+            continue
+        kind = el["type"]
+        w = (2 * float(el.get("r", 40)) if kind == "circle" else
+             2 * float(el.get("rx", 50)) if kind == "ellipse" else float(el.get("w", 100)))
+        h = (2 * float(el.get("r", 40)) if kind == "circle" else
+             2 * float(el.get("ry", 30)) if kind == "ellipse" else float(el.get("h", 60)))
+        shapes.append((el, (float(el.get("x", 0)), float(el.get("y", 0)), w, h)))
+
+    def contains(outer, inner):
+        sx, sy, sw, sh = outer
+        tx, ty, tw, th = inner
+        return (abs(tx - sx) + tw / 2 <= sw / 2
+                and abs(ty - sy) + th / 2 <= sh / 2)
+
+    # A box fully enclosing the ORIGINAL text bbox is an intentional panel,
+    # not a solid obstacle. Capture before stacking; later phases must respect it.
+    containers = {}
+    for i, el in enumerate(elements):
+        if el.get("type") == "text":
+            bbox = _estimate_text_bbox(el, default_font_size)
+            containers[i] = [box for shape, box in shapes
+                             if shape["type"] == "box" and contains(box, bbox)]
+
+    def valid_position(i, y):
+        candidate = dict(result[i], y=y)
+        bbox = _estimate_text_bbox(candidate, default_font_size)
+        panels = containers.get(i, [])
+        return (all(contains(panel, bbox) for panel in panels)
+                and all(box in panels or not _bboxes_overlap(*bbox, *box, padding=4.0)
+                        for _, box in shapes))
 
     # --- Phase 1: Stack text elements at same position vertically ---
     text_indices = [i for i, el in enumerate(result) if el.get("type") == "text"]
@@ -114,36 +160,23 @@ def _resolve_text_overlaps(elements: List[Dict[str, Any]], default_font_size: fl
             result[el_idx]["y"] = base_y + line_idx * line_height
             result[el_idx]["x"] = base_x
 
-    # --- Phase 2: Nudge text that overlaps shapes ---
-    shape_types = {"box", "circle", "diamond", "ellipse", "triangle"}
-    shapes = []
-    for el in result:
-        if el.get("type") in shape_types:
-            x = float(el.get("x", 0))
-            y = float(el.get("y", 0))
-            if el["type"] in ("box", "diamond", "triangle"):
-                w = float(el.get("w", 100))
-                h = float(el.get("h", 60))
-            elif el["type"] == "circle":
-                r = float(el.get("r", 40))
-                w = h = r * 2
-            elif el["type"] == "ellipse":
-                w = float(el.get("rx", 50)) * 2
-                h = float(el.get("ry", 30)) * 2
-            else:
-                continue
-            shapes.append((x, y, w, h))
-
-    for el in result:
-        if el.get("type") != "text":
+    # --- Phase 2: Clear solid boundaries without leaving original panels ---
+    for i in text_indices:
+        el = result[i]
+        if valid_position(i, float(el.get("y", 0))):
             continue
-        tx, ty, tw, th = _estimate_text_bbox(el, default_font_size)
-        for sx, sy, sw, sh in shapes:
-            if _bboxes_overlap(tx, ty, tw, th, sx, sy, sw, sh, padding=4.0):
-                # Nudge text downward below the shape
-                el["y"] = sy + sh / 2 + th + 8.0
-                tx, ty, tw, th = _estimate_text_bbox(el, default_font_size)
-                break  # only nudge once per text element
+        _, original_y, _, th = _estimate_text_bbox(elements[i], default_font_size)
+        candidates = [original_y]
+        for _, (sx, sy, sw, sh) in shapes:
+            candidates.extend((sy + sh / 2 + th + 8.0,
+                               sy - sh / 2 - th - 8.0))
+        for panel in containers.get(i, []):
+            candidates.extend((panel[1] - panel[3] / 2 + th / 2,
+                               panel[1] + panel[3] / 2 - th / 2))
+        for y in sorted(candidates, key=lambda y: abs(y - original_y)):
+            if valid_position(i, y):
+                el["y"] = y
+                break
 
     # --- Phase 3: General text-text bbox de-collision (greedy) ---
     # Runs LAST to catch collisions introduced by phase 2.
@@ -158,13 +191,34 @@ def _resolve_text_overlaps(elements: List[Dict[str, Any]], default_font_size: fl
                 ax, ay, aw, ah = _estimate_text_bbox(el_a, default_font_size)
                 bx, by, bw, bh = _estimate_text_bbox(el_b, default_font_size)
                 if _bboxes_overlap(ax, ay, aw, ah, bx, by, bw, bh, padding=2.0):
-                    # Push the lower (higher y) element down by one line
-                    if ay <= by:
-                        result[i_b]["y"] = float(result[i_b].get("y", 0)) + line_height
-                    else:
-                        result[i_a]["y"] = float(result[i_a].get("y", 0)) + line_height
-                    moved = True
-                    break
+                    # Try both directions (and either label) rather than pushing
+                    # through a panel edge or back into a solid shape. Reject
+                    # candidates colliding with any other text, not just this pair.
+                    order = (i_b, i_a) if ay <= by else (i_a, i_b)
+                    for i in order:
+                        current_y = float(result[i].get("y", 0))
+                        _, _, _, ih = _estimate_text_bbox(result[i], default_font_size)
+                        candidates = [current_y + line_height, current_y - line_height]
+                        for j, other in text_els:
+                            if j != i:
+                                _, oy, _, oh = _estimate_text_bbox(other, default_font_size)
+                                candidates.extend((oy + (ih + oh) / 2 + 2.0,
+                                                   oy - (ih + oh) / 2 - 2.0))
+                        for y in sorted(set(candidates), key=lambda y: abs(y - current_y)):
+                            if not valid_position(i, y):
+                                continue
+                            bbox = _estimate_text_bbox(dict(result[i], y=y), default_font_size)
+                            if any(j != i and _bboxes_overlap(
+                                    *bbox, *_estimate_text_bbox(other, default_font_size), padding=2.0)
+                                   for j, other in text_els):
+                                continue
+                            result[i]["y"] = y
+                            moved = True
+                            break
+                        if moved:
+                            break
+                    if moved:
+                        break
             if moved:
                 break
         if not moved:
@@ -248,6 +302,35 @@ def create_diagram(
 
     builder = SVGBuilder(width=width, height=height, style_config=style_config)
 
+    # Legends are content-sized panels. LLMs may supply a box shorter than
+    # the rows SVGBuilder actually draws. Fit that content before painting and
+    # grow the canvas around it; keep the authored top/left edges so growth
+    # cannot cover labels immediately above/beside the panel. Never drop rows
+    # or shrink their font to make an undersized declaration appear valid.
+    fitted = []
+    legend_font = float(builder._font_size())
+    for original in elements:
+        el = dict(original)
+        if el.get("type") == "legend":
+            entries = el.get("entries", [])
+            title = str(el.get("title", ""))
+            old_w, old_h = float(el.get("w", 180)), float(el.get("h", 120))
+            min_h = legend_font * (1.6 + (1.4 if title else 0) + 1.6 * len(entries))
+            labels = [str(entry.get("label", "")) for entry in entries]
+            min_w = legend_font * max(
+                1.6 + 0.65 * len(title),
+                max((2.98 + 0.6 * len(label) for label in labels), default=1.6),
+            )
+            el["w"], el["h"] = max(old_w, min_w), max(old_h, min_h)
+            el["x"] = float(el.get("x", 0)) + (el["w"] - old_w) / 2
+            el["y"] = float(el.get("y", 0)) + (el["h"] - old_h) / 2
+            width = max(width, int(2 * (abs(el["x"]) + el["w"] / 2 + 40) + 1))
+            height = max(height, int(2 * (abs(el["y"]) + el["h"] / 2 + 40) + 1))
+        fitted.append(el)
+    elements = fitted
+    if width != builder.drawing.width or height != builder.drawing.height:
+        builder = SVGBuilder(width=width, height=height, style_config=style_config)
+
     # 0. Resolve text label overlaps before rendering
     font_size = 14.0
     if style_config and "font_size" in style_config:
@@ -299,7 +382,10 @@ def create_diagram(
         })
         _conn_label_map[vid] = (ci, mid_y)
 
-    elements = _resolve_text_overlaps(_virtual_elements, default_font_size=font_size)
+    elements = _resolve_text_overlaps(
+        _virtual_elements, default_font_size=font_size,
+        canvas_width=width, canvas_height=height,
+    )
 
     # Extract adjusted connection label positions and strip virtual elements
     _adjusted_conn_labels: Dict[int, float] = {}
@@ -318,6 +404,8 @@ def create_diagram(
         el_type = el.get("type", "box")
         el_id = el.get("id", "")
         text = el.get("text", "")
+        if not isinstance(text, str):
+            text = "" if text is None else str(text)
         color = el.get("color", "primary")
 
         # Collect optional style kwargs
@@ -589,7 +677,7 @@ def create_diagram(
                 val = safe_eval(expr_str, {})
 
             fmt = el.get("format")
-            if fmt and (isinstance(val, (int, float)) or isinstance(val, bool)):
+            if fmt and isinstance(val, (int, float)):
                 formatted_val = _fmt(val, fmt)
             else:
                 formatted_val = ("true" if val else "false") if isinstance(val, bool) else (str(val) if val is not None else "")

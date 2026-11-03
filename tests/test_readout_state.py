@@ -435,6 +435,89 @@ console.log(JSON.stringify(live_texts));
     assert "max_list: 20" in static_readouts
 
 
+def test_round_near_half_parity_python_and_node(temp_dir):
+    """Near-half values must match Python round() live and statically (review2 R1)."""
+    NODE = shutil.which("node")
+    if NODE is None:
+        pytest.skip("node not available")
+
+    cases = [
+        (2.675, 2, "near_2_675"),
+        (15.085, 2, "near_15_085"),
+        (1.225, 2, "near_1_225"),
+        (0.5, 0, "half_0_5"),
+        (2.5, 0, "half_2_5"),
+        (3.5, 0, "half_3_5"),
+    ]
+    spec = {
+        "canvas": {"width": 800, "height": 600},
+        "params": [
+            {"name": f"v{i}", "min": -100, "max": 100, "step": 0.001, "value": val}
+            for i, (val, _p, _n) in enumerate(cases)
+        ],
+        "elements": [
+            {
+                "type": "readout",
+                "id": f"r{i}",
+                "x": 0,
+                "y": i * 20,
+                "expr": f"v{i}",
+                "format": f".{prec}f" if prec else "d",
+                "label": name,
+            }
+            for i, (_val, prec, name) in enumerate(cases)
+        ],
+    }
+    out_html = temp_dir / "near_half.html"
+    create_interactive_svg(spec, str(out_html))
+    html_src = out_html.read_text(encoding="utf-8")
+    static_readouts = re.findall(r'class="tf-readout-text"[^>]*>([^<]*)<', html_src)
+
+    expected = []
+    for val, prec, name in cases:
+        py = format(round(val, prec), f".{prec}f") if prec else str(int(round(val)))
+        expected.append(f"{name}: {py}")
+    assert static_readouts == expected
+
+    scripts = re.findall(r"<script(?:\s+[^>]*)?>(.*?)</script>", html_src, re.DOTALL)
+    runtime_script = scripts[-1] if scripts else ""
+    ids = [f"r{i}" for i in range(len(cases))]
+    harness = f"""
+function makeEl(id) {{
+  var valNode = {{ textContent: "" }};
+  return {{
+    id: id,
+    querySelector: function(sel) {{ return valNode; }},
+    valNode: valNode,
+    classList: {{ add: function() {{}}, remove: function() {{}} }},
+    style: {{}}
+  }};
+}}
+var elements = {{}};
+var ids = {json.dumps(ids)};
+for (var i = 0; i < ids.length; i++) {{
+  elements[ids[i]] = makeEl(ids[i]);
+}}
+global.window = {{ __tf: null }};
+global.document = {{
+  querySelectorAll: function(sel) {{ return []; }},
+  getElementById: function(id) {{ return elements[id] || null; }}
+}};
+{runtime_script}
+var live_texts = [];
+for (var j = 0; j < ids.length; j++) {{
+  live_texts.push(elements[ids[j]].valNode.textContent);
+}}
+console.log(JSON.stringify(live_texts));
+"""
+    harness_file = temp_dir / "near_half_harness.js"
+    harness_file.write_text(harness, encoding="utf-8")
+    res = subprocess.run([NODE, str(harness_file)], capture_output=True, text=True)
+    assert res.returncode == 0, f"Node run failed: {res.stderr}"
+    live_readouts = json.loads(res.stdout)
+    assert live_readouts == expected
+
+
 def test_swallowed_errors_propagate_unbraced_readout_expr(temp_dir):
     bad = {
         "canvas": {"width": 300, "height": 200},

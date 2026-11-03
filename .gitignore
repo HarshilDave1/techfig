@@ -65,3 +65,6 @@ archive/
 
 # JEV loop generated artifacts
 examples/out/
+
+# Benchmark run outputs
+bench_results/

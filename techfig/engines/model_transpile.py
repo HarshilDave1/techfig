@@ -242,17 +242,9 @@ def _trans_call(node: ast.Call, ctx: Optional[_Ctx]) -> str:
                 return f"Math.{name}({', '.join(args)})"
             if name == "round":
                 if len(args) == 1:
-                    return (
-                        f"(((v, p = 0) => {{ var m = Math.pow(10, p), n = v * m, f = Math.floor(n); "
-                        f"return (Math.abs(n - f - 0.5) < 1e-12 ? (f % 2 === 0 ? f : f + 1) : Math.round(n)) / m; "
-                        f"}})({args[0]}))"
-                    )
+                    return f"__tf_round_even({args[0]}, 0)"
                 if len(args) == 2:
-                    return (
-                        f"(((v, p = 0) => {{ var m = Math.pow(10, p), n = v * m, f = Math.floor(n); "
-                        f"return (Math.abs(n - f - 0.5) < 1e-12 ? (f % 2 === 0 ? f : f + 1) : Math.round(n)) / m; "
-                        f"}})({args[0]}, {args[1]}))"
-                    )
+                    return f"__tf_round_even({args[0]}, {args[1]})"
                 raise TranspileError("round() takes 1 or 2 arguments")
             return f"Math.{name}({', '.join(args)})"
         if ctx is not None and name in ctx.extra_funcs:
@@ -632,9 +624,9 @@ def _validate_node_allowlist(root: ast.AST) -> None:
             if (
                 isinstance(node.right, ast.Constant)
                 and isinstance(node.right.value, (int, float))
-                and abs(node.right.value) > 10_000
+                and abs(node.right.value) > MAX_MODEL_EXPONENT
             ):
-                raise _verr(node, f"exponent magnitude exceeds limit ({10_000})")
+                raise _verr(node, f"exponent magnitude exceeds limit ({MAX_MODEL_EXPONENT})")
 
 
 def _validate_function(fn: ast.FunctionDef, known: Set[str]) -> List[str]:
@@ -687,7 +679,48 @@ def validate_model_source(source: str) -> List[ast.FunctionDef]:
 # ---- Python-side execution of the same restricted source --------------------
 
 
+# Cumulative per model-function call (nested loops share one counter).
 MAX_LOOP_ITERATIONS = 100_000
+MAX_MODEL_EXPONENT = 10_000
+MAX_MODEL_INT_BITS = 4096
+MAX_MODEL_SEQUENCE_LENGTH = 100_000
+
+_ROUND_EVEN_JS = r"""function __tf_round_even(v, p) {
+  p = p || 0;
+  v = Number(v);
+  if (!isFinite(v)) return v;
+  var sign = v < 0 ? -1 : 1;
+  var abs = Math.abs(v);
+  var s = abs.toPrecision(18);
+  var expMatch = /e([+-]?\d+)$/i.exec(s);
+  var exp = 0;
+  if (expMatch) {
+    exp = parseInt(expMatch[1], 10);
+    s = s.slice(0, expMatch.index);
+  }
+  var parts = s.split(".");
+  var intPart = parts[0] || "0";
+  var fracPart = parts[1] || "";
+  var digits = intPart + fracPart;
+  var intLen = intPart.length;
+  var decPos = intLen + exp;
+  while (decPos < 1) { digits = "0" + digits; decPos += 1; }
+  while (digits.length < decPos + p + 2) digits += "0";
+  var keepLen = decPos + p;
+  if (keepLen < 0) return 0;
+  var keep = digits.slice(0, keepLen);
+  var next = parseInt(digits.charAt(keepLen) || "0", 10);
+  var restNonZero = /[1-9]/.test(digits.slice(keepLen + 1));
+  var n = keep.length ? parseInt(keep, 10) : 0;
+  if (next > 5 || (next === 5 && restNonZero) || (next === 5 && !restNonZero && n % 2 !== 0)) {
+    n += 1;
+  }
+  if (p <= 0) return sign * n;
+  var strN = String(n);
+  while (strN.length <= p) strN = "0" + strN;
+  return sign * Number(strN.slice(0, strN.length - p) + "." + strN.slice(strN.length - p));
+}
+"""
 
 
 def _safe_range(*args: Any) -> range:
@@ -708,6 +741,32 @@ def _tf_check_loop(cnt: int) -> int:
     if cnt >= MAX_LOOP_ITERATIONS:
         raise ValueError(f"Loop exceeded maximum iterations ({MAX_LOOP_ITERATIONS})")
     return cnt + 1
+
+
+def _tf_check_pow(left: Any, right: Any) -> Any:
+    if isinstance(right, (int, float)) and not isinstance(right, bool) and abs(right) > MAX_MODEL_EXPONENT:
+        raise ValueError(f"Exponent magnitude {right} exceeds limit ({MAX_MODEL_EXPONENT})")
+    if isinstance(left, int) and isinstance(right, int) and right > 0:
+        if left.bit_length() * right > MAX_MODEL_INT_BITS:
+            raise ValueError("Exponentiation result exceeds maximum magnitude")
+    return left ** right
+
+
+def _tf_check_mul(left: Any, right: Any) -> Any:
+    if isinstance(left, (str, list, tuple)) and isinstance(right, int):
+        if right > 0 and len(left) * right > MAX_MODEL_SEQUENCE_LENGTH:
+            raise ValueError(
+                f"Sequence multiplication exceeds maximum size ({MAX_MODEL_SEQUENCE_LENGTH})"
+            )
+    elif isinstance(right, (str, list, tuple)) and isinstance(left, int):
+        if left > 0 and len(right) * left > MAX_MODEL_SEQUENCE_LENGTH:
+            raise ValueError(
+                f"Sequence multiplication exceeds maximum size ({MAX_MODEL_SEQUENCE_LENGTH})"
+            )
+    elif isinstance(left, int) and isinstance(right, int):
+        if left.bit_length() + right.bit_length() > MAX_MODEL_INT_BITS:
+            raise ValueError("Integer multiplication exceeds maximum magnitude")
+    return left * right  # type: ignore[operator]
 
 
 class _LoopBoundTransformer(ast.NodeTransformer):
@@ -752,6 +811,28 @@ class _LoopBoundTransformer(ast.NodeTransformer):
         return self._instrument_loop(node)  # type: ignore[return-value]
 
 
+class _ResourceBoundTransformer(ast.NodeTransformer):
+    """Wrap Pow/Mult so evaluated operands are checked like safe_eval."""
+
+    def visit_BinOp(self, node: ast.BinOp) -> ast.AST:
+        self.generic_visit(node)
+        if isinstance(node.op, ast.Pow):
+            call = ast.Call(
+                func=ast.Name(id="__tf_check_pow", ctx=ast.Load()),
+                args=[node.left, node.right],
+                keywords=[],
+            )
+            return ast.copy_location(call, node)
+        if isinstance(node.op, ast.Mult):
+            call = ast.Call(
+                func=ast.Name(id="__tf_check_mul", ctx=ast.Load()),
+                args=[node.left, node.right],
+                keywords=[],
+            )
+            return ast.copy_location(call, node)
+        return node
+
+
 def exec_model_source(source: str) -> Dict[str, Any]:
     """Execute a validated model source; return ``{function name: callable}``.
 
@@ -762,8 +843,8 @@ def exec_model_source(source: str) -> Dict[str, Any]:
     """
     funcs = validate_model_source(source)
     tree = ast.parse(source, mode="exec")
-    transformer = _LoopBoundTransformer()
-    tree = transformer.visit(tree)
+    tree = _LoopBoundTransformer().visit(tree)
+    tree = _ResourceBoundTransformer().visit(tree)
     ast.fix_missing_locations(tree)
 
     ns: Dict[str, Any] = {
@@ -772,6 +853,8 @@ def exec_model_source(source: str) -> Dict[str, Any]:
         "range": _safe_range, "len": len, "abs": abs,
         "min": min, "max": max, "sum": sum, "round": round,
         "__tf_check_loop": _tf_check_loop,
+        "__tf_check_pow": _tf_check_pow,
+        "__tf_check_mul": _tf_check_mul,
     }
     code = compile(tree, "<techfig-model>", "exec")
     exec(code, ns)
@@ -897,7 +980,8 @@ def module_to_js(source: str) -> str:
     """Transpile a restricted model source (all top-level defs) to JavaScript."""
     funcs = validate_model_source(source)
     names = {fn.name for fn in funcs}
-    return "\n\n".join(function_to_js(fn, known_funcs=names) for fn in funcs)
+    body = "\n\n".join(function_to_js(fn, known_funcs=names) for fn in funcs)
+    return _ROUND_EVEN_JS + "\n" + body
 
 
 # ---- numeric verification against Node --------------------------------------
@@ -946,24 +1030,46 @@ def _compare_numeric_vals(
     return None, f"non-numeric comparison: py={py_val!r} js={js_val!r}"
 
 
+def _coerce_bound(value: Any, name: str) -> float:
+    try:
+        return float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"param range for {name!r} is not numeric: {value!r}") from exc
+
+
+def _sample_arg(rng: random.Random, lo: Any, hi: Any, integer: bool) -> Any:
+    if integer:
+        return rng.randint(int(lo), int(hi))
+    return rng.uniform(float(lo), float(hi))
+
+
 def verify_model(
     source: str,
-    param_ranges: Dict[str, Tuple[float, float]],
+    param_ranges: Dict[str, Tuple[Any, Any]],
     n_samples: int = 50,
     seed: int = 0,
     rtol: float = 1e-9,
     atol: float = 1e-12,
+    extra_ranges: Optional[Dict[str, Dict[str, Any]]] = None,
+    integer_params: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     """Cross-check a model source between Python and Node.
 
-    Every function whose parameters all appear in ``param_ranges`` is sampled
-    at ``n_samples`` random argument tuples (seeded), evaluated in Python and
-    in Node (``node -e`` harness reading the sample points from stdin), and
-    compared with ``atol + rtol * |python|``.
+    Every function whose parameters all appear in ``param_ranges`` (or in
+    ``extra_ranges[fn]``) is sampled at ``n_samples`` random argument tuples
+    (seeded), evaluated in Python and in Node, and compared with
+    ``atol + rtol * |python|``.
 
-    Returns ``{ok, n_checked, max_abs_err, mismatches, skipped_functions}``;
-    ``ok`` is ``None`` with ``skipped: "node not found"`` when Node is not installed.
+    Sampling is continuous (``rng.uniform``) unless the param is listed in
+    ``integer_params``. JSON integer min/max no longer silently switch to
+    ``randint``.
+
+    Returns ``{ok, n_checked, max_abs_err, mismatches, skipped_functions,
+    sampling}``; ``ok`` is ``None`` with ``skipped: "node not found"`` when
+    Node is not installed.
     """
+    extra_ranges = extra_ranges or {}
+    integer_params = integer_params or set()
     funcs = validate_model_source(source)
     node = shutil.which("node")
     if node is None:
@@ -976,11 +1082,35 @@ def verify_model(
 
     rng = random.Random(seed)
     skipped_functions: List[Dict[str, str]] = []
-    checkable_funcs: List[Tuple[Any, List[str]]] = []
+    checkable_funcs: List[Tuple[Any, List[str], Dict[str, Tuple[Any, Any]]]] = []
 
     for fn in funcs:
         args = [a.arg for a in fn.args.args]
-        missing = [a for a in args if a not in param_ranges]
+        fn_extra = extra_ranges.get(fn.name) or {}
+        ranges: Dict[str, Tuple[Any, Any]] = {}
+        missing: List[str] = []
+        for a in args:
+            if a in param_ranges:
+                lo, hi = param_ranges[a]
+            elif a in fn_extra:
+                spec_r = fn_extra[a]
+                if isinstance(spec_r, (list, tuple)) and len(spec_r) == 2:
+                    lo, hi = spec_r
+                else:
+                    missing.append(a)
+                    continue
+            else:
+                missing.append(a)
+                continue
+            lo_c, hi_c = _coerce_bound(lo, a), _coerce_bound(hi, a)
+            ranges[a] = (lo_c, hi_c)
+            if (
+                a not in param_ranges
+                and isinstance(lo, int) and not isinstance(lo, bool)
+                and isinstance(hi, int) and not isinstance(hi, bool)
+            ):
+                integer_params = set(integer_params)
+                integer_params.add(a)
         if missing or not args:
             skipped_functions.append({"name": fn.name, "reason": "unlisted argument"})
             continue
@@ -988,11 +1118,8 @@ def verify_model(
         if fn.name in py_fns:
             mid_args = []
             for a in args:
-                lo, hi = param_ranges[a]
-                if isinstance(lo, int) and isinstance(hi, int):
-                    mid_args.append((lo + hi) // 2)
-                else:
-                    mid_args.append((lo + hi) / 2.0)
+                lo, hi = ranges[a]
+                mid_args.append((lo + hi) / 2.0)
             try:
                 test_val = py_fns[fn.name](*mid_args)
                 if not _is_numeric_val(test_val):
@@ -1001,18 +1128,15 @@ def verify_model(
             except Exception:
                 pass
 
-        checkable_funcs.append((fn, args))
+        checkable_funcs.append((fn, args, ranges))
 
     points: List[Dict[str, Any]] = []
-    for fn, args in checkable_funcs:
+    for fn, args, ranges in checkable_funcs:
         for _ in range(n_samples):
             pt_args = []
             for a in args:
-                lo, hi = param_ranges[a]
-                if isinstance(lo, int) and isinstance(hi, int):
-                    pt_args.append(rng.randint(lo, hi))
-                else:
-                    pt_args.append(rng.uniform(lo, hi))
+                lo, hi = ranges[a]
+                pt_args.append(_sample_arg(rng, lo, hi, a in integer_params))
             points.append({
                 "fn": fn.name,
                 "args": pt_args,
@@ -1025,6 +1149,7 @@ def verify_model(
             "max_abs_err": 0.0,
             "mismatches": [],
             "skipped_functions": skipped_functions,
+            "sampling": "integer" if integer_params else "continuous",
         }
 
     names = sorted({p["fn"] for p in points})
@@ -1094,4 +1219,5 @@ def verify_model(
         "max_abs_err": max_abs_err,
         "mismatches": mismatches,
         "skipped_functions": skipped_functions,
+        "sampling": "integer" if integer_params else "continuous",
     }

@@ -1,0 +1,20 @@
+{
+  "canvas": {"width": 1000, "height": 700},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": -120, "y": -320, "text": "Michelson interferometer (optical bench)", "font_size": 20},
+    {"type": "box", "id": "laser", "x": -380, "y": 0, "w": 110, "h": 60, "text": "Laser source", "color": "#1baf7a", "fill_opacity": 0.25},
+    {"type": "diamond", "id": "bs", "x": -140, "y": 0, "w": 54, "h": 54, "text": "BS", "color": "#898781", "fill_opacity": 0.3},
+    {"type": "box", "id": "m1", "x": -140, "y": -250, "w": 100, "h": 26, "text": "Mirror M1", "color": "#52514e", "fill_opacity": 0.3},
+    {"type": "box", "id": "m2", "x": 240, "y": 0, "w": 26, "h": 100, "text": "Mirror M2", "color": "#52514e", "fill_opacity": 0.3},
+    {"type": "box", "id": "comp", "x": -140, "y": -130, "w": 80, "h": 20, "text": "Compensator plate", "color": "#c8d8e8", "fill_opacity": 0.3},
+    {"type": "box", "id": "det", "x": 240, "y": -250, "w": 110, "h": 50, "text": "Detector", "color": "#eb6834", "fill_opacity": 0.25},
+    {"type": "line", "id": "beam_laser", "x1": -325, "y1": 0, "x2": -167, "y2": 0, "text": ""},
+    {"type": "line", "id": "beam_arm1", "x1": -140, "y1": -27, "x2": -140, "y2": -237, "text": ""},
+    {"type": "line", "id": "beam_arm2", "x1": -113, "y1": 0, "x2": 227, "y2": 0, "text": ""},
+    {"type": "line", "id": "beam_det", "x1": 240, "y1": -50, "x2": 240, "y2": -225, "text": ""},
+    {"type": "text", "id": "arm1_label", "x": -300, "y": -140, "text": "L1", "font_size": 16},
+    {"type": "text", "id": "arm2_label", "x": 60, "y": 40, "text": "L2", "font_size": 16}
+  ],
+  "connections": []
+}

@@ -1,0 +1,1 @@
+Plane-mirror reflection in air: show a vertical mirror, the horizontal normal through the point of incidence, an incident ray pointing into the point and a reflected ray leaving it on the same side of the mirror. Both angles with the normal are 45 degrees. Label theta_i and theta_r. No transmission through the mirror.

@@ -1,0 +1,13 @@
+Here is the diagram you asked for!
+
+```file:spec.json
+{
+  "canvas": {"width": 1000, "height": 420},
+  "elements": [
+    {"type": "rectangle", "id": "s1", "x": -380, "y": 0, "w": 150, "h": 80, "text": "Step 1"},
+    {"type": "rectangle", "id": "s2", "x": -190, "y": 0, "w": 150, "h": 80, "text": "Step 2"},
+    {"type": "rectangle", "id": "s3", "x": 0, "y": 0, "w": 150, "h": 80, "text": "Step 3"},
+    {"type": "connector", "id": "a1", "x1": -305, "y1": 0, "x2": -265, "y2": 0}
+  ]
+}
+```

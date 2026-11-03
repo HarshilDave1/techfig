@@ -1,0 +1,15 @@
+I'll draw the graphene unit cell using a hexagon primitive.
+
+```file:spec.json
+{
+  "canvas": {"width": 900, "height": 520},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -225, "text": "Graphene Lattice", "font_size": 20},
+    {"type": "hexagon", "id": "cell", "x": -60, "y": 0, "r": 120, "color": "#2A78D6", "fill_opacity": 0.2},
+    {"type": "circle", "id": "c1", "x": -100, "y": -104, "r": 15, "color": "#2A78D6", "fill_opacity": 1.0},
+    {"type": "circle", "id": "c2", "x": 20, "y": -104, "r": 15, "color": "#2A78D6", "fill_opacity": 1.0},
+    {"type": "vector", "id": "a1", "x1": -160, "y1": 0, "x2": -40, "y2": -208, "label": "a1"},
+    {"type": "vector", "id": "a2", "x1": -160, "y1": 0, "x2": -40, "y2": 208, "label": "a2"}
+  ]
+}
+```

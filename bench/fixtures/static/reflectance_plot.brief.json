@@ -1,0 +1,8 @@
+{
+  "goal": "A reflectance-versus-wavelength plot for the coating values in the example set.",
+  "constraints": ["x axis is wavelength in nm", "y axis is reflectance as a fraction", "literal data only, no model code"],
+  "domain_notes": ["The example set already provides the coating reflectance values; do not invent experimental data."],
+  "done_when": ["one labelled plot", "axis labels present", "at least ten data points"],
+  "needs_clarification": false,
+  "reply": "Plotting the supplied reflectance values."
+}
