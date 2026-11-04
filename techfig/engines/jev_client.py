@@ -210,11 +210,18 @@ def post_review(
     model: str = DEFAULT_MODEL,
     api_key: Optional[str] = None,
     timeout_s: float = 60.0,
+    on_attempt: Any = None,
 ) -> Dict[str, Any]:
     """POST {model, state, questions} to Jev.  Returns the parsed response.
 
     Raises RuntimeError on transport or HTTP errors; the message never
     contains the API key.
+
+    ``on_attempt`` is an optional dispatch observer (contract J1/J2).  It is
+    sent ``attempt_start`` / ``attempt_end`` / ``transport_exception`` events
+    around the single ``urllib`` attempt, and it is called only when supplied:
+    with the default ``None`` this function behaves exactly as before.  The
+    observer never retries and never alters the existing error mapping.
     """
     key = api_key if api_key is not None else load_api_key()
     if not key:
@@ -232,14 +239,35 @@ def post_review(
             "Authorization": f"Bearer {key}",
         },
     )
+    iteration = getattr(on_attempt, "iteration", None) if on_attempt is not None else None
+    if on_attempt is not None:
+        on_attempt.attempt_start(stage="jev", iteration=iteration)
     try:
         with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            status = getattr(resp, "status", None)
+            if status is None:
+                status = getattr(resp, "code", None)
             raw = resp.read().decode("utf-8")
     except urllib.error.HTTPError as exc:
         snippet = exc.read().decode("utf-8", "replace")[:300]
+        if on_attempt is not None:
+            on_attempt.attempt_end(
+                iteration=iteration,
+                http_status=exc.code,
+                outcome="exhausted",
+                error=exc,
+            )
         raise RuntimeError(f"Jev HTTP {exc.code}: {snippet}") from exc
     except urllib.error.URLError as exc:
+        if on_attempt is not None:
+            on_attempt.transport_exception(
+                iteration=iteration, exc_class=type(exc).__name__, exc=exc
+            )
         raise RuntimeError(f"Jev transport error: {exc.reason}") from exc
+    if on_attempt is not None:
+        on_attempt.attempt_end(
+            iteration=iteration, http_status=status, outcome="success"
+        )
     return json.loads(raw)
 
 
@@ -434,15 +462,18 @@ def pick_action(
     model: str = DEFAULT_MODEL,
     api_key: Optional[str] = None,
     timeout_s: float = 60.0,
+    on_attempt: Any = None,
 ) -> Dict[str, Any]:
     """Ask Jev to pick one candidate move.  Returns the raw choice + metadata.
 
     Does not map the id back to an action -- that is the caller's job (see
     ``layout_loop.make_jev_picker``).  ``choice`` may be ``"other"``/unknown.
+    ``on_attempt`` is the optional dispatch observer threaded to
+    :func:`post_review`; it is ignored when ``None``.
     """
     questions = build_action_question(candidates)
     resp = post_review(state, questions, model=model, api_key=api_key,
-                       timeout_s=timeout_s)
+                       timeout_s=timeout_s, on_attempt=on_attempt)
     answers = normalize_answers(resp.get("answers", {}))
     ans = answers.get("action", {})
     return {

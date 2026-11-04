@@ -171,6 +171,7 @@ def make_jev_picker(
     model: Optional[str] = None,
     api_key: Optional[str] = None,
     timeout_s: float = 60.0,
+    observer: Any = None,
 ) -> Picker:
     """Build a picker that asks Jev which candidate move to apply.
 
@@ -178,18 +179,26 @@ def make_jev_picker(
     returned ``choice`` id is mapped back to the action.  A choice of ``other``
     (or an id that is not in the shortlist) declines the move -- the caller
     decides whether to fall back.
+
+    ``observer`` is the optional dispatch observer (contract J1); it is handed
+    to :func:`jev_client.pick_action` unchanged and is ``None`` by default.
     """
     def picker(
         state: Dict[str, Any], candidates: List[Dict[str, Any]]
     ) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
         from techfig.engines import jev_client  # local import: keep this module offline
 
+        # Only pass the observer when one is supplied: with the default None
+        # the call is exactly the pre-existing one (existing pickers/tests
+        # that do not know about `on_attempt` keep working).
+        observer_kwargs = {"on_attempt": observer} if observer is not None else {}
         result = jev_client.pick_action(
             state,
             candidates,
             model=model or jev_client.DEFAULT_MODEL,
             api_key=api_key,
             timeout_s=timeout_s,
+            **observer_kwargs,
         )
         meta = {
             "picker": "jev",
@@ -220,12 +229,18 @@ def run_dejumble_loop(
     top_k: Optional[int] = 6,
     max_iters: int = 12,
     strict: bool = False,
+    observer: Any = None,
 ) -> Dict[str, Any]:
     """Run state_vector -> enumerate/rank -> pick -> apply -> score until clean.
 
     Stops when the layout is clean (zero overlaps over a non-empty, fully
     supported action space), when no move reduces overlaps, when the picker
     declines, or after ``max_iters``.
+
+    ``observer`` is an optional dispatch observer (contract J1/J2).  Before
+    each picker dispatch the loop calls ``observer.enter_iteration(it)`` so
+    attempt records can be attributed to a loop iteration; with the default
+    ``None`` the loop is byte-for-byte unchanged.
 
     Returns::
 
@@ -291,6 +306,11 @@ def run_dejumble_loop(
                 "score": score, "reason": "no overlap-reducing move available",
             })
             return finish(False, "stalled: no move reduces the overlap count", it)
+
+        if observer is not None:
+            enter_iteration = getattr(observer, "enter_iteration", None)
+            if callable(enter_iteration):
+                enter_iteration(it)
 
         action, meta = picker(state, candidates)
         if action is None:
