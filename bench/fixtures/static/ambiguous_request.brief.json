@@ -1,0 +1,8 @@
+{
+  "goal": "Unknown: the user has not said which setup they mean.",
+  "constraints": [],
+  "domain_notes": ["No figure can be built until the subject is identified."],
+  "done_when": ["user confirms which setup to draw"],
+  "needs_clarification": true,
+  "reply": "Which setup should I draw from your paper - the optical bench, the deposition chamber, or something else?"
+}

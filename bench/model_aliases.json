@@ -1,0 +1,5 @@
+{
+  "schema": "scintillate-resolved-id-aliases-1.0",
+  "policy": "Exact-id mapping only: requested catalog id -> resolved ids the provider legitimately returns for it. No wildcards, regexes, prefixes, case folding or substring matching. Every entry needs a measured call that produced the resolved id and a human review; broad aliases turn an attribution check into a rubber stamp.",
+  "aliases": {}
+}

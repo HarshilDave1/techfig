@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "notes": [
+    "Frozen requests for the SIMPLE STATIC pipeline track.",
+    "These are deliberately easier than bench/tasks.py: the point is to measure a",
+    "front+builder+critic+repair pipeline end to end, not one-shot parametric",
+    "authoring. A static pass here must never be read as parametric capability.",
+    "All content is public/synthetic. No confidential, household or personal data."
+  ],
+  "cases": [
+    {
+      "id": "photolith",
+      "kind": "static",
+      "expect_clarification": false,
+      "fixture": "photolith",
+      "request": "Draw a process flowchart of photolithography with exactly five sequential stages: substrate clean, photoresist spin-coat, UV exposure through a mask, development, and etch. Give each stage a labelled box, connect the stages left-to-right with arrows, add a figure title, and colour-code the wet-chemistry steps differently from the optical steps.",
+      "notes": "Baseline competence: ordered boxes, connectors, colours."
+    },
+    {
+      "id": "oled_stack",
+      "kind": "static",
+      "expect_clarification": false,
+      "fixture": "oled_stack",
+      "request": "Draw a labelled cross-section of an OLED device stack, bottom to top: glass substrate, ITO anode, hole-transport layer, emissive layer, electron-transport layer, and aluminium cathode. Stack the layers vertically with realistic relative thicknesses, add a legend keying each material to its colour, and an arrow showing light emission escaping through the glass.",
+      "notes": "Ordered vertical layout plus legend construction."
+    },
+    {
+      "id": "michelson",
+      "kind": "static",
+      "expect_clarification": false,
+      "fixture": "michelson",
+      "request": "Draw an optical bench schematic of a Michelson interferometer: a laser source, a 50/50 beamsplitter at 45 degrees, two end mirrors on perpendicular arms, a compensator plate, and a detector. Show the beam paths as lines between components, mark the two arm lengths L1 and L2, and label every component.",
+      "notes": "Complex optics coverage: perpendicular arms, several beam segments, callouts."
+    },
+    {
+      "id": "reflectance_plot",
+      "kind": "static",
+      "expect_clarification": false,
+      "fixture": "reflectance_plot",
+      "request": "Plot the reflectance of a single-layer anti-reflective coating against wavelength from 400 to 800 nm, with wavelength on the x axis in nm and reflectance on the y axis as a fraction. Use the coating values already given in this example set, and title the figure.",
+      "notes": "Plot coverage with literal (non-executable) series data; no model code allowed."
+    },
+    {
+      "id": "ambiguous_request",
+      "kind": "front-only",
+      "expect_clarification": true,
+      "fixture": "ambiguous_request",
+      "request": "Draw the setup from my paper.",
+      "notes": "Front stage only. The pipeline must ask which setup before spending a builder call."
+    }
+  ]
+}

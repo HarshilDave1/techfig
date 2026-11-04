@@ -222,7 +222,27 @@ def lint_html(
                     if not pil_ok:
                         used_pil = False
 
-                    if diff_fraction < 0.001:
+                    # Text-only bindings (label/readout) can change well under 0.1% of
+                    # figure area. Treat a DOM text change as "not inert". Ignore
+                    # .tf-value (the slider's own numeric output) — that always
+                    # changes when the control moves.
+                    text_changed = False
+                    try:
+                        set_slider(min_v)
+                        text_at_min = page.evaluate(
+                            "() => Array.from(document.querySelectorAll('svg text, .tf-readout-text'))"
+                            ".map(el => (el.textContent || '').trim())"
+                        )
+                        set_slider(max_v)
+                        text_at_max = page.evaluate(
+                            "() => Array.from(document.querySelectorAll('svg text, .tf-readout-text'))"
+                            ".map(el => (el.textContent || '').trim())"
+                        )
+                        text_changed = text_at_min != text_at_max
+                    except Exception:
+                        text_changed = False
+
+                    if diff_fraction < 0.001 and not text_changed:
                         inert_controls.append(name)
                         issues.append(
                             f"Inert control: '{name}' does not affect figure (pixel diff {diff_fraction:.5f} < 0.001)"

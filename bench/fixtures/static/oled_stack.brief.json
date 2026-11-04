@@ -1,0 +1,8 @@
+{
+  "goal": "A vertical cross-section of an OLED stack with a material legend.",
+  "constraints": ["six layers bottom to top", "transport and emissive layers much thinner than the substrate", "legend keyed to colour"],
+  "domain_notes": ["Light escapes through the glass substrate."],
+  "done_when": ["six labelled layers", "legend present", "emission arrow", "distinct colours per material"],
+  "needs_clarification": false,
+  "reply": "Drawing the stack with a material legend."
+}

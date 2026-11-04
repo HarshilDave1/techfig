@@ -1,0 +1,18 @@
+{
+  "status": "issues",
+  "summary": "The material legend is missing and the top layer is mislabelled.",
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "issue": "Legend is missing; the request asks for a legend keying each material to its colour.",
+      "evidence": "No legend element is present in the figure."
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "issue": "Top layer is labelled 'Copper anode' but the request specifies an aluminium cathode.",
+      "evidence": "The topmost box text reads 'Copper anode'."
+    }
+  ]
+}

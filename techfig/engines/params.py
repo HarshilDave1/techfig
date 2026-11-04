@@ -26,13 +26,8 @@ MAX_EXPONENT = 10_000
 MAX_INT_BITS = 4096
 MAX_NUMERIC_LITERAL_BITS = 1024
 MAX_SEQUENCE_LENGTH = 100_000
-MAX_FMT_WIDTH = 10_000
 MAX_FMT_PRECISION = 1_000
 MAX_FACTORIAL_ARG = 1_000
-
-_FMT_SPEC_RE = re.compile(
-    r"^(?:(.)?[<>=^])?[+-s ]?#?0?(\d+)?(?:_|,)?(?:\.(\d+))?[bcdeEfFgGnosxX%]?$"
-)
 
 
 class UnsafeExpression(ValueError):
@@ -431,6 +426,8 @@ def _evaluate_binding(value: str, env: Dict[str, Any]) -> Tuple[Any, str]:
 
     def replacer(match: re.Match) -> str:
         result = safe_eval(match.group(1).strip(), env)
+        if isinstance(result, bool):
+            return "true" if result else "false"
         return str(result)
 
     return _BINDING_RE.sub(replacer, value), "text"

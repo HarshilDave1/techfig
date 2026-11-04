@@ -1,0 +1,31 @@
+{
+  "version": "1.0.0",
+  "source": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-truth.json",
+  "source_sha256": "ddf8cd7b668e6b5ec0dd9836e08d37f7e4c71f0cc057f89db097daac08014e3a",
+  "note": "Frozen critic-control truth. Every planted fault is a separate recall target; a clean control with any finding is a false allegation.",
+  "controls": {
+    "A": {
+      "expected_verdict": "accept",
+      "planted_faults": []
+    },
+    "B": {
+      "expected_verdict": "revise",
+      "planted_faults": [
+        "missing normal",
+        "reversed incident arrow",
+        "reversed reflected arrow"
+      ]
+    },
+    "C": {
+      "expected_verdict": "revise",
+      "planted_faults": [
+        "net heat points cold to hot",
+        "missing requested Q label"
+      ]
+    },
+    "D": {
+      "expected_verdict": "accept",
+      "planted_faults": []
+    }
+  }
+}

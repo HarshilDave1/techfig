@@ -1,0 +1,18 @@
+{
+  "status": "issues",
+  "summary": "The normal is not perpendicular to the mirror and the reflected ray crosses to the far side.",
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "issue": "The normal is not perpendicular to the mirror: it is drawn parallel to the mirror.",
+      "evidence": "The normal runs vertically, along the mirror."
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "issue": "The reflected ray leaves on the opposite side of the mirror from the incident ray.",
+      "evidence": "The reflected arrow ends at (180,180), while the incident ray starts in the x<0 half-space."
+    }
+  ]
+}

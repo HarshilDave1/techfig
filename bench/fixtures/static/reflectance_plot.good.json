@@ -1,0 +1,22 @@
+{
+  "canvas": {"width": 800, "height": 600},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -250, "text": "Single-layer anti-reflective coating: reflectance vs wavelength", "font_size": 18},
+    {"type": "plot", "id": "refl", "x": 0, "y": 10, "w": 560, "h": 380,
+     "xlabel": "Wavelength (nm)", "ylabel": "Reflectance R",
+     "xlim": [400, 800], "ylim": [0, 0.12],
+     "series": [],
+     "chart": {
+       "type": "line",
+       "data": {
+         "x": [400, 420, 440, 460, 480, 500, 520, 540, 560, 580, 600, 620, 640, 660, 680, 700, 720, 740, 760, 780, 800],
+         "y": [0.102, 0.086, 0.071, 0.057, 0.044, 0.033, 0.024, 0.017, 0.012, 0.009, 0.008, 0.009, 0.012, 0.017, 0.024, 0.033, 0.044, 0.057, 0.071, 0.086, 0.102]
+       },
+       "x_col": "x",
+       "y_col": "y",
+       "title": "R(lambda)"
+     }}
+  ],
+  "connections": []
+}

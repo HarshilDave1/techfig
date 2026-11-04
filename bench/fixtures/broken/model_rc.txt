@@ -1,0 +1,30 @@
+```file:model.py
+import numpy as np
+
+
+def f_cutoff(R, C):
+    return 1.0 / (2 * np.pi * R * C)
+
+
+def gain_db(R, C, f):
+    return -20 * np.log10(f / f_cutoff(R, C))
+
+
+def phase_deg(R, C, f):
+    return -45.0
+```
+
+```file:spec.json
+{
+  "canvas": {"width": 900, "height": 520},
+  "params": [
+    {"name": "R", "min": 100, "max": 100000, "value": 1000},
+    {"name": "C", "min": 1e-9, "max": 1e-6, "value": 1e-7}
+  ],
+  "model": {"file": "model.py"},
+  "elements": [
+    {"type": "box", "id": "r", "x": 0, "y": 0, "w": 120, "h": 44, "text": "R"},
+    {"type": "box", "id": "c", "x": 150, "y": 0, "w": 110, "h": 44, "text": "C"}
+  ]
+}
+```

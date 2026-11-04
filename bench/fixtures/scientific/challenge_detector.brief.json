@@ -1,0 +1,16 @@
+{
+  "goal": "Show light conversion into a digitized detector signal.",
+  "constraints": [
+    "Exactly four boxes with IDs light, photodiode, tia, adc.",
+    "Topology must be light -> photodiode -> tia -> adc.",
+    "Label photodiode -> tia as photocurrent and tia -> adc as voltage."
+  ],
+  "domain_notes": [
+    "A photodiode produces photocurrent; a transimpedance amplifier converts current to voltage; an ADC digitizes voltage."
+  ],
+  "done_when": [
+    "No bypass or reversed edge exists and both signal-domain labels are present."
+  ],
+  "needs_clarification": false,
+  "reply": "The signal chain is fully specified."
+}

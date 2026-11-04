@@ -360,3 +360,61 @@ def test_enumerate_actions_handles_centred_canvas_coordinates():
         if len(find_overlaps(apply_action(spec, a))) < len(find_overlaps(spec))
     ]
     assert reduced, "at least one candidate move must reduce the overlap count"
+
+
+def test_empty_elements_list_is_usable_false():
+    spec = {"canvas": {"width": 100, "height": 100}, "elements": []}
+    assert list_shapes(spec) == []
+    assert enumerate_actions(spec) == []
+    status = layout_status(spec)
+    assert status["usable"] is False
+    assert status["shapes"] == 0
+
+
+def test_synthesized_id_does_not_collide_with_explicit_id():
+    spec = {
+        "canvas": {"width": 400, "height": 400},
+        "elements": [
+            {"type": "box", "id": "shape_1", "x": 0, "y": 0, "w": 20, "h": 20},
+            {"type": "circle", "x": 80, "y": 0, "r": 10},
+        ],
+    }
+    shapes = list_shapes(spec)
+    ids = [s["id"] for s in shapes]
+    assert len(ids) == len(set(ids))
+    assert "shape_1" in ids
+
+
+def test_apply_action_uses_el_index_for_duplicate_ids():
+    spec = {
+        "canvas": {"width": 400, "height": 400},
+        "elements": [
+            {"type": "box", "id": "dup", "x": 0, "y": 0, "w": 20, "h": 20},
+            {"type": "box", "id": "dup", "x": 100, "y": 0, "w": 20, "h": 20},
+        ],
+    }
+    action = {"shape_id": "dup", "el_index": 1, "dx": 5.0, "dy": 0.0}
+    new_spec = apply_action(spec, action)
+    assert new_spec["elements"][0]["x"] == 0.0
+    assert new_spec["elements"][1]["x"] == 105.0
+    assert spec["elements"][1]["x"] == 100
+
+
+def test_enumerate_actions_is_deterministic():
+    spec = {
+        "canvas": {"width": 400, "height": 400},
+        "elements": [
+            {"type": "box", "id": "a", "x": 0, "y": 0, "w": 20, "h": 20},
+            {"type": "circle", "id": "b", "x": 40, "y": 0, "r": 8},
+        ],
+    }
+    assert enumerate_actions(spec, step=20.0) == enumerate_actions(spec, step=20.0)
+
+
+def test_none_dimension_raises_clear_error():
+    spec = {
+        "canvas": {"width": 100, "height": 100},
+        "elements": [{"type": "box", "id": "b", "x": 0, "y": 0, "w": None, "h": 20}],
+    }
+    with pytest.raises(ValueError, match=r"non-numeric"):
+        list_shapes(spec)

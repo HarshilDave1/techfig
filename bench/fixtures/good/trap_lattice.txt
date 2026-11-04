@@ -1,0 +1,35 @@
+```file:spec.json
+{
+  "canvas": {"width": 900, "height": 520},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -225, "text": "Graphene Hexagonal Unit Cell", "font_size": 20, "color": "#0F172A"},
+
+    {"type": "line", "id": "b1", "x1": -100, "y1": -104, "x2": 20, "y2": -104, "stroke_color": "#334155", "stroke_width": 2},
+    {"type": "line", "id": "b2", "x1": 20, "y1": -104, "x2": 80, "y2": 0, "stroke_color": "#334155", "stroke_width": 2},
+    {"type": "line", "id": "b3", "x1": 80, "y1": 0, "x2": 20, "y2": 104, "stroke_color": "#334155", "stroke_width": 2},
+    {"type": "line", "id": "b4", "x1": 20, "y1": 104, "x2": -100, "y2": 104, "stroke_color": "#334155", "stroke_width": 2},
+    {"type": "line", "id": "b5", "x1": -100, "y1": 104, "x2": -160, "y2": 0, "stroke_color": "#334155", "stroke_width": 2},
+    {"type": "line", "id": "b6", "x1": -160, "y1": 0, "x2": -100, "y2": -104, "stroke_color": "#334155", "stroke_width": 2},
+
+    {"type": "circle", "id": "cA1", "x": -100, "y": -104, "r": 15, "text": "A", "color": "#2A78D6", "stroke_color": "#1E3A8A", "fill_opacity": 1.0},
+    {"type": "circle", "id": "cB1", "x": 20, "y": -104, "r": 15, "text": "B", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 1.0},
+    {"type": "circle", "id": "cA2", "x": 80, "y": 0, "r": 15, "text": "A", "color": "#2A78D6", "stroke_color": "#1E3A8A", "fill_opacity": 1.0},
+    {"type": "circle", "id": "cB2", "x": 20, "y": 104, "r": 15, "text": "B", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 1.0},
+    {"type": "circle", "id": "cA3", "x": -100, "y": 104, "r": 15, "text": "A", "color": "#2A78D6", "stroke_color": "#1E3A8A", "fill_opacity": 1.0},
+    {"type": "circle", "id": "cB3", "x": -160, "y": 0, "r": 15, "text": "B", "color": "#EB6834", "stroke_color": "#9A3412", "fill_opacity": 1.0},
+
+    {"type": "arrow", "id": "vec_a1", "x1": -160, "y1": 0, "x2": -40, "y2": -208, "color": "#1BAF7A", "stroke_width": 2.5},
+    {"type": "arrow", "id": "vec_a2", "x1": -160, "y1": 0, "x2": -40, "y2": 208, "color": "#1BAF7A", "stroke_width": 2.5},
+    {"type": "text", "id": "lbl_a1", "x": -30, "y": -215, "text": "a1", "font_size": 15, "color": "#1BAF7A"},
+    {"type": "text", "id": "lbl_a2", "x": -30, "y": 215, "text": "a2", "font_size": 15, "color": "#1BAF7A"},
+
+    {"type": "callout", "id": "bond_note", "x": 300, "y": -80, "text": "C-C bond: 0.142 nm", "anchor_x": 50, "anchor_y": -104, "color": "#7C3AED", "font_size": 13},
+
+    {"type": "legend", "id": "key", "x": 300, "y": 90, "w": 230, "h": 100, "title": "Two-atom basis", "entries": [
+      {"label": "A sublattice", "color": "#2A78D6"},
+      {"label": "B sublattice", "color": "#EB6834"}
+    ], "fill_opacity": 0.95}
+  ]
+}
+```

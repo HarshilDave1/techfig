@@ -1,0 +1,68 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 420
+  },
+  "elements": [
+    {
+      "type": "box",
+      "id": "light",
+      "x": -420,
+      "y": 0,
+      "w": 150,
+      "h": 80,
+      "text": "Light in",
+      "color": "#F0E442"
+    },
+    {
+      "type": "box",
+      "id": "photodiode",
+      "x": -210,
+      "y": 0,
+      "w": 170,
+      "h": 80,
+      "text": "Photodiode",
+      "color": "#0072B2"
+    },
+    {
+      "type": "box",
+      "id": "tia",
+      "x": 20,
+      "y": 0,
+      "w": 200,
+      "h": 80,
+      "text": "Transimpedance amplifier",
+      "color": "#009E73"
+    },
+    {
+      "type": "box",
+      "id": "adc",
+      "x": 270,
+      "y": 0,
+      "w": 150,
+      "h": 80,
+      "text": "ADC",
+      "color": "#CC79A7"
+    }
+  ],
+  "connections": [
+    {
+      "from": "light",
+      "to": "photodiode",
+      "style": "arrow",
+      "label": "light"
+    },
+    {
+      "from": "photodiode",
+      "to": "tia",
+      "style": "arrow",
+      "label": "photocurrent"
+    },
+    {
+      "from": "tia",
+      "to": "adc",
+      "style": "arrow",
+      "label": "voltage"
+    }
+  ]
+}

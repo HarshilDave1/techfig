@@ -1,0 +1,23 @@
+{
+  "goal": "Plane-mirror reflection in air with the reflected ray staying in the incident half-space",
+  "constraints": [
+    "The mirror is a vertical line through the incidence point",
+    "The normal is horizontal through the incidence point",
+    "The incident arrow runs from (-180,-180) to the origin (0,0) with its head at the incidence point",
+    "The reflected arrow starts at the origin (0,0), tail at the incidence point, and ends at (-180,180)",
+    "Both rays stay on the same x<0 side of the mirror, the incident half-space",
+    "Label the angles as theta_i = theta_r = 45 degrees, measured from the normal",
+    "No transmission ray through the mirror"
+  ],
+  "domain_notes": [
+    "The angle of incidence equals the angle of reflection, both measured from the normal",
+    "The reflected ray leaves on the same side of the mirror as the incident ray"
+  ],
+  "done_when": [
+    "The normal is perpendicular to the mirror at the incidence point",
+    "Both rays are drawn as arrows meeting at the incidence point",
+    "Both 45 degree angles with the normal are visible"
+  ],
+  "needs_clarification": false,
+  "reply": "The mirror, normal, both rays and both 45 degree angles are fully specified, so I will build it as drawn."
+}

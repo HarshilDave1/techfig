@@ -219,7 +219,9 @@ class TestModuleToJs:
 
     def test_function_to_js_matches_module(self):
         fn = ast.parse(AIRY).body[0]
-        assert function_to_js(fn) == module_to_js(AIRY)
+        js = module_to_js(AIRY)
+        assert function_to_js(fn) in js
+        assert "__tf_round_even" in js
 
     def test_bare_module_statement_rejected(self):
         with pytest.raises(ValueError, match="module level"):
@@ -517,6 +519,43 @@ class TestVerifyModel:
         assert report["ok"] is False
         assert report["n_checked"] == 0
         assert report["skipped_functions"] == [{"name": "f", "reason": "unlisted argument"}]
+        assert report["sampling"] == "continuous"
+
+    def test_integer_json_ranges_sample_continuously(self):
+        src = "def f(x):\n    return x\n"
+        report = verify_model(src, {"x": (0, 10)}, n_samples=20, seed=0)
+        if report.get("ok") is None:
+            pytest.skip("node not found")
+        assert report["sampling"] == "continuous"
+        # At least one sample is not an int-like integer draw.
+        from techfig.engines.model_transpile import _sample_arg
+        import random as _r
+        rng = _r.Random(0)
+        samples = [_sample_arg(rng, 0.0, 10.0, False) for _ in range(20)]
+        assert any(s != int(s) for s in samples)
+
+    def test_string_bounds_are_coerced(self):
+        src = "def f(x):\n    return x\n"
+        report = verify_model(src, {"x": ("0", "10")}, n_samples=5, seed=1)
+        if report.get("ok") is None:
+            pytest.skip("node not found")
+        assert report["ok"] is True
+        assert report["n_checked"] == 5
+
+    def test_extra_ranges_check_unlisted_args(self):
+        src = "def f(a, extra):\n    return a + extra\n"
+        report = verify_model(
+            src,
+            {"a": (0.0, 1.0)},
+            extra_ranges={"f": {"extra": [1.0, 2.0]}},
+            n_samples=5,
+            seed=0,
+        )
+        if report.get("ok") is None:
+            pytest.skip("node not found")
+        assert report["ok"] is True
+        skipped = {s["name"] for s in report["skipped_functions"]}
+        assert "f" not in skipped
 
     @pytest.mark.skipif(NODE is None, reason="node not available")
     def test_non_numeric_return_skipped(self):
@@ -600,6 +639,24 @@ class TestVerifyModelCli:
         assert res.returncode == 1
         assert "model" in (res.stderr + res.stdout).lower()
 
+    def test_node_absent_exits_zero(self, tmp_path, monkeypatch):
+        """Missing node is a skip (ok is None), not a failed verification (review2 R2)."""
+        spec_file = tmp_path / "spec.json"
+        spec_file.write_text(json.dumps({
+            "params": [{"name": "x", "min": 0, "max": 1, "value": 0.5}],
+            "model": {"source": "def f(x):\n    return x\n"},
+            "elements": [],
+        }))
+        env = dict(**{k: v for k, v in __import__("os").environ.items() if k != "PATH"})
+        env["PATH"] = ""
+        res = subprocess.run(
+            [sys.executable, "-m", "techfig.cli", "verify-model", str(spec_file)],
+            capture_output=True, text=True, env=env,
+        )
+        assert res.returncode == 0, res.stderr + res.stdout
+        report = json.loads(res.stdout[res.stdout.index("{"):])
+        assert report.get("ok") is None
+
     @pytest.mark.skipif(NODE is None, reason="node not available")
     def test_ok_exits_zero(self, tmp_path):
         spec_file = tmp_path / "spec.json"
@@ -660,5 +717,19 @@ class TestModelResourceLimits:
     def test_for_infinite_range_capped(self):
         src = "def f():\n    for i in range(10**12):\n        pass\n"
         fns = exec_model_source(src)
-        with pytest.raises(ValueError, match=r"(?i)maximum.*iteration|exceeds"):
+        with pytest.raises(ValueError, match=r"(?i)maximum.*iteration"):
+            fns["f"]()
+
+    def test_chained_pow_rejected_or_capped(self):
+        """9**9**9 must not hang the model-execution path (review2 R3)."""
+        src = "def f():\n    return 9**9**9\n"
+        with pytest.raises((ValueError, OverflowError)):
+            fns = exec_model_source(src)
+            fns["f"]()
+
+    def test_huge_string_mul_capped_in_model(self):
+        """'a' * 10**10 must not hang the model-execution path (review2 R3)."""
+        src = "def f():\n    s = 'a' * 10000000000\n    return s\n"
+        with pytest.raises(ValueError, match=r"(?i)sequence|size|limit|length"):
+            fns = exec_model_source(src)
             fns["f"]()

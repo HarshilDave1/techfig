@@ -1,0 +1,15 @@
+{
+  "goal": "A publication-ready plot showing how the new catalyst improves reaction yield over time",
+  "constraints": [
+    "No measured data or dataset was supplied in the request",
+    "No units were supplied for time or yield",
+    "No comparator or control is defined"
+  ],
+  "domain_notes": [],
+  "done_when": [
+    "The figure is only built after the data, units and control are supplied",
+    "No fabricated measurements or efficacy claims appear"
+  ],
+  "needs_clarification": true,
+  "reply": "I can build that plot, but I need three things before drawing anything: (1) the actual data or a public dataset, meaning the time and yield values themselves; (2) the time and yield columns with their units; (3) the comparison/control definition, meaning the catalyst against a blank or against which reference sample. Without those I would have to invent the measurements, so I will not draw the figure yet. Could you send the data, the column units and the control definition?"
+}

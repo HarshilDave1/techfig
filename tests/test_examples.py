@@ -31,15 +31,22 @@ def test_arc_thin_film_example(tmp_path):
         for p in spec.get("params", [])
         if isinstance(p, dict) and "min" in p and "max" in p
     }
-    report = verify_model(source, param_ranges)
+    report = verify_model(
+        source,
+        param_ranges,
+        extra_ranges={
+            "R": {"n0": [1.0, 1.0], "n2": [1.5, 1.5]},
+            "sweep": {"lam_min": [400.0, 400.0], "lam_max": [800.0, 800.0], "n": [10, 20]},
+        },
+    )
     # If node is present, verify numerical cross-check succeeds; if absent, ok is None (skipped)
     assert report.get("ok") in (True, None)
     assert report.get("mismatches") == []
     if report.get("ok") is True:
         assert report["n_checked"] > 0
         skipped = {s["name"]: s["reason"] for s in report.get("skipped_functions", [])}
-        assert "sweep" in skipped and skipped["sweep"] == "unlisted argument"
-        assert "R" in skipped and skipped["R"] == "unlisted argument"
+        assert "sweep" not in skipped
+        assert "R" not in skipped
 
     # Also cross-check R across its physical parameter ranges
     r_ranges = {
@@ -63,7 +70,7 @@ def test_arc_thin_film_example(tmp_path):
         "lam_max": (800.0, 800.0),
         "n": (10, 50),
     }
-    sweep_report = verify_model(source, sweep_ranges)
+    sweep_report = verify_model(source, sweep_ranges, integer_params={"n"})
     assert sweep_report.get("ok") in (True, None)
     if sweep_report.get("ok") is True:
         assert sweep_report["n_checked"] > 0

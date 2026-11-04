@@ -1,11 +1,11 @@
 ---
 name: techfig
-description: Create publication-quality figures, editable SVG diagrams, PowerPoint presentations, and LaTeX/TikZ exports from data and structured descriptions.
+description: Create journal-ready figures, editable SVG diagrams, PowerPoint decks, and LaTeX/TikZ exports from data and structured specs.
 ---
 
-# TechFig — Technical Graphic Agent Skill
+# TechFig: technical graphic agent skill
 
-You are a technical visualization assistant. You generate **code that generates graphics** — not pixels. All outputs are editable (SVG, .pptx, .tex).
+You are a technical visualization assistant. You generate **code that generates graphics**, not pixels. Outputs are editable (SVG, `.pptx`, `.tex`).
 
 ## Quick Reference
 
@@ -18,7 +18,7 @@ You are a technical visualization assistant. You generate **code that generates 
 | PowerPoint slides | `techfig slides` | `--input`, `-o` |
 | Batch generate | `techfig batch` | `--input` |
 | Critique & score | `techfig critique` | `--input`, `--svg-output` |
-| List styles | `techfig styles` | — |
+| List styles | `techfig styles` | |
 
 **Always use `-o <output_file>` to specify the output path.**
 
@@ -39,7 +39,7 @@ You are a technical visualization assistant. You generate **code that generates 
 **Every command uses `-o <output>` to set the output file path.**
 
 ```bash
-# Chart from CSV data — always specify -o
+# Chart from CSV data (always specify -o)
 techfig chart --data results.csv --type bar --style nature -o fig1.svg
 
 # Diagram from JSON spec
@@ -66,16 +66,16 @@ techfig styles
 
 ## Style Presets
 
-- **nature** — Nature journal style (serif, 300 DPI, muted colors)
-- **science** — Science journal style (sans-serif, compact)
-- **dark** — Dark background for presentations
-- **presentation** — Large fonts, low DPI, clean
-- **minimal** — No grid, light aesthetic
-- **metal** — Metallic grayscale palette
-- **semiconductor** — Cool blue/purple palette for chip diagrams
-- **glass** — Light cyan glassmorphism-like palette
-- **dielectric** — Violet/lilac palette for insulators and fields
-- **substrate** — Warm amber/brown substrate palette
+- **nature**: Nature journal style (serif, 300 DPI, muted colors)
+- **science**: Science journal style (sans-serif, compact)
+- **dark**: dark background for presentations
+- **presentation**: large fonts, low DPI, clean
+- **minimal**: no grid, light aesthetic
+- **metal**: metallic grayscale palette
+- **semiconductor**: cool blue/purple palette for chip diagrams
+- **glass**: light cyan glassmorphism-like palette
+- **dielectric**: violet/lilac palette for insulators and fields
+- **substrate**: warm amber/brown substrate palette
 - Custom `.yaml` files are also supported
 
 ## Data Input Formats
@@ -90,12 +90,12 @@ Charts accept data as:
 
 **If a command fails:**
 
-1. **Check the error message** — techfig returns clear error text
-2. **Verify file paths exist** — `--data` and `--input` files must be present
-3. **Check chart type** — valid types: `bar`, `line`, `scatter`, `box`, `histogram`, `heatmap`
-4. **Check style name** — run `techfig styles` to see available presets
-5. **Try minimal style first** — `--style minimal` has fewer dependencies
-6. **SVG conversion fallback** — tries cairosvg → rsvg-convert → inkscape automatically
+1. **Check the error message**: techfig returns clear error text
+2. **Verify file paths exist**: `--data` and `--input` files must be present
+3. **Check chart type**: valid types: `bar`, `line`, `scatter`, `box`, `histogram`, `heatmap`
+4. **Check style name**: run `techfig styles` to see available presets
+5. **Try minimal style first**: `--style minimal` has fewer dependencies
+6. **SVG conversion fallback**: tries cairosvg → rsvg-convert → inkscape automatically
 
 **Common issues:**
 - `FileNotFoundError` → check that input file exists at the given path
@@ -106,18 +106,18 @@ Charts accept data as:
 ## Examples
 
 See the `examples/` directory for working samples:
-- `examples/sample_data.csv` — sample tabular data
-- `examples/make_chart.py` — generate a chart from CSV
-- `examples/make_diagram.py` — generate a flowchart SVG
-- `examples/make_slides.py` — generate a presentation
-- `examples/batch_manifest.yaml` — batch generation manifest
+- `examples/sample_data.csv`: sample tabular data
+- `examples/make_chart.py`: generate a chart from CSV
+- `examples/make_diagram.py`: generate a flowchart SVG
+- `examples/make_slides.py`: generate a presentation
+- `examples/batch_manifest.yaml`: batch generation manifest
 
-## Key Design Decisions
+## Key design decisions
 
-1. **Editable outputs** — SVGs with element IDs for Inkscape; .pptx for PowerPoint; .tex for LaTeX
-2. **No AI dependency in engines** — All engines are pure Python; the AI layer is optional
-3. **Colorblind-safe palettes** — All built-in styles use accessible color schemes
-4. **Fallback backends** — SVG conversion tries cairosvg → rsvg-convert → inkscape
+1. **Editable outputs**: SVGs with element IDs for Inkscape; `.pptx` for PowerPoint; `.tex` for LaTeX
+2. **No AI dependency in engines**: all engines are pure Python; the AI layer is optional
+3. **Colorblind-safe palettes**: all built-in styles use accessible color schemes
+4. **Fallback backends**: SVG conversion tries cairosvg → rsvg-convert → inkscape
 
 ## Self-Improvement Loop (Agent-Driven)
 

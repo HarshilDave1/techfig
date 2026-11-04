@@ -75,18 +75,37 @@ def list_shapes(spec: Dict[str, Any], strict: bool = False) -> List[Dict[str, An
     raw_shapes = {id(el) for el in extract_shapes(spec)}
     shapes: List[Dict[str, Any]] = []
     elements = spec.get("elements", [])
+    taken_ids = {
+        str(el.get("id"))
+        for el in elements
+        if isinstance(el, dict) and "id" in el and el.get("id") is not None
+    }
     for idx, el in enumerate(elements):
         if not isinstance(el, dict):
             continue
-        if id(el) in raw_shapes:
+        if id(el) not in raw_shapes:
+            continue
+        try:
             bbox = _shape_bbox(el)
-            shape_id = el.get("id") or f"shape_{idx}"
-            shapes.append({
-                "id": str(shape_id),
-                "type": el.get("type"),
-                "bbox": bbox,
-                "el_index": idx,
-            })
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(
+                f"elements[{idx}] has a non-numeric dimension (type={el.get('type')!r}): {exc}"
+            ) from exc
+        if "id" in el and el.get("id") is not None:
+            shape_id = str(el.get("id"))
+        else:
+            shape_id = f"shape_{idx}"
+            n = 0
+            while shape_id in taken_ids:
+                n += 1
+                shape_id = f"shape_{idx}_{n}"
+            taken_ids.add(shape_id)
+        shapes.append({
+            "id": shape_id,
+            "type": el.get("type"),
+            "bbox": bbox,
+            "el_index": idx,
+        })
     return shapes
 
 
@@ -242,26 +261,38 @@ def enumerate_actions(
 def apply_action(spec: Dict[str, Any], action: Dict[str, Any]) -> Dict[str, Any]:
     """Return a new deep-copied spec with the target shape's center offset by dx/dy.
 
-    The original spec is not mutated. Raises ValueError if shape_id is unknown.
+    Prefer ``el_index`` so duplicate ids move the intended shape. Fall back to
+    ``shape_id`` when no index is given. The original spec is not mutated.
     """
-    shape_id = action.get("shape_id")
-    if shape_id is None:
-        raise ValueError("Action must contain 'shape_id'")
-
     new_spec = copy.deepcopy(spec)
-    shapes = list_shapes(new_spec)
-    target_shape = None
-    for s in shapes:
-        if s["id"] == str(shape_id):
-            target_shape = s
-            break
-
-    if target_shape is None:
-        raise ValueError(f"Unknown shape_id: {shape_id!r}")
+    elements = new_spec.get("elements", [])
+    el_index = action.get("el_index")
+    if el_index is not None:
+        try:
+            idx = int(el_index)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid el_index: {el_index!r}") from exc
+        if idx < 0 or idx >= len(elements):
+            raise ValueError(f"el_index {idx} out of range")
+        el = elements[idx]
+        if not isinstance(el, dict):
+            raise ValueError(f"elements[{idx}] is not a shape dict")
+    else:
+        shape_id = action.get("shape_id")
+        if shape_id is None:
+            raise ValueError("Action must contain 'el_index' or 'shape_id'")
+        shapes = list_shapes(new_spec)
+        target_shape = None
+        for s in shapes:
+            if s["id"] == str(shape_id):
+                target_shape = s
+                break
+        if target_shape is None:
+            raise ValueError(f"Unknown shape_id: {shape_id!r}")
+        el = elements[target_shape["el_index"]]
 
     dx = float(action.get("dx", 0.0))
     dy = float(action.get("dy", 0.0))
-    el = new_spec.get("elements", [])[target_shape["el_index"]]
     el["x"] = float(el.get("x", 0.0)) + dx
     el["y"] = float(el.get("y", 0.0)) + dy
     return new_spec

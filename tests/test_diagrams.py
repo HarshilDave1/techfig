@@ -5,6 +5,22 @@ from techfig.engines.diagrams import create_flowchart, create_diagram
 from techfig.utils.svg_builder import SVGBuilder
 
 
+def test_whole_field_numeric_text_binding_renders(tmp_path):
+    """A box whose text is a whole-field numeric binding must not crash drawsvg."""
+    from techfig.engines.sketch_interpreter import render_from_spec
+
+    spec = {
+        "params": [{"name": "v", "min": 0, "max": 1, "step": 0.1, "value": 0.5}],
+        "elements": [{"type": "box", "id": "b1", "x": 0, "y": 0, "w": 80, "h": 40, "text": "{{v}}"}],
+        "connections": [],
+    }
+    out = tmp_path / "numeric_text.svg"
+    render_from_spec(spec, str(out))
+    assert out.is_file()
+    svg = out.read_text(encoding="utf-8")
+    assert "0.5" in svg
+
+
 def test_create_basic_flowchart(tmp_path):
     out = str(tmp_path / "flowchart.svg")
     nodes = [
