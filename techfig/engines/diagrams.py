@@ -488,7 +488,9 @@ def create_diagram(
                 float(el.get("x1", 0)), float(el.get("y1", 0)),
                 float(el.get("x2", 100)), float(el.get("y2", 0)),
                 text=text, stroke_color=el.get("stroke_color", color),
-                element_id=el_id, **style_kw,
+                element_id=el_id,
+                **({"stroke_width": el["stroke_width"]} if "stroke_width" in el else {}),
+                **style_kw,
             )
 
         elif el_type == "arrow":
@@ -500,7 +502,9 @@ def create_diagram(
                 float(el.get("x2", 100)), float(el.get("y2", 0)),
                 text=text, stroke_color=color,
                 curve=float(curve) if curve is not None else None,
-                element_id=el_id, **style_kw,
+                element_id=el_id,
+                **({"stroke_width": el["stroke_width"]} if "stroke_width" in el else {}),
+                **style_kw,
             )
 
         elif el_type == "path":
@@ -525,6 +529,7 @@ def create_diagram(
                 closed=bool(el.get("closed", False)),
                 arrowhead=el.get("arrowhead", "none"),
                 element_id=el_id,
+                **({"stroke_width": el["stroke_width"]} if "stroke_width" in el else {}),
                 **style_kw,
             )
 

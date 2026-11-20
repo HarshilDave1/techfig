@@ -895,6 +895,9 @@ class SVGBuilder:
     ) -> None:
         """Add a plain line (no arrowhead). Supports stroke_dash for dashed lines."""
         style_attrs, kwargs = self._extract_style_kwargs(kwargs, default_fill_opacity=-1)
+        # A per-element stroke width overrides the document default for this
+        # line only; geometry (endpoints) is untouched.
+        stroke_width = float(kwargs.pop("stroke_width", self._stroke_width()))
         label_y_override = kwargs.pop("label_y_override", None)
         color = self._stroke_color(stroke_color)
         id_attrs = {"id": element_id} if element_id else {}
@@ -902,7 +905,7 @@ class SVGBuilder:
         self.drawing.append(draw.Line(
             x1, y1, x2, y2,
             stroke=color,
-            stroke_width=self._stroke_width(),
+            stroke_width=stroke_width,
             **id_attrs,
             **style_attrs,
             **kwargs,
@@ -941,6 +944,8 @@ class SVGBuilder:
         arrow to the right of the start→end direction, negative to the left.
         """
         style_attrs, kwargs = self._extract_style_kwargs(kwargs, default_fill_opacity=-1)
+        # Per-element override; the path geometry (start/end/curve) is unchanged.
+        stroke_width = float(kwargs.pop("stroke_width", self._stroke_width()))
         color = self._stroke_color(stroke_color)
 
         arrow_marker = draw.Marker(-0.1, -0.5, 0.9, 0.5, scale=8, orient="auto")
@@ -950,7 +955,7 @@ class SVGBuilder:
 
         path = draw.Path(
             stroke=color,
-            stroke_width=self._stroke_width(),
+            stroke_width=stroke_width,
             fill="none",
             marker_end=arrow_marker,
             **({"id": element_id} if element_id else {}),
@@ -1011,6 +1016,8 @@ class SVGBuilder:
             raise ValueError("add_path requires at least 2 points")
 
         style_attrs, kwargs = self._extract_style_kwargs(kwargs, default_fill_opacity=-1)
+        # Per-element override; the point list and its rendered `d` stay exact.
+        stroke_width = float(kwargs.pop("stroke_width", self._stroke_width()))
         color = self._stroke_color(stroke_color)
 
         marker = None
@@ -1030,7 +1037,7 @@ class SVGBuilder:
         fill = "none" if not closed else color
         path = draw.Path(
             stroke=color,
-            stroke_width=self._stroke_width(),
+            stroke_width=stroke_width,
             fill=fill,
             marker_end=marker,
             marker_start=start_marker,
