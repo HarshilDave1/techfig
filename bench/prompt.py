@@ -4,7 +4,7 @@ Frozen alongside the tasks: what the model is shown changes scores enormously,
 so PROMPT_VERSION is recorded in every result row and runs with different
 versions are flagged as incomparable in the report.
 
-The model is a single-shot spec author: it sees the techfig skill doc plus one
+The model is a single-shot spec author: it sees the scintillate skill doc plus one
 worked example and returns a file bundle. It does not get tool access and does
 not iterate. That isolates "can this model author a correct spec" from "can
 this model drive an agent loop", which is a separate question.
@@ -28,10 +28,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE_DIR = REPO_ROOT / "examples" / "arc_thin_film"
 
 SYSTEM_PROMPT = """\
-You are a scientific figure author using techfig, a code-first diagram toolkit.
+You are a scientific figure author using scintillate, a code-first diagram toolkit.
 
 You write JSON diagram specs and restricted-Python model code. You never write \
-SVG, HTML or JavaScript by hand — techfig renders those from your spec.
+SVG, HTML or JavaScript by hand — scintillate renders those from your spec.
 
 OUTPUT FORMAT (strict)
 
@@ -57,22 +57,22 @@ def _element_type_reference() -> str:
     """The authoritative element-type list, read from the linter at runtime.
 
     Sourced from code rather than hardcoded so the prompt cannot drift out of
-    sync with what techfig actually accepts.
+    sync with what scintillate actually accepts.
     """
-    from techfig.engines.geo_linter import DIAGRAM_ELEMENT_TYPES
+    from scintillate.engines.geo_linter import DIAGRAM_ELEMENT_TYPES
 
     return ", ".join(f"`{t}`" for t in sorted(DIAGRAM_ELEMENT_TYPES))
 
 
 def _element_field_reference() -> str:
-    """The per-type field table, lifted from techfig's own sketch prompt.
+    """The per-type field table, lifted from scintillate's own sketch prompt.
 
     Hand-copying this table would guarantee drift: the benchmark would start
-    penalising models for using fields techfig had since added, or rewarding
+    penalising models for using fields scintillate had since added, or rewarding
     fields it had dropped. Extracting it at runtime keeps the benchmark
     measuring the model rather than the staleness of this file.
     """
-    from techfig.engines.sketch_interpreter import SKETCH_PROMPT
+    from scintillate.engines.sketch_interpreter import SKETCH_PROMPT
 
     start = SKETCH_PROMPT.find("## Available element types")
     end = SKETCH_PROMPT.find("## Coordinate system")
@@ -245,7 +245,7 @@ def _math_name_reference() -> str:
     A hand-copied list advertised radians/degrees/sinh etc., which the
     transpiler rejects -- models were failed for following the prompt.
     """
-    from techfig.engines import model_transpile as mt
+    from scintillate.engines import model_transpile as mt
 
     names = sorted(set(mt._MATH_FUNCS) | set(mt._MATH_CONST))
     return "`" + " ".join(names) + "`"
@@ -275,7 +275,7 @@ def build_messages(task: Task) -> List[Dict[str, str]]:
     files_line = ", ".join(f"`{f}`" for f in task.required_files)
 
     user = (
-        f"# techfig reference\n\n{reference}\n\n"
+        f"# scintillate reference\n\n{reference}\n\n"
         f"{example_block}\n"
         "---\n\n"
         f"# Your task\n\n{task.prompt}\n\n"

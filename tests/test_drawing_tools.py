@@ -8,10 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from techfig.utils.svg_builder import SVGBuilder
-from techfig.engines.diagrams import create_diagram
-from techfig.engines.sketch_interpreter import validate_spec, get_diagram_schema
-from techfig.utils.boolean import boolean_paths, shape_bounds
+from scintillate.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_diagram
+from scintillate.engines.sketch_interpreter import validate_spec, get_diagram_schema
+from scintillate.utils.boolean import boolean_paths, shape_bounds
 
 
 # ---- SVGBuilder.add_polygon ------------------------------------------------

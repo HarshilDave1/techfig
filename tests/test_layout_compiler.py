@@ -3,7 +3,7 @@
 Vision-bench failure mode: models emit a valid schema, then walk content off a
 centered 1200×800 canvas. compile_layout() is a deterministic post-LLM pass.
 """
-from techfig.engines.geo_linter import compile_layout
+from scintillate.engines.geo_linter import compile_layout
 
 
 def _overflow_two_boxes():
@@ -69,7 +69,7 @@ def test_compile_layout_does_not_shrink_already_fitting_canvas():
 
 def test_render_from_spec_grows_canvas_to_fit(tmp_path):
     """reconstruct must compile layout before drawing, not clip overflow."""
-    from techfig.engines.sketch_interpreter import render_from_spec
+    from scintillate.engines.sketch_interpreter import render_from_spec
 
     spec = _overflow_two_boxes()
     out = tmp_path / "fit.svg"

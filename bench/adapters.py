@@ -457,7 +457,7 @@ class _greedy_layout:
     """Force the deterministic layout fallback instead of unmetered Jev calls."""
 
     def __enter__(self):
-        from techfig.engines import layout_loop
+        from scintillate.engines import layout_loop
 
         self.previous = layout_loop.make_jev_picker
 
@@ -468,7 +468,7 @@ class _greedy_layout:
         return self
 
     def __exit__(self, *exc):
-        from techfig.engines import layout_loop
+        from scintillate.engines import layout_loop
 
         layout_loop.make_jev_picker = self.previous
         return False

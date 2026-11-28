@@ -1,7 +1,7 @@
 """Model invocation, the tier roster, and offline fixture providers.
 
 Real models go through litellm against whatever OpenAI-compatible endpoint
-``techfig.engines.llm_defaults`` resolves. Fixture providers need no network
+``scintillate.engines.llm_defaults`` resolves. Fixture providers need no network
 and exist so the harness itself can be tested and regression-checked without
 spending money -- see ``python -m bench selftest``.
 """
@@ -133,7 +133,7 @@ def call_model(
 
     litellm.suppress_debug_info = True
 
-    from techfig.engines.llm_defaults import completion_kwargs
+    from scintillate.engines.llm_defaults import completion_kwargs
 
     kwargs = completion_kwargs(temperature=temperature)
     if seed is not None:
@@ -223,7 +223,7 @@ def _fixture_completion(
     """Replay a canned response. ``fixture:<name>`` reads ``fixtures/<name>/``.
 
     Used to exercise the full grading pipeline with zero cost and zero
-    variance, so a change in scores after a techfig edit is unambiguously
+    variance, so a change in scores after a scintillate edit is unambiguously
     caused by that edit.
     """
     name = model_id.split(":", 1)[1]

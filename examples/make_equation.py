@@ -5,7 +5,7 @@ Outputs land in ./output/equations/
 """
 import os
 
-from techfig.engines.equations import render_equation
+from scintillate.engines.equations import render_equation
 
 OUT_DIR = os.path.join("output", "equations")
 os.makedirs(OUT_DIR, exist_ok=True)

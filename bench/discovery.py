@@ -21,6 +21,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
+from scintillate.utils.env import get_env
+
 from .catalog import (
     DEFAULT_DISCOVERY_DIR,
     Catalog,
@@ -47,12 +49,12 @@ def catalog_url_for(api_base: Optional[str] = None) -> str:
     read from Venice's public ``/models``. That is the same id space the proxy
     serves -- checked by id, not assumed -- and it needs no key.
     """
-    override = os.getenv("TECHFIG_EVAL_CATALOG_URL")
+    override = get_env("EVAL_CATALOG_URL")
     if override:
         return override
     from urllib.parse import urlparse
 
-    from techfig.engines.llm_defaults import DEFAULT_API_BASE
+    from scintillate.engines.llm_defaults import DEFAULT_API_BASE
 
     base = api_base or os.getenv("LLM_API_BASE") or DEFAULT_API_BASE
     host = urlparse(base).hostname or ""
@@ -76,7 +78,7 @@ def fetch_catalog(
     """
     import requests
 
-    from techfig.engines.llm_defaults import _api_key
+    from scintillate.engines.llm_defaults import _api_key
 
     url = catalog_url or catalog_url_for(api_base)
     key = api_key or os.getenv("LLM_API_KEY") or _api_key()

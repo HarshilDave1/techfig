@@ -1,6 +1,6 @@
 {
   "_comment": [
-    "Model roster for the techfig benchmark, grouped into the three product tiers.",
+    "Model roster for the scintillate benchmark, grouped into the three product tiers.",
     "",
     "IDs here must resolve on whatever endpoint LLM_API_BASE points at. They are",
     "NOT verified for you -- run `python -m bench probe` to check which ones answer",

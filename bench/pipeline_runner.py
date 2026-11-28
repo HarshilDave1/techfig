@@ -274,7 +274,7 @@ def run_campaign(
     if catalog is None:
         raise SystemExit(
             "no catalog snapshot found; run `python -m bench discover` first "
-            "(or set TECHFIG_EVAL_CATALOG)"
+            "(or set SCINTILLATE_EVAL_CATALOG)"
         )
 
     case_list = list(cases)

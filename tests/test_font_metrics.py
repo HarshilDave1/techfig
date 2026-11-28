@@ -3,7 +3,7 @@
 Replaces the old ``len(text) * size * 0.6`` heuristic, which over-estimated
 narrow glyphs (``iii``) and under-estimated wide ones (``WWW``).
 """
-from techfig.utils.svg_builder import SVGBuilder, _text_width
+from scintillate.utils.svg_builder import SVGBuilder, _text_width
 
 
 def _heuristic(text: str, size: float) -> float:

@@ -1,6 +1,6 @@
 """Test the slide engine."""
 import os
-from techfig.engines.slides import create_presentation
+from scintillate.engines.slides import create_presentation
 
 
 def test_create_basic_presentation(tmp_path):
@@ -35,7 +35,7 @@ def test_slides_with_speaker_notes(tmp_path):
 def test_slides_with_generated_image(tmp_path):
     """Test embedding a PNG image into a slide."""
     import pandas as pd
-    from techfig.engines.figures import create_chart
+    from scintillate.engines.figures import create_chart
 
     # Generate a chart to embed
     df = pd.DataFrame({"x": [1, 2, 3], "y": [4, 5, 6]})

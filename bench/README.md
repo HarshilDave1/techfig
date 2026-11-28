@@ -1,14 +1,14 @@
-# techfig benchmark
+# scintillate benchmark
 
 Measures two things with one harness:
 
-1. **Which models can author techfig specs** — so the cheap / balanced / smart
+1. **Which models can author scintillate specs** — so the cheap / balanced / smart
    product tiers can be set from evidence instead of guesswork.
-2. **Whether a techfig change helped** — same models, same tasks, different
+2. **Whether a scintillate change helped** — same models, same tasks, different
    commit.
 
 Grading is **fully deterministic**. No LLM judge: every number comes from
-techfig's own engines (`geo_linter`, `params`, `model_transpile`,
+scintillate's own engines (`geo_linter`, `params`, `model_transpile`,
 `html_linter`, `explain`). That keeps the benchmark cheap, reproducible, and
 free of a second source of noise.
 
@@ -32,8 +32,8 @@ open bench_results/report.html
 
 ## What a model is asked to do
 
-A model is a **single-shot spec author**. It sees a techfig reference (element
-table and coordinate rules extracted from techfig's own source at runtime), one
+A model is a **single-shot spec author**. It sees a scintillate reference (element
+table and coordinate rules extracted from scintillate's own source at runtime), one
 worked example, and a task description. It returns a file bundle:
 
 ````
@@ -122,13 +122,13 @@ model receives.
 - **Model × task heatmap** — where a tier actually breaks down.
 - **Failure analysis** — which gate stopped each failed attempt. Fix this first.
 - **Per-task detail** — check-level pass rates. *A check every model fails is
-  usually an unclear prompt or a techfig gap, not a model gap.*
+  usually an unclear prompt or a scintillate gap, not a model gap.*
 
 The page warns you when a comparison is invalid: different harness/prompt
 versions, mismatched repeat counts, a dirty working tree, or attempts that died
 before grading.
 
-## Tracking techfig changes
+## Tracking scintillate changes
 
 ```bash
 git checkout main          && python -m bench run --label before
@@ -147,8 +147,8 @@ Two things make these deltas trustworthy:
   you would want to detect. The report shows ± across repeats and warns when
   repeats are low.
 - **`python -m bench selftest`** grades checked-in fixtures with no network at
-  all. The known-good fixture should keep clearing its gates across techfig
-  changes; if it stops, that is a techfig regression, and selftest exits
+  all. The known-good fixture should keep clearing its gates across scintillate
+  changes; if it stops, that is a scintillate regression, and selftest exits
   non-zero. Cheap enough for CI.
 
 ## Configuration
@@ -159,7 +159,7 @@ runs stay interpretable. A model with `usd_per_m_input: null` reports `n/a`
 rather than a misleading `$0`.
 
 Model ids resolve against whatever `LLM_API_BASE` points at (see
-`techfig/engines/llm_defaults.py`). The shipped roster is a **template** — the
+`scintillate/engines/llm_defaults.py`). The shipped roster is a **template** — the
 ids are not verified for you. Run `python -m bench probe` before trusting a
 sweep.
 
@@ -172,8 +172,8 @@ that boundary as not comparable, instead of silently mixing a grading change
 into what looks like a model result.
 
 The element table and coordinate rules in the prompt are **extracted from
-techfig's source at runtime** rather than copied. Copying would guarantee drift:
-the benchmark would eventually penalise models for using fields techfig had
+scintillate's source at runtime** rather than copied. Copying would guarantee drift:
+the benchmark would eventually penalise models for using fields scintillate had
 since added.
 
 ## Files

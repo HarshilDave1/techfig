@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Showcase: Generate one example per TechFig engine.
+"""Showcase: Generate one example per Scintillate engine.
 
-This script demonstrates the full TechFig toolkit by generating:
+This script demonstrates the full Scintillate toolkit by generating:
   1. Multi-chart gallery   — Figures engine (matplotlib/seaborn)
   2. Neural network diagram — Diagram engine (SVG)
   3. LaTeX/TikZ export      — TikZ engine (pgfplots + tikz)
@@ -30,7 +30,7 @@ OUT.mkdir(exist_ok=True)
 
 def showcase_figures():
     """Generate four chart types using the figures engine."""
-    from techfig.engines.figures import create_chart
+    from scintillate.engines.figures import create_chart
 
     data_path = str(project_root / "examples" / "sample_data.csv")
 
@@ -71,7 +71,7 @@ def showcase_figures():
 
 def showcase_neural_network():
     """Generate a feed-forward neural network diagram (3 layers)."""
-    from techfig.engines.diagrams import create_diagram
+    from scintillate.engines.diagrams import create_diagram
 
     # Layer positions (centered to avoid right-side clipping)
     layers = {
@@ -154,7 +154,7 @@ def showcase_neural_network():
 
 def showcase_tikz():
     """Export a chart and a diagram as standalone .tex files."""
-    from techfig.engines.tikz_export import chart_to_tikz, diagram_to_tikz
+    from scintillate.engines.tikz_export import chart_to_tikz, diagram_to_tikz
 
     data_path = str(project_root / "examples" / "sample_data.csv")
     paths = []
@@ -207,7 +207,7 @@ def showcase_tikz():
 
 def showcase_interactive():
     """Generate an interactive Plotly scatter chart as an HTML widget."""
-    from techfig.engines.interactive import create_interactive_chart
+    from scintillate.engines.interactive import create_interactive_chart
 
     data_path = str(project_root / "examples" / "sample_data.csv")
     out = str(OUT / "showcase_interactive.html")
@@ -241,7 +241,7 @@ def showcase_interactive():
 
 if __name__ == "__main__":
     print("=" * 60)
-    print("  TechFig Showcase — All Engines")
+    print("  Scintillate Showcase — All Engines")
     print("=" * 60)
 
     print("\n[1/4] Figures engine — multi-chart gallery")

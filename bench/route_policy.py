@@ -35,6 +35,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from scintillate.utils.env import get_env
+
 ROUTE_POLICY_SCHEMA = "techfig-route-policy/1.0.0"
 ROUTE_POLICY_FILENAME = "route_policy.json"
 
@@ -138,7 +140,7 @@ class RoutePolicy:
 
     @classmethod
     def default_path(cls, results_dir: Path | str) -> Path:
-        override = os.getenv("TECHFIG_ROUTE_POLICY")
+        override = get_env("ROUTE_POLICY")
         return Path(override) if override else Path(results_dir) / ROUTE_POLICY_FILENAME
 
     # ---------------------------------------------------------------- queries

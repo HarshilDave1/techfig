@@ -1,8 +1,8 @@
 """Security tests for HTML/JS injection prevention (t_69d4945a)."""
 import re
 
-from techfig.engines.explain import render_explainer
-from techfig.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.explain import render_explainer
+from scintillate.engines.interactive_svg import create_interactive_svg
 
 
 HOSTILE_PAYLOAD = "</script><script>window.PWNED=1</script>"
@@ -139,7 +139,7 @@ status: established {HOSTILE_PAYLOAD}
 
 # Introduction
 
-```techfig interactive caption="{HOSTILE_PAYLOAD}"
+```scintillate interactive caption="{HOSTILE_PAYLOAD}"
 {{
   "canvas": {{"width": 400, "height": 300}},
   "params": [{{"name": "p", "min": 0, "max": 10, "step": 1, "value": 2}}],
@@ -147,7 +147,7 @@ status: established {HOSTILE_PAYLOAD}
 }}
 ```
 
-```techfig caption="{HOSTILE_PAYLOAD}"
+```scintillate caption="{HOSTILE_PAYLOAD}"
 {{
   "canvas": {{"width": 200, "height": 100}},
   "elements": [{{"type": "box", "x": 20, "y": 20, "w": 30, "h": 20}}]

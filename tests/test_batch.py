@@ -3,7 +3,7 @@ import json
 import os
 import pytest
 import pandas as pd
-from techfig.engines.batch import batch_generate
+from scintillate.engines.batch import batch_generate
 
 
 @pytest.fixture

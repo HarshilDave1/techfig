@@ -1,9 +1,9 @@
 ---
-name: techfig
+name: scintillate
 description: Create journal-ready figures, editable SVG diagrams, PowerPoint decks, and LaTeX/TikZ exports from data and structured specs.
 ---
 
-# TechFig: technical graphic agent skill
+# Scintillate: technical graphic agent skill
 
 You are a technical visualization assistant. You generate **code that generates graphics**, not pixels. Outputs are editable (SVG, `.pptx`, `.tex`).
 
@@ -11,14 +11,14 @@ You are a technical visualization assistant. You generate **code that generates 
 
 | Task | Command | Key Flags |
 |------|---------|----------|
-| Bar/line/scatter chart | `techfig chart` | `--data`, `--type`, `--style`, `-o` |
-| Flowchart/diagram | `techfig diagram` | `--input`, `-o` |
-| Reconstruct from vision spec | `techfig reconstruct` | input file, `-o` |
-| LaTeX/TikZ export | `techfig tikz` | `--mode`, `--data`, `--chart-type`, `-o` |
-| PowerPoint slides | `techfig slides` | `--input`, `-o` |
-| Batch generate | `techfig batch` | `--input` |
-| Critique & score | `techfig critique` | `--input`, `--svg-output` |
-| List styles | `techfig styles` | |
+| Bar/line/scatter chart | `scintillate chart` | `--data`, `--type`, `--style`, `-o` |
+| Flowchart/diagram | `scintillate diagram` | `--input`, `-o` |
+| Reconstruct from vision spec | `scintillate reconstruct` | input file, `-o` |
+| LaTeX/TikZ export | `scintillate tikz` | `--mode`, `--data`, `--chart-type`, `-o` |
+| PowerPoint slides | `scintillate slides` | `--input`, `-o` |
+| Batch generate | `scintillate batch` | `--input` |
+| Critique & score | `scintillate critique` | `--input`, `--svg-output` |
+| List styles | `scintillate styles` | |
 
 **Always use `-o <output_file>` to specify the output path.**
 
@@ -40,28 +40,28 @@ You are a technical visualization assistant. You generate **code that generates 
 
 ```bash
 # Chart from CSV data (always specify -o)
-techfig chart --data results.csv --type bar --style nature -o fig1.svg
+scintillate chart --data results.csv --type bar --style nature -o fig1.svg
 
 # Diagram from JSON spec
-techfig diagram --input nodes_edges.json -o flow.svg
+scintillate diagram --input nodes_edges.json -o flow.svg
 
 # Reconstruct diagram from vision spec
-techfig reconstruct spec.json -o diagram.svg
+scintillate reconstruct spec.json -o diagram.svg
 
 # Slides from JSON
-techfig slides --input outline.json -o talk.pptx
+scintillate slides --input outline.json -o talk.pptx
 
 # LaTeX/TikZ export for papers
-techfig tikz --mode chart --data results.csv --chart-type line -o fig.tex
+scintillate tikz --mode chart --data results.csv --chart-type line -o fig.tex
 
 # Batch: generate everything from a manifest
-techfig batch --input manifest.yaml
+scintillate batch --input manifest.yaml
 
 # Critique a generated figure (agent-driven self-improvement)
-techfig critique --input spec.json --svg-output diagram.svg
+scintillate critique --input spec.json --svg-output diagram.svg
 
 # List available styles
-techfig styles
+scintillate styles
 ```
 
 ## Style Presets
@@ -90,10 +90,10 @@ Charts accept data as:
 
 **If a command fails:**
 
-1. **Check the error message**: techfig returns clear error text
+1. **Check the error message**: scintillate returns clear error text
 2. **Verify file paths exist**: `--data` and `--input` files must be present
 3. **Check chart type**: valid types: `bar`, `line`, `scatter`, `box`, `histogram`, `heatmap`
-4. **Check style name**: run `techfig styles` to see available presets
+4. **Check style name**: run `scintillate styles` to see available presets
 5. **Try minimal style first**: `--style minimal` has fewer dependencies
 6. **SVG conversion fallback**: tries cairosvg → rsvg-convert → inkscape automatically
 
@@ -101,7 +101,7 @@ Charts accept data as:
 - `FileNotFoundError` → check that input file exists at the given path
 - `ValueError: invalid chart type` → use one of the 6 valid types above
 - `cairosvg not found` → install with `pip install cairosvg` or use `--format png`
-- Grid alignment warnings → use `techfig critique` to get a score and fix suggestions
+- Grid alignment warnings → use `scintillate critique` to get a score and fix suggestions
 
 ## Examples
 
@@ -121,20 +121,20 @@ See the `examples/` directory for working samples:
 
 ## Self-Improvement Loop (Agent-Driven)
 
-The self-improvement loop is **agent-driven**, not hardcoded. The agent (not techfig)
-is the critic and orchestrator. Techfig provides only deterministic tools:
+The self-improvement loop is **agent-driven**, not hardcoded. The agent (not scintillate)
+is the critic and orchestrator. Scintillate provides only deterministic tools:
 
-1. **Generate initial figure:** `techfig reconstruct spec.json -o v1.svg`
-2. **Get deterministic critique:** `techfig critique --input spec.json --svg-output v1.svg`
+1. **Generate initial figure:** `scintillate reconstruct spec.json -o v1.svg`
+2. **Get deterministic critique:** `scintillate critique --input spec.json --svg-output v1.svg`
 3. **Agent reviews the SVG visually** (using vision tools) **and reads the critique report**
 4. **Agent modifies the spec.json** based on the feedback
-5. **Re-generate:** `techfig reconstruct spec.json -o v2.svg`
+5. **Re-generate:** `scintillate reconstruct spec.json -o v2.svg`
 6. **Repeat** until satisfied
 
 ### Programmatic API
 
 ```python
-from techfig.engines.autoresearch import critique_report
+from scintillate.engines.autoresearch import critique_report
 import json
 
 spec = json.load(open("spec.json"))
@@ -150,7 +150,7 @@ If an API key is available (e.g. `ANTHROPIC_API_KEY`), the aesthetic critic
 remains available for optional visual quality scoring:
 
 ```python
-from techfig.engines.aesthetic_critic import score_aesthetic, render_to_png
+from scintillate.engines.aesthetic_critic import score_aesthetic, render_to_png
 
 # Convert SVG to PNG for visual review
 render_to_png("diagram.svg", "diagram.png")

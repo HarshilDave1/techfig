@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from techfig.engines import jev_client
+from scintillate.engines import jev_client
 
 
 def test_build_questions_has_all_dims():

@@ -10,7 +10,7 @@ import urllib.error
 
 import pytest
 
-from techfig.engines import jev_client, layout_loop
+from scintillate.engines import jev_client, layout_loop
 
 
 class _Recorder:

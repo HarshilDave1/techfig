@@ -3,11 +3,11 @@ import json
 import re
 from pathlib import Path
 
-from techfig.engines.explain import assemble_explainer_page
-from techfig.engines.interactive_svg import create_interactive_svg
-from techfig.engines.model_transpile import verify_model
-from techfig.engines.params import load_model_source
-from techfig.engines.sketch_interpreter import render_from_json
+from scintillate.engines.explain import assemble_explainer_page
+from scintillate.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.model_transpile import verify_model
+from scintillate.engines.params import load_model_source
+from scintillate.engines.sketch_interpreter import render_from_json
 
 
 def test_arc_thin_film_example(tmp_path):

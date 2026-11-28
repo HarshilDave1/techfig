@@ -3,7 +3,7 @@ import os
 
 import pytest
 
-from techfig.engines.equations import render_equation, _ensure_math_delimiters
+from scintillate.engines.equations import render_equation, _ensure_math_delimiters
 
 
 # ---- delimiter wrapping ---------------------------------------------------

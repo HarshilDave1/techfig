@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 
 import pytest
 
-from techfig.engines.diagrams import create_diagram
-from techfig.engines.sketch_interpreter import render_from_spec
+from scintillate.engines.diagrams import create_diagram
+from scintillate.engines.sketch_interpreter import render_from_spec
 
 REPORTS = Path('/home/llamapc/.hermes/reports/scintillate-models-20261102/generation-null-content')
 

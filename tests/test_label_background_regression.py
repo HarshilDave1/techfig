@@ -6,7 +6,7 @@ at the box's right edge (e.g. '700 nm' -540 -> 648, title 0 -> 1021.2) and
 ``compile_layout`` then grew the canvas to 2941px, masking the misplacement.
 Backgrounds are decorative fills, not collisions.
 """
-from techfig.engines.geo_linter import _park_labels, compile_layout
+from scintillate.engines.geo_linter import _park_labels, compile_layout
 
 CANVAS = {"width": 1200, "height": 800}
 

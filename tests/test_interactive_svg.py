@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.interactive_svg import create_interactive_svg
-from techfig.engines.model_transpile import expr_to_js
-from techfig.engines.params import safe_eval
+from scintillate.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.model_transpile import expr_to_js
+from scintillate.engines.params import safe_eval
 
 NODE = shutil.which("node")
 
@@ -293,7 +293,7 @@ class TestCli:
         out = tmp_path / "widget.html"
         res = subprocess.run(
             [
-                sys.executable, "-m", "techfig.cli", "interactive",
+                sys.executable, "-m", "scintillate.cli", "interactive",
                 str(spec_path), "-o", str(out), "--title", "Demo",
             ],
             capture_output=True, text=True,

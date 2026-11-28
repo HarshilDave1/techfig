@@ -1,8 +1,8 @@
 """Benchmark runner: tasks x models x repeats -> one result JSON per run.
 
-Every run records the techfig git SHA and working-tree cleanliness alongside
+Every run records the scintillate git SHA and working-tree cleanliness alongside
 the model roster, because this harness measures two axes at once -- model
-quality and techfig code changes -- and a result without a SHA can only
+quality and scintillate code changes -- and a result without a SHA can only
 answer the first.
 """
 
@@ -31,7 +31,7 @@ DEFAULT_RESULTS_DIR = REPO_ROOT / "bench_results"
 
 
 def git_state() -> Dict[str, Any]:
-    """The techfig revision a run measured. Without this, run-over-run deltas
+    """The scintillate revision a run measured. Without this, run-over-run deltas
     are uninterpretable."""
 
     def _git(*args: str) -> str:

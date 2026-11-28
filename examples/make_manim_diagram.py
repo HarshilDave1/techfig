@@ -1,5 +1,5 @@
 import argparse
-from techfig.engines.animations import create_animation
+from scintillate.engines.animations import create_animation
 
 def main():
     parser = argparse.ArgumentParser(description="Create a simple diagram animated by Manim.")

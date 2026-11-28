@@ -42,6 +42,9 @@ cd /home/llamapc/.hermes/profiles/scientist/projects/techfig && \
   -m bench.scheduled_eval weekly --yes --json >> /home/llamapc/.hermes/reports/2026-10-20-scintillate-tier-eval/discovery/scheduled-eval-cli.jsonl
 ```
 
+(The checkout directory is still named `techfig`; it moves only when the GitHub
+repository itself is renamed, which is a separate human step.)
+
 Do not enable either job yet. When the controller records the first successful
 corrected comparison, install the weekly line (daily optional) as a shell/cron
 job. Exit code `0` means a handled outcome (including `planned`,

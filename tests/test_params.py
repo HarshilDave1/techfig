@@ -3,12 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.params import (
+from scintillate.engines.params import (
     UnsafeExpression,
     resolve_spec,
     safe_eval,
 )
-from techfig.engines.sketch_interpreter import render_from_spec
+from scintillate.engines.sketch_interpreter import render_from_spec
 
 
 class TestSafeEvalWhitelist:

@@ -84,7 +84,7 @@ def _install_wire(monkeypatch, bodies):
 
     monkeypatch.setattr("bench.transport.sdk_completion", lambda: call_sdk)
     monkeypatch.setattr(
-        "techfig.engines.llm_defaults._api_key", lambda: "test-key"
+        "scintillate.engines.llm_defaults._api_key", lambda: "test-key"
     )
     return state
 

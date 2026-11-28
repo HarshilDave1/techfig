@@ -87,7 +87,7 @@ def endpoint_identity(api_base: Optional[str] = None) -> str:
     raw = api_base or os.getenv("LLM_API_BASE") or ""
     if not raw:
         try:
-            from techfig.engines.llm_defaults import DEFAULT_API_BASE
+            from scintillate.engines.llm_defaults import DEFAULT_API_BASE
 
             raw = str(DEFAULT_API_BASE or "")
         except Exception:

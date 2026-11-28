@@ -5,15 +5,15 @@ from pathlib import Path
 
 import pytest
 
-from techfig.utils.svg_builder import SVGBuilder
-from techfig.engines.diagrams import create_diagram, create_flowchart
+from scintillate.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_diagram, create_flowchart
 
 # sketch_interpreter functions were removed in commit 21878d9 (only
 # DIAGRAM_SCHEMA / SKETCH_PROMPT / REFINE_PROMPT remain). Import them
 # tolerantly so the rest of the suite still runs; the test classes that
 # need them are skipped below when the names are unavailable.
 try:
-    from techfig.engines.sketch_interpreter import (  # type: ignore
+    from scintillate.engines.sketch_interpreter import (  # type: ignore
         validate_spec,
         render_from_spec,
         render_from_json,

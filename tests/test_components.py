@@ -3,18 +3,18 @@ import pytest
 import tempfile
 from pathlib import Path
 
-from techfig.components.registry import (
+from scintillate.components.registry import (
     ComponentRegistry,
     ComponentMeta,
     ComponentCategory,
     reset_registry,
 )
-from techfig.components.standard import (
+from scintillate.components.standard import (
     load_standard_components,
     list_available_components,
     is_schemdraw_available,
 )
-from techfig.components.lab_folder import (
+from scintillate.components.lab_folder import (
     LabFolder,
     infer_category_from_filename,
     infer_tags_from_filename,
@@ -181,7 +181,7 @@ class TestStandardComponents:
     def test_load_standard_components(self):
         """Test loading standard components into registry."""
         reset_registry()
-        from techfig.components import get_registry
+        from scintillate.components import get_registry
         registry = get_registry()
         
         loaded = load_standard_components(registry)
@@ -197,10 +197,10 @@ class TestStandardComponents:
     @pytest.mark.skipif(not is_schemdraw_available(), reason="schemdraw not installed")
     def test_render_schemdraw_component(self):
         """Test rendering a schemdraw component to SVG."""
-        from techfig.components import render_schemdraw_component
+        from scintillate.components import render_schemdraw_component
         
         reset_registry()
-        from techfig.components import get_registry
+        from scintillate.components import get_registry
         load_standard_components(get_registry())
         
         svg = render_schemdraw_component("resistor")
@@ -247,7 +247,7 @@ class TestLabFolder:
         with tempfile.TemporaryDirectory() as tmpdir:
             lab = LabFolder(Path(tmpdir))
             reset_registry()
-            from techfig.components import get_registry
+            from scintillate.components import get_registry
             registry = get_registry()
             
             # Save a simple SVG
@@ -280,7 +280,7 @@ class TestLabFolder:
         with tempfile.TemporaryDirectory() as tmpdir:
             lab = LabFolder(Path(tmpdir))
             reset_registry()
-            from techfig.components import get_registry
+            from scintillate.components import get_registry
             registry = get_registry()
             
             # Save a component
@@ -307,7 +307,7 @@ class TestLabFolder:
         with tempfile.TemporaryDirectory() as tmpdir:
             lab = LabFolder(Path(tmpdir))
             reset_registry()
-            from techfig.components import get_registry
+            from scintillate.components import get_registry
             registry = get_registry()
             
             # Save a couple components
@@ -327,7 +327,7 @@ class TestIntegration:
         """Test the full component workflow: load standard + custom + search."""
         with tempfile.TemporaryDirectory() as tmpdir:
             reset_registry()
-            from techfig.components import get_registry
+            from scintillate.components import get_registry
             registry = get_registry()
             
             # Load standard components

@@ -36,12 +36,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from jev_benchmark_specs import SPECS, materialize  # noqa: E402
 
-from techfig.engines.layout_actions import (  # noqa: E402
+from scintillate.engines.layout_actions import (  # noqa: E402
     DEFAULT_MOVE_STEPS,
     UnsupportedShapeTypeWarning,
     layout_status,
 )
-from techfig.engines.layout_loop import (  # noqa: E402
+from scintillate.engines.layout_loop import (  # noqa: E402
     greedy_pick,
     make_jev_picker,
     run_dejumble_loop,
@@ -195,8 +195,8 @@ def _build_picker(arm: str, model: Optional[str], timeout_s: float, strict: bool
 def _maybe_review(spec: Dict[str, Any], do_review: bool) -> Optional[Dict[str, Any]]:
     if not do_review:
         return None
-    from techfig.engines import jev_client
-    from techfig.engines.layout_actions import state_vector
+    from scintillate.engines import jev_client
+    from scintillate.engines.layout_actions import state_vector
 
     questions = jev_client.build_questions(route=True)
     resp = jev_client.post_review(state_vector(spec), questions)
@@ -488,7 +488,7 @@ def _verdict(agg: Dict[str, Any], runs: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def _md_table(agg: Dict[str, Any], verdict: Dict[str, Any], meta: Dict[str, Any]) -> str:
     lines = []
-    lines.append("# Jev A/B Benchmark — TechFig de-collision loop")
+    lines.append("# Jev A/B Benchmark — Scintillate de-collision loop")
     lines.append("")
     lines.append(f"- Generated: `{meta['generated_at']}`")
     lines.append(f"- Model: `{meta.get('model')}`")
@@ -563,7 +563,7 @@ def _md_table(agg: Dict[str, Any], verdict: Dict[str, Any], meta: Dict[str, Any]
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="Jev A/B benchmark for TechFig")
+    ap = argparse.ArgumentParser(description="Jev A/B benchmark for Scintillate")
     ap.add_argument("--out", default=str(ROOT / "examples" / "out" / "jev_benchmark"))
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--max-iters", type=int, default=12)

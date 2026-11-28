@@ -6,7 +6,7 @@ try:
 except ImportError:
     pytest.skip("plotly required for interactive chart tests", allow_module_level=True)
 
-from techfig.engines.interactive import create_interactive_chart
+from scintillate.engines.interactive import create_interactive_chart
 
 
 @pytest.fixture

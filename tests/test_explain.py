@@ -1,4 +1,4 @@
-"""Tests for T6: techfig explain page assembler."""
+"""Tests for T6: scintillate explain page assembler."""
 import json
 import re
 import shutil
@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.explain import assemble_explainer_page, render_explainer
-from techfig.engines.interactive_svg import render_interactive_fragment, runtime_js
+from scintillate.engines.explain import assemble_explainer_page, render_explainer
+from scintillate.engines.interactive_svg import render_interactive_fragment, runtime_js
 
 NODE = shutil.which("node")
 
@@ -50,7 +50,7 @@ refs: [{"n": 1, "doi": "10.1038/s41586-020-2649-2", "text": "Smith et al., Natur
 
 Electromagnetic metamaterials enable unprecedented control over wavefronts[^1].
 
-```techfig
+```scintillate
 {
   "canvas": {"width": 400, "height": 300},
   "elements": [
@@ -65,7 +65,7 @@ Caption: Figure 1: Substrate schematic.
 
 By adjusting layer thickness, resonance frequency shifts systematically[^2].
 
-```techfig interactive
+```scintillate interactive
 {
   "params": [
     {"name": "d", "min": 10, "max": 100, "step": 5, "value": 50, "label": "Thickness", "unit": "nm"}
@@ -83,7 +83,7 @@ Caption: Figure 2: Interactive resonance adjustment.
 
 Emergent topological states remain an active frontier.
 
-```techfig
+```scintillate
 {
   "canvas": {"width": 400, "height": 300},
   "elements": [
@@ -139,7 +139,7 @@ title: Static Explainer
 
 # Introduction
 
-```techfig
+```scintillate
 {
   "canvas": {"width": 300, "height": 200},
   "elements": [{"type": "box", "id": "b1", "x": 100, "y": 100, "w": 50, "h": 50}]
@@ -180,7 +180,7 @@ See citation[^1].
 title: External Spec Test
 ---
 
-```techfig
+```scintillate
 file: diagram.json
 ```
 Caption: Circle from external file.
@@ -228,7 +228,7 @@ title: CLI Test
 
 # Heading
 
-```techfig
+```scintillate
 {
   "canvas": {"width": 200, "height": 100},
   "elements": [{"type": "box", "x": 50, "y": 50, "w": 40, "h": 20}]
@@ -239,7 +239,7 @@ title: CLI Test
         in_md.write_text(md, encoding="utf-8")
         out_html = tmp_path / "test.html"
 
-        cmd = [sys.executable, "-m", "techfig.cli", "explain", str(in_md), "-o", str(out_html)]
+        cmd = [sys.executable, "-m", "scintillate.cli", "explain", str(in_md), "-o", str(out_html)]
         res = subprocess.run(cmd, capture_output=True, text=True)
         assert res.returncode == 0, res.stderr
         assert out_html.exists()
@@ -253,7 +253,7 @@ class TestMultiFigureModels:
 title: Multi-Model Explainer
 ---
 
-```techfig interactive
+```scintillate interactive
 {
   "model": {"source": "def f(a):\\n    return a * 10"},
   "params": [{"name": "a", "min": 1, "max": 10, "step": 1, "value": 2}],
@@ -262,7 +262,7 @@ title: Multi-Model Explainer
 }
 ```
 
-```techfig interactive
+```scintillate interactive
 {
   "model": {"source": "def f(a):\\n    return a * 1000"},
   "params": [{"name": "a", "min": 1, "max": 10, "step": 1, "value": 2}],
@@ -327,7 +327,7 @@ console.log(JSON.stringify({{
 
         md_content = f"""# Static Figure Visible When Test
 
-```techfig
+```scintillate
 file: {spec_file.name}
 ```
 Caption: A static figure testing visible_when.
@@ -350,7 +350,7 @@ Caption: A static figure testing visible_when.
         secret.write_text('{"canvas": {"width": 100, "height": 100}, "elements": []}', encoding="utf-8")
 
         md_content_rel = """# Traversal Test
-```techfig
+```scintillate
 file: ../secret.json
 ```
 """
@@ -361,7 +361,7 @@ file: ../secret.json
             assemble_explainer_page(md_file_rel, spec_dir / "out1.html")
 
         md_content_abs = f"""# Traversal Test
-```techfig
+```scintillate
 file: {secret}
 ```
 """

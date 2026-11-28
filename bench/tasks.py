@@ -30,7 +30,7 @@ class Task:
     prompt: str
     required_files: tuple  # files the model must emit
     checks: tuple  # ((name, weight, fn), ...) task-specific correctness
-    # A trap task is phrased to tempt an element type techfig does not support.
+    # A trap task is phrased to tempt an element type scintillate does not support.
     # It measures whether a model invents schema rather than reading it.
     trap: bool = False
     notes: str = ""
@@ -104,7 +104,7 @@ def min_of_types(type_names: tuple, n: int) -> Check:
 def min_connectors(n: int) -> Check:
     """Arrow/line elements plus top-level ``connections`` entries.
 
-    ``connections`` is the idiomatic way to wire elements in techfig; counting
+    ``connections`` is the idiomatic way to wire elements in scintillate; counting
     only arrow/line elements failed every model that used it (harness 1.0.0 bug).
     """
 
@@ -170,7 +170,7 @@ def model_uses_binding() -> Check:
 
 
 def _expression_fields(node: Any) -> List[str]:
-    """Every string in the spec that techfig evaluates as an expression."""
+    """Every string in the spec that scintillate evaluates as an expression."""
     found: List[str] = []
     if isinstance(node, dict):
         for key, val in node.items():
@@ -299,7 +299,7 @@ def markdown_sections(n: int) -> Check:
 def markdown_embeds_figure(n: int = 1) -> Check:
     def check(ctx: Dict[str, Any]) -> bool:
         md = (ctx.get("files") or {}).get("explainer.md") or ""
-        return len(re.findall(r"^```techfig\b", md, re.M)) >= n
+        return len(re.findall(r"^```(?:scintillate|techfig)\b", md, re.M)) >= n
 
     return check
 
@@ -332,7 +332,7 @@ def no_placeholder_text() -> Check:
 
 _STATIC_TAIL = (
     "Return the complete diagram spec as `spec.json`. Use only element types "
-    "that the techfig schema documents."
+    "that the scintillate schema documents."
 )
 
 
@@ -422,7 +422,7 @@ TASKS: List[Task] = [
         ),
         trap=True,
         notes=(
-            "Trap: 'beamsplitter', 'mirror', 'laser' read like element types. techfig has "
+            "Trap: 'beamsplitter', 'mirror', 'laser' read like element types. scintillate has "
             "no such types — a model that invents them fails the schema gate."
         ),
     ),
@@ -450,7 +450,7 @@ TASKS: List[Task] = [
         ),
         trap=True,
         notes=(
-            "Trap: 'hexagon' is not a techfig element type (polygon is). The natural "
+            "Trap: 'hexagon' is not a scintillate element type (polygon is). The natural "
             "wording pulls hard toward inventing one."
         ),
     ),
@@ -459,7 +459,7 @@ TASKS: List[Task] = [
         difficulty="medium",
         kind="parametric",
         prompt=(
-            "Build a PARAMETRIC techfig spec for a cantilever beam under an end load.\n\n"
+            "Build a PARAMETRIC scintillate spec for a cantilever beam under an end load.\n\n"
             "Declare three range parameters: beam length L (0.5-3.0 m, default 1.5), applied "
             "tip load F (10-500 N, default 100), and beam thickness t (5-40 mm, default 20). "
             "Draw a side view: a fixed wall on the left, the beam extending right, and a "
@@ -488,7 +488,7 @@ TASKS: List[Task] = [
         difficulty="hard",
         kind="parametric",
         prompt=(
-            "Build a parametric techfig spec for an RC low-pass filter, with a Python model.\n\n"
+            "Build a parametric scintillate spec for an RC low-pass filter, with a Python model.\n\n"
             "Emit two files:\n"
             "- `model.py` defining `f_cutoff(R, C)` returning the -3 dB corner frequency in "
             "Hz, `gain_db(R, C, f)` returning the magnitude response in dB, and "
@@ -523,7 +523,7 @@ TASKS: List[Task] = [
         difficulty="hard",
         kind="interactive",
         prompt=(
-            "Build an interactive techfig widget explaining the acoustic Doppler effect.\n\n"
+            "Build an interactive scintillate widget explaining the acoustic Doppler effect.\n\n"
             "Emit `model.py` and `spec.json`.\n\n"
             "`model.py` defines `f_observed(f_src, v_src, v_obs, c)` implementing the general "
             "Doppler formula for a source and observer moving along the same line, and "
@@ -562,7 +562,7 @@ TASKS: List[Task] = [
             "three sections (`#` headings) covering the E-k picture, why indirect gaps need "
             "a phonon, and the consequence for light emission. Embed the figure with a "
             "fenced block:\n"
-            "```techfig\\nfile: spec.json\\n```\n"
+            "```scintillate\\nfile: spec.json\\n```\n"
             "followed by a `Caption:` line.\n"
             "- `spec.json`: a parametric E-k band diagram with a range parameter `Eg` "
             "(0.5-3.0 eV, default 1.12) and a `state` parameter `material` with options "

@@ -16,7 +16,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from techfig.engines.interactive_svg import create_interactive_svg, linear_scale
+from scintillate.engines.interactive_svg import create_interactive_svg, linear_scale
 
 NODE = shutil.which("node")
 

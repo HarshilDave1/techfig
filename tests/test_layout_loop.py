@@ -6,18 +6,18 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.layout_actions import (
+from scintillate.engines.layout_actions import (
     UnsupportedShapeTypeWarning,
     find_overlaps,
     state_vector,
 )
-from techfig.engines.layout_loop import (
+from scintillate.engines.layout_loop import (
     _total_overlap_area,
     greedy_pick,
     rank_moves,
     run_dejumble_loop,
 )
-from techfig.engines.geo_linter import score_geometry
+from scintillate.engines.geo_linter import score_geometry
 
 DEMO_SPEC = Path(__file__).resolve().parent.parent / "examples" / "overlap_demo_spec.json"
 
@@ -181,8 +181,8 @@ def test_state_vector_drives_the_loop(demo_spec):
 
 
 def test_make_jev_picker_maps_choice_back_to_action(demo_spec, monkeypatch):
-    from techfig.engines import jev_client
-    from techfig.engines.layout_loop import make_jev_picker
+    from scintillate.engines import jev_client
+    from scintillate.engines.layout_loop import make_jev_picker
 
     def fake_pick_action(state, candidates, model=None, api_key=None, timeout_s=60.0):
         # choose the second candidate -> must map back to its action
@@ -200,8 +200,8 @@ def test_make_jev_picker_maps_choice_back_to_action(demo_spec, monkeypatch):
 
 
 def test_make_jev_picker_declines_on_unknown_choice(demo_spec, monkeypatch):
-    from techfig.engines import jev_client
-    from techfig.engines.layout_loop import make_jev_picker
+    from scintillate.engines import jev_client
+    from scintillate.engines.layout_loop import make_jev_picker
 
     def fake_pick_action(state, candidates, model=None, api_key=None, timeout_s=60.0):
         return {"choice": "other", "confidence": 0.5, "probabilities": {},

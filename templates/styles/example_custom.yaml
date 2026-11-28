@@ -1,7 +1,7 @@
-# Example Custom Style for TechFig
+# Example Custom Style for Scintillate
 #
-# Copy this file, edit it, and pass the path to any TechFig command:
-#   techfig chart --data data.csv --type bar --style my_style.yaml -o fig.svg
+# Copy this file, edit it, and pass the path to any Scintillate command:
+#   scintillate chart --data data.csv --type bar --style my_style.yaml -o fig.svg
 #
 # Any keys you omit will fall back to the "nature" base style.
 

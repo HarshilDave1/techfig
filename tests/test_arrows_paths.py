@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from techfig.utils.svg_builder import SVGBuilder
-from techfig.engines.diagrams import create_diagram, SUPPORTED_PATHS
-from techfig.engines.geo_linter import snap_to_grid, lint_spec
+from scintillate.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_diagram, SUPPORTED_PATHS
+from scintillate.engines.geo_linter import snap_to_grid, lint_spec
 
 
 # ---- SVGBuilder.add_arrow_xy ----------------------------------------------

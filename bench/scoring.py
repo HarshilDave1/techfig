@@ -144,7 +144,7 @@ def grade(
     # and the "lying green" failure the jev benchmark already established:
     # zero overlaps means nothing if the linter silently skipped unknown types.
     if spec is not None:
-        from techfig.engines.geo_linter import unsupported_elements
+        from scintillate.engines.geo_linter import unsupported_elements
 
         unsupported = unsupported_elements(spec)
         bad_types = sorted({str(e.get("type")) for e in unsupported})
@@ -160,7 +160,7 @@ def grade(
     # G4: parametric resolution
     if spec is not None:
         try:
-            from techfig.engines.params import resolve_spec
+            from scintillate.engines.params import resolve_spec
 
             resolved, bindings = resolve_spec(spec, base_dir=str(workdir))
             ctx["resolved_spec"] = resolved
@@ -174,7 +174,7 @@ def grade(
     if spec is not None:
         svg_path = workdir / "diagram.svg"
         try:
-            from techfig.engines.sketch_interpreter import render_from_spec
+            from scintillate.engines.sketch_interpreter import render_from_spec
 
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
@@ -205,7 +205,7 @@ def grade(
 
     # ------------------------------------------------------- Tier 1 quality
     if spec is not None:
-        from techfig.engines.geo_linter import lint_spec
+        from scintillate.engines.geo_linter import lint_spec
 
         try:
             report = lint_spec(spec)
@@ -268,7 +268,7 @@ def _parity_gate(spec, model_source: str, workdir: Path, enabled: bool) -> Gate:
     if not enabled:
         return Gate("model_parity", None, "disabled by flag")
     try:
-        from techfig.engines.model_transpile import verify_model
+        from scintillate.engines.model_transpile import verify_model
     except Exception as exc:
         return Gate("model_parity", None, f"unavailable: {exc}"[:120])
 
@@ -289,7 +289,7 @@ def _parity_gate(spec, model_source: str, workdir: Path, enabled: bool) -> Gate:
         report = verify_model(model_source, param_ranges, n_samples=25, extra_ranges=extra)
     except Exception as exc:
         # A rejected AST surfaces here, and that IS a real failure: the model
-        # wrote code techfig will not execute.
+        # wrote code scintillate will not execute.
         return Gate("model_parity", False, f"{type(exc).__name__}: {exc}"[:200])
 
     if report.get("ok") is None:
@@ -324,7 +324,7 @@ def _parity_gate(spec, model_source: str, workdir: Path, enabled: bool) -> Gate:
 
 def _interactive_gate(spec, workdir: Path, ctx: Dict[str, Any]) -> Gate:
     try:
-        from techfig.engines.interactive_svg import create_interactive_svg
+        from scintillate.engines.interactive_svg import create_interactive_svg
 
         out = workdir / "widget.html"
         with warnings.catch_warnings():
@@ -343,7 +343,7 @@ def _interactive_gate(spec, workdir: Path, ctx: Dict[str, Any]) -> Gate:
 
 def _explainer_gate(files: Dict[str, str], workdir: Path, ctx: Dict[str, Any]) -> Gate:
     try:
-        from techfig.engines.explain import render_explainer
+        from scintillate.engines.explain import render_explainer
 
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
@@ -360,7 +360,7 @@ def _explainer_gate(files: Dict[str, str], workdir: Path, ctx: Dict[str, Any]) -
 def _lint_widget(path: Path) -> Dict[str, Any]:
     """Playwright runtime check. Expensive -- interactive tasks only."""
     try:
-        from techfig.engines.html_linter import lint_html
+        from scintillate.engines.html_linter import lint_html
 
         report = lint_html(str(path))
     except Exception as exc:
@@ -391,11 +391,11 @@ def _lint_widget(path: Path) -> Dict[str, Any]:
 def _load_model_callables(source: str) -> Dict[str, Any]:
     """Expose model functions to task checks that verify the physics.
 
-    Goes through techfig's own restricted loader, so anything callable here is
-    something techfig would really execute.
+    Goes through scintillate's own restricted loader, so anything callable here is
+    something scintillate would really execute.
     """
     try:
-        from techfig.engines.params import load_model
+        from scintillate.engines.params import load_model
 
         # load_model takes the whole spec and reads its "model" block.
         return load_model({"model": {"source": source}}, None) or {}

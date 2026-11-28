@@ -756,7 +756,7 @@ def grade_static(
 
     geometry = 0.0
     try:
-        from techfig.engines.geo_linter import lint_spec
+        from scintillate.engines.geo_linter import lint_spec
 
         geometry = float(lint_spec(spec).score)
     except Exception as exc:

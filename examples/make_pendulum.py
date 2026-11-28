@@ -1,5 +1,5 @@
 import os
-from techfig.engines.animations import create_animation
+from scintillate.engines.animations import create_animation
 
 def main():
     output_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), "output")

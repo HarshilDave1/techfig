@@ -155,9 +155,9 @@ def test_only_provider_incompatible_faults_create_a_record():
 def test_default_path_honours_the_env_override(tmp_path, monkeypatch):
     from bench.route_policy import RoutePolicy
 
-    monkeypatch.setenv("TECHFIG_ROUTE_POLICY", str(tmp_path / "explicit.json"))
+    monkeypatch.setenv("SCINTILLATE_ROUTE_POLICY", str(tmp_path / "explicit.json"))
     assert RoutePolicy.default_path(tmp_path / "results") == tmp_path / "explicit.json"
-    monkeypatch.delenv("TECHFIG_ROUTE_POLICY")
+    monkeypatch.delenv("SCINTILLATE_ROUTE_POLICY")
     assert RoutePolicy.default_path(tmp_path / "results") == tmp_path / "results" / (
         "route_policy.json"
     )

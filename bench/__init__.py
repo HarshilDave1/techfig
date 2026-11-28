@@ -1,6 +1,6 @@
-"""techfig benchmark harness.
+"""scintillate benchmark harness.
 
-Measures how well an LLM can author techfig specs, and how techfig code
+Measures how well an LLM can author scintillate specs, and how scintillate code
 changes move those numbers. Grading is fully deterministic — no LLM judge.
 
 Entry point: ``python -m bench --help``

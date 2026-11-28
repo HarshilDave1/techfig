@@ -20,7 +20,7 @@ def build_report(
     runs: List[Dict[str, Any]],
     output: Path,
     *,
-    title: str = "techfig benchmark",
+    title: str = "scintillate benchmark",
 ) -> Path:
     """Write the HTML report. ``runs`` is newest-first."""
     payload = [
@@ -273,7 +273,7 @@ svg .pt-label { fill: var(--text-primary); font-size: 11.5px; font-weight: 560; 
 
 <header class="page">
   <h1>__TITLE__</h1>
-  <p class="sub">Deterministic scoring of LLM-authored techfig specs &middot; report generated __GENERATED__</p>
+  <p class="sub">Deterministic scoring of LLM-authored scintillate specs &middot; report generated __GENERATED__</p>
 </header>
 
 <div class="card">
@@ -320,7 +320,7 @@ svg .pt-label { fill: var(--text-primary); font-size: 11.5px; font-weight: 560; 
   <div class="table-scroll"><table id="board"></table></div>
   <div class="legend">
     <span class="key"><strong>Gate&nbsp;pass</strong> fraction of attempts that parsed, resolved and rendered</span>
-    <span class="key"><strong>Invented</strong> attempts using element types techfig has no schema for</span>
+    <span class="key"><strong>Invented</strong> attempts using element types scintillate has no schema for</span>
   </div>
 </div>
 
@@ -333,13 +333,13 @@ svg .pt-label { fill: var(--text-primary); font-size: 11.5px; font-weight: 560; 
 
 <div class="card">
   <h2>Failure analysis</h2>
-  <p class="hint">Which gate stopped each failed attempt. This is what to fix first &mdash; in the model roster or in techfig.</p>
+  <p class="hint">Which gate stopped each failed attempt. This is what to fix first &mdash; in the model roster or in scintillate.</p>
   <div class="table-scroll"><table id="fails"></table></div>
 </div>
 
 <div class="card">
   <h2>Per-task detail</h2>
-  <p class="hint">Check-level pass rates. A check every model fails is usually an unclear prompt or a techfig gap, not a model gap.</p>
+  <p class="hint">Check-level pass rates. A check every model fails is usually an unclear prompt or a scintillate gap, not a model gap.</p>
   <div id="taskDetail"></div>
 </div>
 
@@ -414,7 +414,7 @@ function renderBanners(run, cmp) {
   if (g.dirty) {
     out.push(["warn", "!",
       `This run was made from a dirty working tree (${g.dirty_files} modified file(s)). ` +
-      `The commit ${esc(g.short_sha || "")} does not fully describe the techfig code that produced these scores.`]);
+      `The commit ${esc(g.short_sha || "")} does not fully describe the scintillate code that produced these scores.`]);
   }
   if (cmp) {
     const cm = cmp.meta || {};

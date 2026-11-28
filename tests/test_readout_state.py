@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.interactive_svg import create_interactive_svg
-from techfig.engines.params import UnsafeExpression, resolve_spec
-from techfig.engines.sketch_interpreter import render_from_spec, validate_spec
+from scintillate.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.params import UnsafeExpression, resolve_spec
+from scintillate.engines.sketch_interpreter import render_from_spec, validate_spec
 
 
 @pytest.fixture

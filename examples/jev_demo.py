@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Jev de-collision demo for TechFig (the J2 loop).
+"""Jev de-collision demo for Scintillate (the J2 loop).
 
 Runs the full loop on a spec with deliberate overlaps::
 
@@ -25,11 +25,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-# Make `techfig` importable when run as a plain script from the repo root.
+# Make `scintillate` importable when run as a plain script from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from techfig.engines.layout_actions import DEFAULT_MOVE_STEPS, state_vector  # noqa: E402
-from techfig.engines.layout_loop import (  # noqa: E402
+from scintillate.engines.layout_actions import DEFAULT_MOVE_STEPS, state_vector  # noqa: E402
+from scintillate.engines.layout_loop import (  # noqa: E402
     greedy_pick,
     make_jev_picker,
     run_dejumble_loop,
@@ -93,7 +93,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     spec = json.loads(spec_path.read_text())
 
     print("=" * 72)
-    print("TechFig Jev de-collision demo")
+    print("Scintillate Jev de-collision demo")
     print("=" * 72)
     print(f"spec: {spec_path}")
     print(f"coarse-first move steps: {DEFAULT_MOVE_STEPS}")
@@ -138,7 +138,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     review = None
     if args.review:
-        from techfig.engines import jev_client
+        from scintillate.engines import jev_client
 
         print("\n[4] Jev review gate on the resolved spec")
         questions = jev_client.build_questions(route=True)

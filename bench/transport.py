@@ -484,7 +484,7 @@ def default_call_fn(
     litellm.suppress_debug_info = True
     litellm.telemetry = False
 
-    from techfig.engines.llm_defaults import completion_kwargs
+    from scintillate.engines.llm_defaults import completion_kwargs
 
     if output_limit_param not in ("max_tokens", "max_completion_tokens"):
         raise ValueError(f"refusing unknown output limit parameter {output_limit_param!r}")

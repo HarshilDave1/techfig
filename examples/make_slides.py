@@ -1,5 +1,5 @@
 """Example: Generate a PowerPoint presentation with speaker notes."""
-from techfig.engines.slides import create_presentation
+from scintillate.engines.slides import create_presentation
 
 slides = [
     {

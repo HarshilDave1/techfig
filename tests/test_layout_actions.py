@@ -4,7 +4,7 @@ import copy
 import json
 import pytest
 
-from techfig.engines.layout_actions import (
+from scintillate.engines.layout_actions import (
     DEFAULT_MOVE_STEPS,
     UnsupportedShapeTypeError,
     UnsupportedShapeTypeWarning,
@@ -19,8 +19,8 @@ from techfig.engines.layout_actions import (
 
 def test_whitelist_in_lockstep_with_diagram_schema():
     """The shape whitelist must stay in lockstep with DIAGRAM_SCHEMA's enum."""
-    from techfig.engines.sketch_interpreter import DIAGRAM_SCHEMA
-    from techfig.engines import geo_linter
+    from scintillate.engines.sketch_interpreter import DIAGRAM_SCHEMA
+    from scintillate.engines import geo_linter
 
     enum = set(
         DIAGRAM_SCHEMA["properties"]["elements"]["items"]["properties"]["type"]["enum"]
@@ -337,7 +337,7 @@ def test_state_vector_is_json_serializable():
 
 
 def test_enumerate_actions_handles_centred_canvas_coordinates():
-    """Regression: techfig's origin is the canvas CENTRE, so a real (LLM-authored)
+    """Regression: scintillate's origin is the canvas CENTRE, so a real (LLM-authored)
     figure has negative x/y. The canvas-bounds filter must use the centred rect
     (-w/2..w/2, -h/2..h/2); a top-left rect rejected every move and silently
     returned zero candidates, so the cleanup loop could never fix such figures.

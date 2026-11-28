@@ -14,9 +14,9 @@ from __future__ import annotations
 import json
 import sys
 
-from techfig.engines.geo_linter import score_geometry
-from techfig.engines.jev_client import load_api_key, post_review, normalize_answers
-from techfig.engines.layout_actions import apply_action, enumerate_actions, list_shapes
+from scintillate.engines.geo_linter import score_geometry
+from scintillate.engines.jev_client import load_api_key, post_review, normalize_answers
+from scintillate.engines.layout_actions import apply_action, enumerate_actions, list_shapes
 
 
 def build_demo_spec() -> dict:
@@ -59,9 +59,9 @@ def main() -> int:
     criteria["none"] = "No move needed; layout is acceptable as-is"
 
     state = {
-        "task": "Pick the single best next move to remove shape overlap in this TechFig spec.",
+        "task": "Pick the single best next move to remove shape overlap in this Scintillate spec.",
         "repositoryContext": (
-            "TechFig spec; two 100x100 boxes overlap by 40px on x. "
+            "Scintillate spec; two 100x100 boxes overlap by 40px on x. "
             "score_geometry returns 1.0 only when no shapes overlap. "
             "Canvas is unbounded for this demo."
         ),

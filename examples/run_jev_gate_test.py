@@ -27,10 +27,10 @@ from typing import Any, Dict, List, Optional
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from techfig.engines import jev_client  # noqa: E402
-from techfig.engines.geo_linter import lint_spec  # noqa: E402
-from techfig.engines.layout_actions import layout_status, state_vector  # noqa: E402
-from techfig.engines.sketch_interpreter import render_from_spec  # noqa: E402
+from scintillate.engines import jev_client  # noqa: E402
+from scintillate.engines.geo_linter import lint_spec  # noqa: E402
+from scintillate.engines.layout_actions import layout_status, state_vector  # noqa: E402
+from scintillate.engines.sketch_interpreter import render_from_spec  # noqa: E402
 
 OUT = ROOT / "examples" / "out" / "jev_gate_test"
 PROBE_SVG = ROOT / "examples" / "out" / "_probe_clean.svg"
@@ -129,14 +129,14 @@ def docs_style_diff_blob() -> Dict[str, Any]:
         "diff": (
             "diff --git a/README.md b/README.md\n"
             "--- a/README.md\n+++ b/README.md\n"
-            "@@ -12,3 +12,3 @@\n-Techfig generates figures.\n+TechFig generates publication-quality figures.\n"
-            "diff --git a/techfig/styles/nature.yaml b/techfig/styles/nature.yaml\n"
-            "--- a/techfig/styles/nature.yaml\n+++ b/techfig/styles/nature.yaml\n"
+            "@@ -12,3 +12,3 @@\n-Techfig generates figures.\n+Scintillate generates publication-quality figures.\n"
+            "diff --git a/scintillate/styles/nature.yaml b/scintillate/styles/nature.yaml\n"
+            "--- a/scintillate/styles/nature.yaml\n+++ b/scintillate/styles/nature.yaml\n"
             "@@ -4,2 +4,2 @@\n-primary: \"#0072B2\"\n+primary: \"#0066A1\"\n"
         ),
-        "files": ["README.md", "techfig/styles/nature.yaml"],
+        "files": ["README.md", "scintillate/styles/nature.yaml"],
         "repositoryContext": (
-            "techfig v1.0.x; change touches documentation and a style preset only. "
+            "scintillate v1.0.x; change touches documentation and a style preset only. "
             "No Python modules, no DIAGRAM_SCHEMA, no pytest paths modified. "
             "Per scientist spec v0.1, test_coverage is NOT applicable to docs/style-only diffs."
         ),
@@ -332,7 +332,7 @@ def figure_state(spec: Dict[str, Any], *, scenario: str, svg_path: Optional[str]
     )
     return {
         "task": (
-            f"Review rendered techfig FIGURE (scenario={scenario}). "
+            f"Review rendered scintillate FIGURE (scenario={scenario}). "
             f"Score figure quality only. {ship_hint}"
         ),
         "scenario": scenario,
@@ -349,7 +349,7 @@ def figure_state(spec: Dict[str, Any], *, scenario: str, svg_path: Optional[str]
             "elements": spec.get("elements"),
         },
         "repositoryContext": (
-            "TechFig figure review gate (scientist v0.1). Jev is the quality classifier, "
+            "Scintillate figure review gate (scientist v0.1). Jev is the quality classifier, "
             "not the action picker. Deterministic geo_linter + layout_status already ran. "
             "test_coverage/modularity/changeability/security are N/A for pure figure review."
         ),

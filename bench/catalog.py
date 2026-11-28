@@ -14,10 +14,11 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
+
+from scintillate.utils.env import get_env
 
 CATALOG_SCHEMA_VERSION = "1"
 
@@ -311,8 +312,8 @@ class Catalog:
 # ---------------------------------------------------------------------------
 
 DEFAULT_DISCOVERY_DIR = Path(
-    os.getenv(
-        "TECHFIG_EVAL_DISCOVERY_DIR",
+    get_env(
+        "EVAL_DISCOVERY_DIR",
         str(Path.home() / ".hermes" / "reports" / "2026-10-20-scintillate-tier-eval" / "discovery"),
     )
 )
@@ -330,7 +331,7 @@ def default_catalog_path() -> Optional[Path]:
     parent-captured bootstrap snapshot. Never falls back to ``models.json``:
     that file is a hand-maintained roster, not a price authority.
     """
-    env = os.getenv("TECHFIG_EVAL_CATALOG")
+    env = get_env("EVAL_CATALOG")
     if env and Path(env).is_file():
         return Path(env)
     latest = DEFAULT_DISCOVERY_DIR / "catalog-latest.json"

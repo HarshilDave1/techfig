@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.html_linter import lint_html
-from techfig.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.html_linter import lint_html
+from scintillate.engines.interactive_svg import create_interactive_svg
 
 try:
     import playwright  # noqa: F401
@@ -185,7 +185,7 @@ def test_http_server_fallback(temp_dir):
 
 @skip_without_playwright
 def test_cli_critique_html(temp_dir):
-    """Test CLI `techfig critique --html page.html [--json]`."""
+    """Test CLI `scintillate critique --html page.html [--json]`."""
     import subprocess
     import sys
 
@@ -203,7 +203,7 @@ def test_cli_critique_html(temp_dir):
 
     # Test human-readable output
     res = subprocess.run(
-        [sys.executable, "-m", "techfig.cli", "critique", "--html", str(out_html)],
+        [sys.executable, "-m", "scintillate.cli", "critique", "--html", str(out_html)],
         capture_output=True,
         text=True,
     )
@@ -214,7 +214,7 @@ def test_cli_critique_html(temp_dir):
 
     # Test --json output
     res_json = subprocess.run(
-        [sys.executable, "-m", "techfig.cli", "critique", "--html", str(out_html), "--json"],
+        [sys.executable, "-m", "scintillate.cli", "critique", "--html", str(out_html), "--json"],
         capture_output=True,
         text=True,
     )

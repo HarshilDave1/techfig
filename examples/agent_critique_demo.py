@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Agent Critique Demo — Using techfig's deterministic critique_report API.
+"""Agent Critique Demo — Using scintillate's deterministic critique_report API.
 
 This script demonstrates how an AI agent (or any orchestrator) can use
-techfig's deterministic geometric critique to iteratively improve a
+scintillate's deterministic geometric critique to iteratively improve a
 diagram spec — without any LLM API calls.
 
 The self-improvement loop is **agent-driven**: the agent calls
@@ -24,8 +24,8 @@ import copy
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from techfig.engines.autoresearch import critique_report  # noqa: E402
-from techfig.engines.geo_linter import snap_to_grid, align_rows_and_cols  # noqa: E402
+from scintillate.engines.autoresearch import critique_report  # noqa: E402
+from scintillate.engines.geo_linter import snap_to_grid, align_rows_and_cols  # noqa: E402
 
 OUT_DIR = ROOT / "output" / "agent_critique"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -90,7 +90,7 @@ def main():
     max_rounds = 3
 
     print("=" * 60)
-    print("  TechFig Agent Critique Demo")
+    print("  Scintillate Agent Critique Demo")
     print("  Demonstrating agent-driven self-improvement loop")
     print("=" * 60)
     for round_num in range(1, max_rounds + 1):

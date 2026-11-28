@@ -101,7 +101,7 @@ def main(argv=None) -> int:
         "--route-policy",
         type=Path,
         help="path to the evaluation-only route quarantine file "
-             "(default: <results-dir>/route_policy.json, or $TECHFIG_ROUTE_POLICY)",
+             "(default: <results-dir>/route_policy.json, or $SCINTILLATE_ROUTE_POLICY)",
     )
     p_pipe.add_argument("--yes", action="store_true",
                         help="required for --mode measured: acknowledges spending real budget")
@@ -271,8 +271,8 @@ def _cmd_selftest(args) -> int:
     """Grade the checked-in fixtures.
 
     Proves the gates, checks, aggregation and report all work, and acts as the
-    regression test for techfig itself: the known-good fixture should keep
-    scoring high across techfig changes, and a drop is a real signal.
+    regression test for scintillate itself: the known-good fixture should keep
+    scoring high across scintillate changes, and a drop is a real signal.
     """
     from .providers import FIXTURE_DIR
 
@@ -311,13 +311,13 @@ def _cmd_selftest(args) -> int:
             f"{'pass' if g['gates_passed'] else 'FAIL':>7}  {', '.join(failed) or '-'}"
         )
         # The good fixture is hand-verified: if it stops passing its gates,
-        # techfig regressed.
+        # scintillate regressed.
         if "good" in row["display"] and not g["gates_passed"]:
             exit_code = 1
 
     if exit_code:
         print("\nFAIL: the known-good fixture no longer clears its gates — "
-              "this is a techfig regression, not a model result.", file=sys.stderr)
+              "this is a scintillate regression, not a model result.", file=sys.stderr)
     else:
         print("\nharness ok")
 

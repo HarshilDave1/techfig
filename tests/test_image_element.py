@@ -13,9 +13,9 @@ from unittest.mock import patch
 import pytest
 from PIL import Image
 
-from techfig.engines.diagrams import create_diagram
-from techfig.engines.sketch_interpreter import get_diagram_schema, validate_spec
-from techfig.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_diagram
+from scintillate.engines.sketch_interpreter import get_diagram_schema, validate_spec
+from scintillate.utils.svg_builder import SVGBuilder
 
 
 def _tiny_png(path: Path, color=(30, 90, 180), size=(24, 16)) -> Path:
@@ -68,7 +68,7 @@ class TestAddImage:
 
 class TestGenerateFigureImage:
     def test_writes_png_via_injected_backend(self, tmp_path):
-        from techfig.engines.image_gen import generate_figure_image
+        from scintillate.engines.image_gen import generate_figure_image
 
         payload = (tmp_path / "payload.png")
         _tiny_png(payload, color=(200, 40, 40))
@@ -87,7 +87,7 @@ class TestGenerateFigureImage:
         assert Path(result).read_bytes() == payload.read_bytes()
 
     def test_cache_hit_skips_backend(self, tmp_path):
-        from techfig.engines.image_gen import generate_figure_image
+        from scintillate.engines.image_gen import generate_figure_image
 
         calls = {"n": 0}
         payload = _tiny_png(tmp_path / "once.png")
@@ -111,13 +111,13 @@ class TestGenerateFigureImage:
         assert calls["n"] == 1
 
     def test_requires_prompt(self, tmp_path):
-        from techfig.engines.image_gen import generate_figure_image
+        from scintillate.engines.image_gen import generate_figure_image
 
         with pytest.raises(ValueError, match="prompt"):
             generate_figure_image("", output_path=str(tmp_path / "x.png"))
 
     def test_prompt_wrapper_asks_for_no_text(self, tmp_path):
-        from techfig.engines.image_gen import build_figure_prompt
+        from scintillate.engines.image_gen import build_figure_prompt
 
         wrapped = build_figure_prompt("TEM of E. coli")
         assert "TEM of E. coli" in wrapped
@@ -125,7 +125,7 @@ class TestGenerateFigureImage:
         assert "scientific" in wrapped.lower()
 
     def test_venice_backend_when_key_present(self, tmp_path, monkeypatch):
-        from techfig.engines import image_gen
+        from scintillate.engines import image_gen
 
         monkeypatch.setenv("VENICE_API_KEY", "test-key")
         fake_png = _tiny_png(tmp_path / "ven.png").read_bytes()
@@ -200,7 +200,7 @@ class TestDiagramImageElement:
             }
         ]
         with patch(
-            "techfig.engines.image_gen.default_generate",
+            "scintillate.engines.image_gen.default_generate",
             side_effect=fake_generate,
         ):
             out = create_diagram(elements, [], str(tmp_path / "gen.svg"))

@@ -1,6 +1,6 @@
 """Tests for the geometric linter and auto-correction."""
 
-from techfig.engines.geo_linter import (
+from scintillate.engines.geo_linter import (
     snap_to_grid,
     align_rows_and_cols,
     lint_spec

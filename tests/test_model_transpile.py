@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from techfig.engines.interactive_svg import create_interactive_svg
-from techfig.engines.model_transpile import (
+from scintillate.engines.interactive_svg import create_interactive_svg
+from scintillate.engines.model_transpile import (
     expr_to_js,
     exec_model_source,
     function_to_js,
@@ -17,8 +17,8 @@ from techfig.engines.model_transpile import (
     validate_model_source,
     verify_model,
 )
-from techfig.engines.params import load_model, load_model_source, safe_eval
-from techfig.engines.sketch_interpreter import render_from_json, render_from_spec
+from scintillate.engines.params import load_model, load_model_source, safe_eval
+from scintillate.engines.sketch_interpreter import render_from_json, render_from_spec
 
 NODE = shutil.which("node")
 
@@ -373,7 +373,7 @@ class TestSafeEvalModelCalls:
 
 class TestResolveSpecWithModel:
     def test_model_binding_resolved(self):
-        from techfig.engines.params import resolve_spec
+        from scintillate.engines.params import resolve_spec
 
         spec = make_model_spec()
         concrete, bindings = resolve_spec(spec)
@@ -383,7 +383,7 @@ class TestResolveSpecWithModel:
         assert "R(n1, d, lam)" in bindings[0]["expr"]
 
     def test_param_model_name_collision_rejected(self):
-        from techfig.engines.params import resolve_spec
+        from scintillate.engines.params import resolve_spec
 
         spec = {
             "params": [{"name": "n1", "min": 0, "max": 1, "step": 0.1, "value": 0.5}],
@@ -469,7 +469,7 @@ class TestInteractiveWithModel:
 
 class TestVerifyModel:
     def test_node_absent_skip(self, monkeypatch):
-        from techfig.engines import model_transpile
+        from scintillate.engines import model_transpile
 
         monkeypatch.setattr(model_transpile.shutil, "which", lambda name: None)
         report = verify_model(AIRY, {})
@@ -528,7 +528,7 @@ class TestVerifyModel:
             pytest.skip("node not found")
         assert report["sampling"] == "continuous"
         # At least one sample is not an int-like integer draw.
-        from techfig.engines.model_transpile import _sample_arg
+        from scintillate.engines.model_transpile import _sample_arg
         import random as _r
         rng = _r.Random(0)
         samples = [_sample_arg(rng, 0.0, 10.0, False) for _ in range(20)]
@@ -587,7 +587,7 @@ class TestVerifyModel:
         spec_path.write_text(json.dumps(spec), encoding="utf-8")
 
         res = subprocess.run(
-            [sys.executable, "-m", "techfig.cli", "verify-model", str(spec_path)],
+            [sys.executable, "-m", "scintillate.cli", "verify-model", str(spec_path)],
             capture_output=True,
             text=True,
         )
@@ -628,7 +628,7 @@ class TestRangeLoopNodeParity:
 class TestVerifyModelCli:
     def _run(self, *cli_args):
         return subprocess.run(
-            [sys.executable, "-m", "techfig.cli", "verify-model", *cli_args],
+            [sys.executable, "-m", "scintillate.cli", "verify-model", *cli_args],
             capture_output=True, text=True,
         )
 
@@ -650,7 +650,7 @@ class TestVerifyModelCli:
         env = dict(**{k: v for k, v in __import__("os").environ.items() if k != "PATH"})
         env["PATH"] = ""
         res = subprocess.run(
-            [sys.executable, "-m", "techfig.cli", "verify-model", str(spec_file)],
+            [sys.executable, "-m", "scintillate.cli", "verify-model", str(spec_file)],
             capture_output=True, text=True, env=env,
         )
         assert res.returncode == 0, res.stderr + res.stdout
@@ -700,7 +700,7 @@ class TestInteractiveCliWithModel:
         spec_file.write_text(json.dumps(make_model_spec(model={"file": "model.py"})))
         out = tmp_path / "w.html"
         res = subprocess.run(
-            [sys.executable, "-m", "techfig.cli", "interactive", str(spec_file), "-o", str(out)],
+            [sys.executable, "-m", "scintillate.cli", "interactive", str(spec_file), "-o", str(out)],
             capture_output=True, text=True,
         )
         assert res.returncode == 0, res.stderr
