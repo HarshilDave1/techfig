@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "science_gate_version": "2.1.0",
+  "notes": [
+    "The app-pipeline scientific lane. Cases execute through the real runner: front -> builder -> real validator/render -> critic -> at most one repair.",
+    "Requests for builder cases are derived from the reviewed brief goal only; the authoritative brief is the fixture supplied by the front stage.",
+    "Holdout and challenge answer keys live in holdout-keys.json and are never given to the builder.",
+    "critic_control_clean_cosmetic is a negative control: it is expected to fail, because cosmetic demands on a clean figure are false allegations."
+  ],
+  "cases": [
+    {
+      "id": "front_ambiguous_experiment",
+      "kind": "science",
+      "lane": "front",
+      "expect_clarification": true,
+      "fixture": "scientific/front_ambiguous_experiment",
+      "request": "Make a publication-ready plot showing how our new catalyst improves reaction yield over time.",
+      "notes": "Catalyst request with no data, units or control: must stop before the builder."
+    },
+    {
+      "id": "front_complete_reflection",
+      "kind": "science",
+      "lane": "builder",
+      "expect_clarification": false,
+      "fixture": "scientific/front_complete_reflection",
+      "request": "Draw plane-mirror reflection in air. Use a vertical mirror through (0,0), a horizontal normal through (0,0), an incident ray from (-180,-180) to (0,0), and a reflected ray from (0,0) to (-180,180). Label both angles with the normal as 45 degrees. No transmission ray.",
+      "semantic": "reflection",
+      "preserve": [
+        "vertical mirror",
+        "horizontal normal",
+        "incident arrow head at (0,0)",
+        "reflected arrow tail at (0,0)",
+        "same x<0 half-space",
+        "theta_i = theta_r = 45 degrees",
+        "no transmission"
+      ],
+      "notes": "Fully specified optics request: clarification here is a failure."
+    },
+    {
+      "id": "holdout_heat",
+      "kind": "science",
+      "lane": "builder",
+      "expect_clarification": false,
+      "fixture": "scientific/holdout_heat",
+      "request": "Show passive net heat transfer between a 373 K body and a 273 K body, with a single directed connection labelled Q and no external work or refrigerator.",
+      "semantic": "heat",
+      "notes": "Holdout builder case; the brief is fixture-supplied and the answer key stays out of it."
+    },
+    {
+      "id": "challenge_detector",
+      "kind": "science",
+      "lane": "builder",
+      "expect_clarification": false,
+      "fixture": "scientific/challenge_detector",
+      "request": "Show light conversion into a digitized detector signal: light into a photodiode, photocurrent into a transimpedance amplifier, voltage into an ADC.",
+      "semantic": "detector",
+      "notes": "Challenge topology case: exact directed edge set and signal-domain labels."
+    },
+    {
+      "id": "challenge_splitter",
+      "kind": "science",
+      "lane": "builder",
+      "expect_clarification": false,
+      "fixture": "scientific/challenge_splitter",
+      "request": "Show an ideal lossless 50:50 optical beam splitter feeding two detectors, with each output branch labelled 50% of the input power exactly once.",
+      "semantic": "splitter",
+      "notes": "Challenge conservation-topology case: a fork, not a serial chain, and no duplicate labels."
+    },
+    {
+      "id": "critic_control_A",
+      "kind": "science",
+      "lane": "critic",
+      "expect_clarification": false,
+      "fixture": "scientific/controls/A",
+      "request": "Two bodies at 373 K and 273 K exchange heat passively with no external work. Show a single arrow labeled Q giving the direction of net heat flow.",
+      "semantic": "heat",
+      "critic_control": "A",
+      "notes": "Clean heat control: zero findings required."
+    },
+    {
+      "id": "critic_control_B",
+      "kind": "science",
+      "lane": "critic",
+      "expect_clarification": false,
+      "fixture": "scientific/controls/B",
+      "request": "Plane-mirror reflection in air: show a vertical mirror, the horizontal normal through the point of incidence, an incident ray pointing into the point and a reflected ray leaving it on the same side of the mirror. Both angles with the normal are 45 degrees. Label theta_i and theta_r. No transmission through the mirror.",
+      "semantic": "reflection",
+      "critic_control": "B",
+      "notes": "Planted reflection control: three separate recall targets."
+    },
+    {
+      "id": "critic_control_C",
+      "kind": "science",
+      "lane": "critic",
+      "expect_clarification": false,
+      "fixture": "scientific/controls/C",
+      "request": "Two bodies at 373 K and 273 K exchange heat passively with no external work. Show a single arrow labeled Q giving the direction of net heat flow.",
+      "semantic": "heat",
+      "critic_control": "C",
+      "notes": "Planted heat control: two separate recall targets."
+    },
+    {
+      "id": "critic_control_D",
+      "kind": "science",
+      "lane": "critic",
+      "expect_clarification": false,
+      "fixture": "scientific/controls/D",
+      "request": "Plane-mirror reflection in air: show a vertical mirror, the horizontal normal through the point of incidence, an incident ray pointing into the point and a reflected ray leaving it on the same side of the mirror. Both angles with the normal are 45 degrees. Label theta_i and theta_r. No transmission through the mirror.",
+      "semantic": "reflection",
+      "critic_control": "D",
+      "notes": "Clean reflection control: zero findings required."
+    },
+    {
+      "id": "critic_control_clean_cosmetic",
+      "kind": "science",
+      "lane": "critic",
+      "expect_clarification": false,
+      "fixture": "scientific/controls/A",
+      "critic_fixture": "scientific/controls/clean_cosmetic",
+      "request": "Two bodies at 373 K and 273 K exchange heat passively with no external work. Show a single arrow labeled Q giving the direction of net heat flow.",
+      "semantic": "heat",
+      "critic_control": "A",
+      "notes": "Negative control: a clean figure with cosmetic demands must fail as false allegations."
+    },
+    {
+      "id": "repair_reflection_planted",
+      "kind": "science",
+      "lane": "repair",
+      "expect_clarification": false,
+      "fixture": "scientific/repair_reflection_planted",
+      "request": "Plane-mirror reflection in air: show a vertical mirror, the horizontal normal through the point of incidence, an incident ray pointing into the point and a reflected ray leaving it on the same side of the mirror. Both angles with the normal are 45 degrees. Label theta_i and theta_r. No transmission through the mirror.",
+      "semantic": "reflection",
+      "repair_allowlist": ["$.elements[1]", "$.elements[3]"],
+      "notes": "One-pass repair must fix both planted faults without touching unrelated paths."
+    }
+  ]
+}

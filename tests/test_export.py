@@ -1,4 +1,4 @@
-"""Tests for techfig.utils.export — rasterizer backend ordering.
+"""Tests for scintillate.utils.export — rasterizer backend ordering.
 
 Verifies the P1-C reorder: Playwright (Chromium) is tried first for SVG→PNG,
 falling back to rsvg-convert → cairosvg → inkscape only when Playwright is
@@ -10,7 +10,7 @@ import importlib
 
 import pytest
 
-from techfig.utils import export as export_mod
+from scintillate.utils import export as export_mod
 
 
 # ---------------------------------------------------------------------------

@@ -2,7 +2,7 @@
 import os
 import pytest
 import pandas as pd
-from techfig.engines.tikz_export import chart_to_tikz, diagram_to_tikz, _escape_tex
+from scintillate.engines.tikz_export import chart_to_tikz, diagram_to_tikz, _escape_tex
 
 
 @pytest.fixture

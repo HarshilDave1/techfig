@@ -1,0 +1,73 @@
+{
+  "_comment": [
+    "Model roster for the scintillate benchmark, grouped into the three product tiers.",
+    "",
+    "IDs here must resolve on whatever endpoint LLM_API_BASE points at. They are",
+    "NOT verified for you -- run `python -m bench probe` to check which ones answer",
+    "before trusting a run. A model ID that 404s scores zero and looks like a bad",
+    "model rather than a bad config.",
+    "",
+    "Prices are USD per million tokens and are NOT fetched live. Update them and",
+    "bump `pricing_as_of` when they change, so old runs stay interpretable.",
+    "Set usd_per_m_* to null for a model whose price you do not know -- cost",
+    "columns then read 'n/a' instead of silently reporting $0."
+  ],
+  "pricing_as_of": "2026-09-21",
+  "pricing_source": "list prices, manually recorded -- verify against your provider invoice",
+  "tiers": {
+    "cheap": {
+      "label": "Cheap & fast",
+      "intent": "Free-tier users. Must clear the easy tasks and never emit invalid schema.",
+      "models": [
+        {
+          "id": "openai/gemini-3-5-flash-lite",
+          "display": "Gemini 3.5 Flash Lite",
+          "usd_per_m_input": 0.10,
+          "usd_per_m_output": 0.40
+        },
+        {
+          "id": "openai/deepseek-v4-flash-0731-fast",
+          "display": "DeepSeek V4 Flash (fast)",
+          "usd_per_m_input": null,
+          "usd_per_m_output": null
+        },
+        {
+          "id": "openai/qwen-3-8-27b",
+          "display": "Qwen 3.8 27B",
+          "usd_per_m_input": null,
+          "usd_per_m_output": null
+        }
+      ]
+    },
+    "balanced": {
+      "label": "Balanced",
+      "intent": "Default for most users. Should clear medium tasks and most parametric work.",
+      "models": [
+        {
+          "id": "openai/grok-4-6",
+          "display": "Grok 4.6",
+          "usd_per_m_input": null,
+          "usd_per_m_output": null
+        },
+        {
+          "id": "openai/claude-sonnet-5",
+          "display": "Claude Sonnet 5",
+          "usd_per_m_input": 3.00,
+          "usd_per_m_output": 15.00
+        }
+      ]
+    },
+    "smart": {
+      "label": "Smart & expensive",
+      "intent": "Paying users on hard figures: models, interactivity, explainers.",
+      "models": [
+        {
+          "id": "openai/claude-opus-5",
+          "display": "Claude Opus 5",
+          "usd_per_m_input": 15.00,
+          "usd_per_m_output": 75.00
+        }
+      ]
+    }
+  }
+}

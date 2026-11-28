@@ -1,0 +1,24 @@
+{
+  "canvas": {"width": 760, "height": 620},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 40, "y": -250, "text": "OLED device stack (cross-section)", "font_size": 20},
+    {"type": "box", "id": "glass", "x": 40, "y": 230, "w": 340, "h": 70, "text": "Glass substrate", "color": "#c8d8e8", "fill_opacity": 0.35},
+    {"type": "box", "id": "ito", "x": 40, "y": 178, "w": 340, "h": 26, "text": "ITO anode", "color": "#2a78d6", "fill_opacity": 0.3},
+    {"type": "box", "id": "htl", "x": 40, "y": 150, "w": 340, "h": 18, "text": "Hole-transport layer (HTL)", "color": "#eb6834", "fill_opacity": 0.3},
+    {"type": "box", "id": "eml", "x": 40, "y": 128, "w": 340, "h": 18, "text": "Emissive layer (EML)", "color": "#1baf7a", "fill_opacity": 0.35},
+    {"type": "box", "id": "etl", "x": 40, "y": 106, "w": 340, "h": 18, "text": "Electron-transport layer (ETL)", "color": "#8a63d2", "fill_opacity": 0.3},
+    {"type": "box", "id": "cathode", "x": 40, "y": 76, "w": 340, "h": 30, "text": "Aluminium cathode", "color": "#52514e", "fill_opacity": 0.35},
+    {"type": "arrow", "id": "emission", "x1": 40, "y1": 236, "x2": 40, "y2": 298, "text": "Light emission", "color": "#fab219"},
+    {"type": "legend", "id": "key", "x": -250, "y": -170, "w": 210, "h": 190, "title": "Materials",
+     "entries": [
+       {"label": "Glass substrate", "color": "#c8d8e8"},
+       {"label": "ITO anode", "color": "#2a78d6"},
+       {"label": "Hole transport (HTL)", "color": "#eb6834"},
+       {"label": "Emissive (EML)", "color": "#1baf7a"},
+       {"label": "Electron transport (ETL)", "color": "#8a63d2"},
+       {"label": "Aluminium cathode", "color": "#52514e"}
+     ]}
+  ],
+  "connections": []
+}

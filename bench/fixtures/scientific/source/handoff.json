@@ -1,0 +1,44 @@
+{
+  "task_id": "t_c29535fb",
+  "workstream": "A-scientific-acceptance-contract",
+  "status": "ready_for_review",
+  "source_repositories_modified": false,
+  "paid_or_evaluator_calls": 0,
+  "artifacts": {
+    "acceptance_contract": "/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb/proposal/scientific-acceptance-contract.md",
+    "fixture_proposal": "/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb/proposal/pipeline-fixtures.json",
+    "executable_checks": "/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb/checks/scientific_checks.py",
+    "offline_results": "/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb/offline-check-results.json",
+    "verified_control_renders": "/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb/renders"
+  },
+  "sha256": {
+    "pipeline-fixtures.json": "4aa49e5de7f5747e843d690c800471645f39fab4e5913b2a5fd1020b9f4d10a6",
+    "scientific_checks.py": "d567359d6bd1f589fdaba0df825cb5b06bb25bbddb824f79566f2653f05e7504",
+    "scientific-acceptance-contract.md": "6963112633412ef590f5f6ef3bb4b682cd15d7bde2ac28568ea6daa9a1ff03f2",
+    "offline-check-results.json": "5ea327ea16de51a79f4f1b25b0236694fbb6ae81341ce57f6942c0040dbad5f2"
+  },
+  "verified": {
+    "real_app_validator": "A/B/C/D all accepted structurally",
+    "semantic_truth": "A and D clean; B exposes exactly three planted faults; C exposes exactly two planted faults",
+    "anti_id_gaming": "preserving all reflection IDs while drawing a parallel normal/opposite-half-space ray fails semantic checks",
+    "rendering": "all four controls rendered with the project venv",
+    "bench_selftest": "harness ok; broken interactive_doppler remains gate-passing at quality 0.596"
+  },
+  "key_findings": [
+    "The initial rubric proposal is not ground truth: its clean reflection normal is parallel to the mirror and the reflected ray crosses the mirror half-space.",
+    "Clarification must be scored: an experimental catalyst request without data/units/control must stop before builder dispatch; a fully specified reflection request must proceed.",
+    "Clean critic controls must receive zero findings; cosmetic demands count as false allegations.",
+    "Every planted fault is measured separately, and one-pass repairs must preserve unrelated JSON paths.",
+    "The existing eight-task authoring suite should remain a separate track. Its hardest scientific gaps are exact Doppler correctness, OLED ordering/thickness, Michelson routing, graphene geometry, RC gain/phase, and bandgap semantics.",
+    "Best private cannot use Argon or any anonymized evaluator on confidential content; deterministic public-fixture scoring is separate and private-safe."
+  ],
+  "commands": [
+    "PY=/home/llamapc/.hermes/profiles/scientist/projects/techfig/.venv/bin/python; WS=/home/llamapc/.hermes/kanban/boards/techfig/workspaces/t_c29535fb; $PY $WS/checks/scientific_checks.py",
+    "cd /home/llamapc/.hermes/profiles/scientist/projects/techfig && /home/llamapc/.hermes/profiles/scientist/projects/techfig/.venv/bin/python -m bench selftest"
+  ],
+  "review_requests": [
+    "Confirm implementation lane imports the fixtures/check functions rather than copying validator logic.",
+    "Freeze holdout/challenge answer keys outside builder prompts.",
+    "Version any stronger checks added to the historical eight-task authoring suite."
+  ]
+}

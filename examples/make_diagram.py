@@ -1,5 +1,5 @@
 """Example: Generate a flowchart diagram."""
-from techfig.engines.diagrams import create_flowchart
+from scintillate.engines.diagrams import create_flowchart
 
 nodes = [
     {"id": "data",    "text": "Raw Data",    "x": 0,   "y": 0, "shape": "box", "color": "secondary"},

@@ -1,5 +1,5 @@
 """Example: Generate a bar chart from CSV data."""
-from techfig.engines.figures import create_chart
+from scintillate.engines.figures import create_chart
 
 # Generate a grouped bar chart with Nature journal styling
 output = create_chart(

@@ -62,3 +62,9 @@ archive/
 # Personal agent tooling (leaked into repo)
 .hermes/
 .commandcode/
+
+# JEV loop generated artifacts
+examples/out/
+
+# Benchmark run outputs
+bench_results/

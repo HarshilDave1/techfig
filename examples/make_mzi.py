@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Example: Mach-Zehnder Interferometer (MZI) Diagram.
 
-This script generates an optical MZI diagram using the TechFig diagram engine
+This script generates an optical MZI diagram using the Scintillate diagram engine
 and SVGBuilder, demonstrating:
 
 1. Native vector MZI — clean schematic using built-in shapes (boxes, lines, arrows)
@@ -24,11 +24,11 @@ Components needed:
 import sys
 from pathlib import Path
 
-# Add project root to path so we can import techfig
+# Add project root to path so we can import scintillate
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
-from techfig.engines.diagrams import create_diagram  # noqa: E402
+from scintillate.engines.diagrams import create_diagram  # noqa: E402
 import drawsvg as draw  # noqa: E402
 
 
@@ -198,7 +198,7 @@ def _draw_beam(
 def make_component_mzi(output_path: str) -> str:
     """Create an MZI using embedded PNG optical components from the gwoptics library."""
 
-    comp_dir = project_root / "techfig" / "components" / "optical_diagram_components" / "png"
+    comp_dir = project_root / "scintillate" / "components" / "optical_diagram_components" / "png"
 
     # Check component PNGs exist
     required = ["b-bsp.png", "b-mir.png", "b-phase.png", "c-laser1.png", "e-photodiode.png"]

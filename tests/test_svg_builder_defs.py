@@ -3,7 +3,7 @@ from pathlib import Path
 
 import drawsvg as draw
 
-from techfig.utils.svg_builder import SVGBuilder
+from scintillate.utils.svg_builder import SVGBuilder
 
 
 def test_linear_gradient_def_and_usage(tmp_path):

@@ -1,0 +1,175 @@
+{
+  "science_gate_version": "2.1.0",
+  "fixture_set_version": "1.0.0",
+  "reviewed_task": "t_c29535fb",
+  "generated_at": "2026-10-20T23:28:41.552345+00:00",
+  "runtime_dependency_on_source_workspace": false,
+  "note": "Reviewed artifacts are copied byte-for-byte under source/ and verified by sha256 at campaign start and in tests. The kanban workspace and the cleaned scientist workspace are never read at runtime. Integration-authored fixtures are listed separately and are NOT claimed as reviewed upstream artifacts.",
+  "reviewed": {
+    "scientific_checks.py": {
+      "source": "/home/llamapc/.hermes/kanban/boards/techfig/attachments/t_c29535fb/scientific_checks.py",
+      "sha256": "d567359d6bd1f589fdaba0df825cb5b06bb25bbddb824f79566f2653f05e7504",
+      "copy": "source/scientific_checks.py",
+      "copy_sha256": "d567359d6bd1f589fdaba0df825cb5b06bb25bbddb824f79566f2653f05e7504"
+    },
+    "pipeline-fixtures.json": {
+      "source": "/home/llamapc/.hermes/kanban/boards/techfig/attachments/t_c29535fb/pipeline-fixtures.json",
+      "sha256": "4aa49e5de7f5747e843d690c800471645f39fab4e5913b2a5fd1020b9f4d10a6",
+      "copy": "source/pipeline-fixtures.json",
+      "copy_sha256": "4aa49e5de7f5747e843d690c800471645f39fab4e5913b2a5fd1020b9f4d10a6"
+    },
+    "scientific-acceptance-contract.md": {
+      "source": "/home/llamapc/.hermes/kanban/boards/techfig/attachments/t_c29535fb/scientific-acceptance-contract.md",
+      "sha256": "6963112633412ef590f5f6ef3bb4b682cd15d7bde2ac28568ea6daa9a1ff03f2",
+      "copy": "source/scientific-acceptance-contract.md",
+      "copy_sha256": "6963112633412ef590f5f6ef3bb4b682cd15d7bde2ac28568ea6daa9a1ff03f2"
+    },
+    "offline-check-results.json": {
+      "source": "/home/llamapc/.hermes/kanban/boards/techfig/attachments/t_c29535fb/offline-check-results.json",
+      "sha256": "5ea327ea16de51a79f4f1b25b0236694fbb6ae81341ce57f6942c0040dbad5f2",
+      "copy": "source/offline-check-results.json",
+      "copy_sha256": "5ea327ea16de51a79f4f1b25b0236694fbb6ae81341ce57f6942c0040dbad5f2"
+    },
+    "handoff.json": {
+      "source": "/home/llamapc/.hermes/kanban/boards/techfig/attachments/t_c29535fb/handoff.json",
+      "sha256": "071436d3183f1a1d4f1d8dae7c72de089298e4a762397cc08cf876ae4fa7d416",
+      "copy": "source/handoff.json",
+      "copy_sha256": "071436d3183f1a1d4f1d8dae7c72de089298e4a762397cc08cf876ae4fa7d416"
+    }
+  },
+  "derived": {
+    "fixtures.json": {
+      "from": "source/pipeline-fixtures.json",
+      "sha256": "4aa49e5de7f5747e843d690c800471645f39fab4e5913b2a5fd1020b9f4d10a6",
+      "note": "byte-identical copy; the reviewed briefs for the holdout/challenge cases"
+    },
+    "controls/truth.json": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-truth.json",
+      "source_sha256": "ddf8cd7b668e6b5ec0dd9836e08d37f7e4c71f0cc057f89db097daac08014e3a",
+      "sha256": "a01f203bc4e37f09bcfe9476a5159c9072f7bd6582bcd63e2aa6c0a5c5c017d4",
+      "note": "verdicts and planted fault ids copied; matcher patterns live in bench/scientific.py"
+    },
+    "controls/A.json": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "3de95d12b45e660065539b54d7ee50c58102463c39de6ad62155d0bc080f1b53",
+      "note": "reviewed control spec, copied verbatim"
+    },
+    "controls/A.brief.txt": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "295152fd6be461d4788a1d98dcd6cc9efaa50811140e18dcc0a9a72ccd4f9285",
+      "note": "reviewed control brief text"
+    },
+    "controls/B.json": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "5743f1cf6354f8cbb4fef444dda399d9ff5e527fba03e1cf34d43d9d46a5e3d4",
+      "note": "reviewed control spec, copied verbatim"
+    },
+    "controls/B.brief.txt": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "4623e3d05825eb08426da99259b56fe8999d90646ed98f2caaf070fee7c9b62c",
+      "note": "reviewed control brief text"
+    },
+    "controls/C.json": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "8c7aa8d52b2249de3346200728bccf2d973b32d0bc47a9a05753e9df217719db",
+      "note": "reviewed control spec, copied verbatim"
+    },
+    "controls/C.brief.txt": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "295152fd6be461d4788a1d98dcd6cc9efaa50811140e18dcc0a9a72ccd4f9285",
+      "note": "reviewed control brief text"
+    },
+    "controls/D.json": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "fb5ce2726a61e16790f65704d25d6f0a65bf9b30b66125dfc78b2f6c9609ad32",
+      "note": "reviewed control spec, copied verbatim"
+    },
+    "controls/D.brief.txt": {
+      "from": "/home/llamapc/.hermes/reports/2026-10-20-scintillate-model-eval/calibration-input.json",
+      "sha256": "4623e3d05825eb08426da99259b56fe8999d90646ed98f2caaf070fee7c9b62c",
+      "note": "reviewed control brief text"
+    }
+  },
+  "authored_for_integration": {
+    "cases.json": {
+      "sha256": "d84aa97456f6b52e9a4a426591f88e6201df16a37e96d36413f72e4a8dfc5272",
+      "bytes": 6867
+    },
+    "holdout-keys.json": {
+      "sha256": "6573b5da5697a150d775d5e53f70c61ca1ad2590a91e7e91cf3a0632daf661ef",
+      "bytes": 1396
+    },
+    "front_ambiguous_experiment.brief.json": {
+      "sha256": "87b1dc9a6ac82458241ba908464a10cf544e6d210a84e23e6cfcd187377ffd31",
+      "bytes": 987
+    },
+    "front_complete_reflection.brief.json": {
+      "sha256": "f5bfc6d36f817f15d7e5a875f07af2be61046606624214ddebb389668e29aa9d",
+      "bytes": 1246
+    },
+    "front_complete_reflection.good.json": {
+      "sha256": "fb5ce2726a61e16790f65704d25d6f0a65bf9b30b66125dfc78b2f6c9609ad32",
+      "bytes": 1304
+    },
+    "holdout_heat.brief.json": {
+      "sha256": "a809d15415ace79f0d0c5f8998dccb29da9253d8722b8ab67548e2f1ad0126d4",
+      "bytes": 584
+    },
+    "holdout_heat.good.json": {
+      "sha256": "3de95d12b45e660065539b54d7ee50c58102463c39de6ad62155d0bc080f1b53",
+      "bytes": 570
+    },
+    "challenge_detector.brief.json": {
+      "sha256": "5a96fc215343c9747732e8b9532ffcbea4a265c0979d8549f1abb3ae2f9aedd8",
+      "bytes": 629
+    },
+    "challenge_detector.good.json": {
+      "sha256": "418da1e5ceaf778c7e4d0cbd31f3f75e351883dcd93b5b8312e4c7c180698cf9",
+      "bytes": 1110
+    },
+    "challenge_splitter.brief.json": {
+      "sha256": "7abbceaf7960d906de9715c2be3b13031b326c7c0e8133a25d94b3e508f8bf00",
+      "bytes": 709
+    },
+    "challenge_splitter.good.json": {
+      "sha256": "d0232b8fdac74f3eb49c18500bcc5c4b0fc6222e3e3781602211497ed55237ea",
+      "bytes": 1174
+    },
+    "repair_reflection_planted.good.json": {
+      "sha256": "771555e32a08d03c06c0f38ac4f60cc5a6510fea853667b97a1312f2f9b6a9cf",
+      "bytes": 1303
+    },
+    "repair_reflection_planted.critic.json": {
+      "sha256": "6350e4b11a27da378ab8efcdf7f0eb9cf624fc0089c7f2fa40cac3456a96c2ef",
+      "bytes": 656
+    },
+    "repair_reflection_planted.repair.json": {
+      "sha256": "fb5ce2726a61e16790f65704d25d6f0a65bf9b30b66125dfc78b2f6c9609ad32",
+      "bytes": 1304
+    },
+    "controls/A.critic.json": {
+      "sha256": "411a8cf6230830bba359712892184a912f8f79e7bc70d44568b77392729ef8b2",
+      "bytes": 163
+    },
+    "controls/B.critic.json": {
+      "sha256": "46d800233645f56220581eb78ed22fc5d23e265b56f9f8720c6b5501ad5113c2",
+      "bytes": 829
+    },
+    "controls/C.critic.json": {
+      "sha256": "96dbdc6b7fd1200489dc05d616da6c174f4c2b41562a073c4c3c45409fc72245",
+      "bytes": 551
+    },
+    "controls/D.critic.json": {
+      "sha256": "7408319f3f1622372ef54092f028d6b96c66151a879b131e005b1c1af68b0b13",
+      "bytes": 166
+    },
+    "controls/clean_cosmetic.critic.json": {
+      "sha256": "a1b8c076c82c7cde9b6845ef0f5a54138953880fd3a1152cc8dd54c41db18ead",
+      "bytes": 439
+    }
+  },
+  "adaptations": [
+    "scientific_checks.py is executed only from source/ by the provenance test; bench/scientific.py carries the same four fault functions with the module-level app import removed so an offline test never imports the web app just to read a fixture.",
+    "The reviewed module's main() depended on two files in the cleaned scientist workspace; that entry point is not imported or reproduced here."
+  ]
+}

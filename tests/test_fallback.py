@@ -17,7 +17,7 @@ def test_fallback_generate_component(monkeypatch):
     """Test LLM component generation with mocked genai client."""
     monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
 
-    import techfig.engines.fallback as fallback_mod
+    import scintillate.engines.fallback as fallback_mod
 
     # Save originals
     original_genai = fallback_mod.genai
@@ -64,7 +64,7 @@ def test_fallback_no_api_key(monkeypatch):
     """generate_component should return None when GEMINI_API_KEY is not set."""
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
 
-    import techfig.engines.fallback as fallback_mod
+    import scintillate.engines.fallback as fallback_mod
     result = fallback_mod.generate_component("anything")
     assert result is None
 
@@ -73,7 +73,7 @@ def test_fallback_no_genai_package(monkeypatch):
     """generate_component should return None when google-genai is not installed."""
     monkeypatch.setenv("GEMINI_API_KEY", "fake-key")
 
-    import techfig.engines.fallback as fallback_mod
+    import scintillate.engines.fallback as fallback_mod
     original_genai = fallback_mod.genai
     original_types = fallback_mod.types
     try:

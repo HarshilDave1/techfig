@@ -1,0 +1,18 @@
+{
+  "status": "issues",
+  "summary": "The net heat arrow runs the wrong way and carries no Q label.",
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "issue": "The net heat arrow points from the cold body to the hot body, the wrong direction for passive transfer.",
+      "evidence": "The connection runs cold -> hot."
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "issue": "The requested Q label is missing from the net heat arrow.",
+      "evidence": "The connection has no label field."
+    }
+  ]
+}

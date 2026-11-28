@@ -1,9 +1,9 @@
 from unittest.mock import patch, MagicMock
 
-from techfig.engines.pretty import generate_pretty_image
+from scintillate.engines.pretty import generate_pretty_image
 
-@patch("techfig.engines.pretty.litellm.image_generation")
-@patch("techfig.engines.pretty.convert_format")
+@patch("scintillate.engines.pretty.litellm.image_generation")
+@patch("scintillate.engines.pretty.convert_format")
 def test_generate_pretty_image_url(mock_convert, mock_litellm, tmp_path):
     svg_path = tmp_path / "test.svg"
     svg_path.touch()
@@ -23,8 +23,8 @@ def test_generate_pretty_image_url(mock_convert, mock_litellm, tmp_path):
         mock_urlretrieve.assert_called_once_with("http://fakeurl.com/img.png", str(out_png))
         assert res == str(out_png)
 
-@patch("techfig.engines.pretty.litellm.image_generation")
-@patch("techfig.engines.pretty.convert_format")
+@patch("scintillate.engines.pretty.litellm.image_generation")
+@patch("scintillate.engines.pretty.convert_format")
 def test_generate_pretty_image_b64(mock_convert, mock_litellm, tmp_path):
     import base64
     svg_path = tmp_path / "test.svg"

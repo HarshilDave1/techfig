@@ -1,0 +1,8 @@
+{
+  "goal": "A left-to-right five-stage photolithography process flow for a lecture slide.",
+  "constraints": ["stages in process order", "every stage labelled", "colour separates wet chemistry from optical steps"],
+  "domain_notes": ["Wet chemistry: clean, resist coat, develop.", "Optical: exposure through a mask."],
+  "done_when": ["five labelled stages", "four connecting arrows", "title present", "two colour groups"],
+  "needs_clarification": false,
+  "reply": "Building the five-stage flow now."
+}

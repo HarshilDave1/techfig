@@ -1,0 +1,274 @@
+{
+  "version": "1.1.0",
+  "updated_at": "2026-10-21",
+  "catalog_snapshot": "captured 2026-10-20 (137 models); validate before dispatch",
+  "notes": [
+    "Stage registry for the Scintillate pipeline evaluation.",
+    "Every id, privacy label, effort option and price is validated against the live",
+    "catalog snapshot before a config may be dispatched; a mismatch is a hard",
+    "refusal, not a warning.",
+    "declared privacy is stored so the registry itself can be audited: a private",
+    "tier whose fallback is anonymised fails validation.",
+    "max_tokens are deliberately modest so a screening cell stays cheap."
+  ],
+  "configs": [
+    {
+      "id": "baseline-current",
+      "label": "Current app defaults (reference)",
+      "tier": "baseline",
+      "required_privacy": "any",
+      "notes": "Today's app roles: front gemini-3-5-flash-lite, builder deepseek-v4-flash-0731-fast, vision grok-4-6. Mixed privacy on purpose -- it is the reference point, not a private tier.",
+      "stages": {
+        "front": {"model": "gemini-3-5-flash-lite", "privacy": "anonymized", "max_tokens": 2048, "capabilities": []},
+        "builder": {"model": "deepseek-v4-flash-0731-fast", "privacy": "private", "max_tokens": 8192, "capabilities": []},
+        "vision": {"model": "grok-4-6", "privacy": "private", "max_tokens": 1024, "capabilities": ["vision"]}
+      }
+    },
+    {
+      "id": "tier-best-anon",
+      "label": "Best (frontier, any privacy)",
+      "tier": "best",
+      "required_privacy": "any",
+      "notes": "Maximum measured quality regardless of privacy; sends public fixtures only.",
+      "stages": {
+        "front": {"model": "openai-gpt-61-sol", "privacy": "anonymized", "effort": "high", "max_tokens": 4096, "capabilities": ["reasoning"]},
+        "builder": {"model": "claude-opus-5-5", "privacy": "anonymized", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"],
+                    "fallback": [{"model": "openai-gpt-61-sol", "privacy": "anonymized", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"]}]},
+        "critic": {"model": "openai-gpt-6-luna", "privacy": "anonymized", "effort": "high", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "repair": {"model": "claude-opus-5-5", "privacy": "anonymized", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "tier-best-anon-argon",
+      "label": "Best (Gemini Argon candidate)",
+      "tier": "best",
+      "required_privacy": "any",
+      "notes": "Second non-private frontier candidate; Argon exposes no effort control, so effort is omitted rather than invented.",
+      "stages": {
+        "front": {"model": "gemini-4-argon", "privacy": "anonymized", "max_tokens": 4096, "capabilities": []},
+        "builder": {"model": "gemini-4-argon", "privacy": "anonymized", "max_tokens": 8192, "capabilities": [],
+                    "fallback": [{"model": "openai-gpt-61-sol", "privacy": "anonymized", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"]}]},
+        "critic": {"model": "openai-gpt-6-luna", "privacy": "anonymized", "effort": "high", "max_tokens": 2048, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "tier-best-private",
+      "label": "Best private (DeepSeek + GLM Flash)",
+      "tier": "best-private",
+      "required_privacy": "private",
+      "notes": "Every stage including critic, vision and fallbacks stays private; GLM 5.3 Flash replaces timeout-heavy GLM 5.3 per operator instruction.",
+      "stages": {
+        "front": {"model": "deepseek-v4-pro-0813", "privacy": "private", "effort": "high", "max_tokens": 4096, "capabilities": ["reasoning"]},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": [],
+                    "fallback": [{"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}]},
+        "critic": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning", "vision"]},
+        "repair": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []},
+        "vision": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 1024, "capabilities": ["reasoning", "vision"]}
+      }
+    },
+    {
+      "id": "tier-best-private-deepseek",
+      "label": "Best private (DeepSeek only)",
+      "tier": "best-private",
+      "required_privacy": "private",
+      "notes": "Single-family private candidate so a provider-specific failure is visible.",
+      "stages": {
+        "front": {"model": "deepseek-v4-pro", "privacy": "private", "effort": "high", "max_tokens": 4096, "capabilities": ["reasoning"]},
+        "builder": {"model": "deepseek-v4-pro-0813", "privacy": "private", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"],
+                    "fallback": [{"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}]},
+        "critic": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "repair": {"model": "deepseek-v4-pro-0813", "privacy": "private", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "tier-best-private-glm",
+      "label": "Best private (GLM 5.3 Flash)",
+      "tier": "best-private",
+      "required_privacy": "private",
+      "notes": "GLM-5.3-Flash across front/builder/critic/repair/vision after GLM-5.3 was cancelled for timeouts.",
+      "stages": {
+        "front": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 4096, "capabilities": []},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []},
+        "critic": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 2048, "capabilities": ["vision"]},
+        "repair": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []},
+        "vision": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 1024, "capabilities": ["vision"]}
+      }
+    },
+    {
+      "id": "tier-best-private-grok",
+      "label": "Best private (Grok vision candidate)",
+      "tier": "best-private",
+      "required_privacy": "private",
+      "notes": "Grok 4.6 is private in this catalog and supports vision; effort has no 'none' option so 'low' is the floor.",
+      "stages": {
+        "front": {"model": "grok-4-6", "privacy": "private", "effort": "low", "max_tokens": 4096, "capabilities": ["reasoning"]},
+        "builder": {"model": "grok-4-6", "privacy": "private", "effort": "low", "max_tokens": 8192, "capabilities": ["reasoning"]},
+        "critic": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "vision": {"model": "grok-4-6", "privacy": "private", "effort": "low", "max_tokens": 1024, "capabilities": ["reasoning", "vision"]}
+      }
+    },
+    {
+      "id": "tier-fast-anon",
+      "label": "Fast (low-latency front + builder)",
+      "tier": "fast",
+      "required_privacy": "any",
+      "notes": "Front and builder on the same fast low-cost model; effort none to keep thinking tokens down.",
+      "stages": {
+        "front": {"model": "openai-gpt-6-luna", "privacy": "anonymized", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "openai-gpt-6-luna", "privacy": "anonymized", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"],
+                    "fallback": [{"model": "gemini-3-5-flash-lite", "privacy": "anonymized", "max_tokens": 8192, "capabilities": []}]},
+        "critic": {"model": "openai-gpt-6-luna", "privacy": "anonymized", "effort": "none", "max_tokens": 1024, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "tier-fast-private",
+      "label": "Fast private (DeepSeek flash + GLM flash)",
+      "tier": "fast",
+      "required_privacy": "private",
+      "notes": "Latency-first private candidate with a private vision reader.",
+      "stages": {
+        "front": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": [],
+                    "fallback": [{"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}]},
+        "critic": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 1024, "capabilities": ["reasoning"]},
+        "vision": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 1024, "capabilities": ["reasoning", "vision"]}
+      }
+    },
+    {
+      "id": "tier-cheap-anon",
+      "label": "Cheap (Mercury 3)",
+      "tier": "cheap",
+      "required_privacy": "any",
+      "notes": "Cheapest anonymised candidate; no vision, so no vision stage.",
+      "stages": {
+        "front": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "tier-cheap-private",
+      "label": "Cheap private (DeepSeek V4 Flash)",
+      "tier": "cheap",
+      "required_privacy": "private",
+      "notes": "The non-fast DeepSeek flash SKU is far cheaper than the -fast one; compare cost per accepted figure, not list price alone.",
+      "stages": {
+        "front": {"model": "deepseek-v4-flash-0731", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "deepseek-v4-flash-0731", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"],
+                    "fallback": [{"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}]}
+      }
+    },
+    {
+      "id": "ab-mercury-builder-nocritic",
+      "label": "A/B: Mercury 3 builder, no critic",
+      "tier": "cheap",
+      "required_privacy": "any",
+      "notes": "Controlled half of the critic pair: identical to ab-mercury-builder-argon-critic except that no critic stage exists. Public fixtures only.",
+      "stages": {
+        "front": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "ab-mercury-builder-argon-critic",
+      "label": "A/B: Mercury 3 builder + deliberate Gemini 4 Argon critic",
+      "tier": "cheap",
+      "required_privacy": "any",
+      "notes": "Same front and builder as ab-mercury-builder-nocritic; the only difference is a deliberate out-of-family critic (gemini-4-argon) so critic value is measured, not assumed.",
+      "stages": {
+        "front": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]},
+        "critic": {"model": "gemini-4-argon", "privacy": "anonymized", "max_tokens": 2048, "capabilities": []}
+      }
+    },
+    {
+      "id": "ab-private-flash-builder-nocritic",
+      "label": "A/B private: DeepSeek Flash builder, no critic",
+      "tier": "cheap",
+      "required_privacy": "private",
+      "notes": "Private half of a matched critic pair; every stage stays private.",
+      "stages": {
+        "front": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "deepseek-v4-flash-0731", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "ab-private-flash-builder-critic",
+      "label": "A/B private: DeepSeek Flash builder + GLM Flash critic",
+      "tier": "cheap",
+      "required_privacy": "private",
+      "notes": "Same front and builder as ab-private-flash-builder-nocritic plus a private out-of-family critic (z-ai-glm-5-3-flash; replaces timeout-heavy z-ai-glm-5-3).",
+      "stages": {
+        "front": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "deepseek-v4-flash-0731", "privacy": "private", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]},
+        "critic": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 2048, "capabilities": []}
+      }
+    },
+    {
+      "id": "ab-private-glm-builder-nocritic",
+      "label": "A/B private: GLM Flash builder, no critic",
+      "tier": "fast",
+      "required_privacy": "private",
+      "notes": "Second matched private pair, no critic; uses z-ai-glm-5-3-flash after z-ai-glm-5-3 was cancelled for timeouts.",
+      "stages": {
+        "front": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 2048, "capabilities": []},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []}
+      }
+    },
+    {
+      "id": "ab-private-glm-builder-critic",
+      "label": "A/B private: GLM Flash builder + DeepSeek critic",
+      "tier": "fast",
+      "required_privacy": "private",
+      "notes": "Same front and builder as ab-private-glm-builder-nocritic plus a private out-of-family critic (deepseek-v4-1-flash-1017).",
+      "stages": {
+        "front": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 2048, "capabilities": []},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []},
+        "critic": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "mix-argon-front-mercury-builder",
+      "label": "Mixed: Argon front + Mercury builder",
+      "tier": "fast",
+      "required_privacy": "any",
+      "notes": "Cross-family front/builder combo: strong planner, cheap fast builder. Public fixtures only.",
+      "stages": {
+        "front": {"model": "gemini-4-argon", "privacy": "anonymized", "max_tokens": 4096, "capabilities": []},
+        "builder": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "mix-mercury-front-argon-builder",
+      "label": "Mixed: Mercury front + Argon builder",
+      "tier": "fast",
+      "required_privacy": "any",
+      "notes": "Mirror of mix-argon-front-mercury-builder: isolates whether front or builder strength carries the result.",
+      "stages": {
+        "front": {"model": "mercury-3", "privacy": "anonymized", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "gemini-4-argon", "privacy": "anonymized", "max_tokens": 8192, "capabilities": []}
+      }
+    },
+    {
+      "id": "mix-glm-front-deepseek-builder",
+      "label": "Mixed private: GLM Flash front + DeepSeek Pro builder",
+      "tier": "fast",
+      "required_privacy": "private",
+      "notes": "Private cross-family combo; uses z-ai-glm-5-3-flash front after z-ai-glm-5-3 was cancelled for timeouts.",
+      "stages": {
+        "front": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 2048, "capabilities": []},
+        "builder": {"model": "deepseek-v4-pro-0813", "privacy": "private", "effort": "high", "max_tokens": 8192, "capabilities": ["reasoning"]}
+      }
+    },
+    {
+      "id": "mix-deepseek-front-glm-builder",
+      "label": "Mixed private: DeepSeek front + GLM Flash builder",
+      "tier": "cheap",
+      "required_privacy": "private",
+      "notes": "Private mirror of the cross-family combo with the cheaper GLM flash builder.",
+      "stages": {
+        "front": {"model": "deepseek-v4-1-flash-1017", "privacy": "private", "effort": "none", "max_tokens": 2048, "capabilities": ["reasoning"]},
+        "builder": {"model": "z-ai-glm-5-3-flash", "privacy": "private", "max_tokens": 8192, "capabilities": []}
+      }
+    }
+  ]
+}

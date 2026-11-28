@@ -1,0 +1,68 @@
+{
+  "canvas": {
+    "width": 1080,
+    "height": 560
+  },
+  "elements": [
+    {
+      "type": "box",
+      "id": "source",
+      "x": -420,
+      "y": 0,
+      "w": 160,
+      "h": 80,
+      "text": "Laser source",
+      "color": "#F0E442"
+    },
+    {
+      "type": "box",
+      "id": "splitter",
+      "x": -120,
+      "y": 0,
+      "w": 180,
+      "h": 80,
+      "text": "Ideal 50:50 splitter",
+      "color": "#0072B2"
+    },
+    {
+      "type": "box",
+      "id": "detector_a",
+      "x": 220,
+      "y": -160,
+      "w": 170,
+      "h": 80,
+      "text": "Detector A",
+      "color": "#009E73"
+    },
+    {
+      "type": "box",
+      "id": "detector_b",
+      "x": 220,
+      "y": 160,
+      "w": 170,
+      "h": 80,
+      "text": "Detector B",
+      "color": "#009E73"
+    }
+  ],
+  "connections": [
+    {
+      "from": "source",
+      "to": "splitter",
+      "style": "arrow",
+      "label": "input beam"
+    },
+    {
+      "from": "splitter",
+      "to": "detector_a",
+      "style": "arrow",
+      "label": "50% of input power"
+    },
+    {
+      "from": "splitter",
+      "to": "detector_b",
+      "style": "arrow",
+      "label": "50% of input power"
+    }
+  ]
+}

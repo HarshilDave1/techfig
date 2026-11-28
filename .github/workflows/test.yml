@@ -28,7 +28,7 @@ jobs:
         python -m pip install ".[dev,interactive]"
     - name: Lint with ruff
       run: |
-        python -m ruff check techfig
+        python -m ruff check scintillate techfig
     - name: Test with pytest
       run: |
         python -m pytest tests/

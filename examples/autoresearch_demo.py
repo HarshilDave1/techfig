@@ -26,8 +26,8 @@ from typing import Any, Dict, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from techfig.engines.geo_linter import lint_spec, snap_to_grid, align_rows_and_cols  # noqa: E402
-from techfig.engines.sketch_interpreter import render_from_spec  # noqa: E402
+from scintillate.engines.geo_linter import lint_spec, snap_to_grid, align_rows_and_cols  # noqa: E402
+from scintillate.engines.sketch_interpreter import render_from_spec  # noqa: E402
 
 OUT_BASE = ROOT / "output" / "autoresearch"
 
@@ -362,7 +362,7 @@ class LocalResearchLoop:
 # ══════════════════════════════════════════════════════════════════════════════
 
 def main():
-    parser = argparse.ArgumentParser(description="TechFig Autoresearch Demo")
+    parser = argparse.ArgumentParser(description="Scintillate Autoresearch Demo")
     parser.add_argument(
         "--mode", choices=["geo_only", "agent"], default="geo_only",
         help="geo_only: fully offline rule-based; agent: agent acts as visual critic",
@@ -379,7 +379,7 @@ def main():
     scenarios = SCENARIOS if args.scenario == "all" else {args.scenario: SCENARIOS[args.scenario]}
 
     print("=" * 60)
-    print("  TechFig Autoresearch Demo")
+    print("  Scintillate Autoresearch Demo")
     print(f"  Mode: {args.mode}   Rounds: {args.rounds}")
     print("=" * 60)
 

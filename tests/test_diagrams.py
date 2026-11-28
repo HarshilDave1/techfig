@@ -1,8 +1,24 @@
 """Test the diagram engine by generating sample SVGs."""
 import os
 import pytest
-from techfig.engines.diagrams import create_flowchart, create_diagram
-from techfig.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_flowchart, create_diagram
+from scintillate.utils.svg_builder import SVGBuilder
+
+
+def test_whole_field_numeric_text_binding_renders(tmp_path):
+    """A box whose text is a whole-field numeric binding must not crash drawsvg."""
+    from scintillate.engines.sketch_interpreter import render_from_spec
+
+    spec = {
+        "params": [{"name": "v", "min": 0, "max": 1, "step": 0.1, "value": 0.5}],
+        "elements": [{"type": "box", "id": "b1", "x": 0, "y": 0, "w": 80, "h": 40, "text": "{{v}}"}],
+        "connections": [],
+    }
+    out = tmp_path / "numeric_text.svg"
+    render_from_spec(spec, str(out))
+    assert out.is_file()
+    svg = out.read_text(encoding="utf-8")
+    assert "0.5" in svg
 
 
 def test_create_basic_flowchart(tmp_path):
@@ -86,8 +102,8 @@ def test_custom_dimensions(tmp_path):
 
 def test_component_rendering(tmp_path):
     """Test that registered components can be rendered as nodes."""
-    from techfig.components import get_registry
-    from techfig.components.standard import load_standard_components
+    from scintillate.components import get_registry
+    from scintillate.components.standard import load_standard_components
     
     load_standard_components(get_registry())
     
@@ -167,7 +183,7 @@ def test_create_diagram_callout(tmp_path):
 
 def test_svgbuilder_legend_basic(tmp_path):
     """SVGBuilder.add_legend renders a bordered panel with swatch+label rows."""
-    from techfig.utils.svg_builder import SVGBuilder
+    from scintillate.utils.svg_builder import SVGBuilder
 
     b = SVGBuilder(400, 300)
     b.add_legend(
@@ -196,7 +212,7 @@ def test_svgbuilder_legend_basic(tmp_path):
 
 def test_svgbuilder_legend_circle_swatch(tmp_path):
     """Per-entry swatch_shape='circle' renders a <circle> swatch."""
-    from techfig.utils.svg_builder import SVGBuilder
+    from scintillate.utils.svg_builder import SVGBuilder
 
     b = SVGBuilder(400, 300)
     b.add_legend(
@@ -216,7 +232,7 @@ def test_svgbuilder_legend_circle_swatch(tmp_path):
 
 def test_svgbuilder_legend_no_title(tmp_path):
     """A legend without a title still renders entries."""
-    from techfig.utils.svg_builder import SVGBuilder
+    from scintillate.utils.svg_builder import SVGBuilder
 
     b = SVGBuilder(400, 300)
     b.add_legend(
@@ -232,7 +248,7 @@ def test_svgbuilder_legend_no_title(tmp_path):
 
 def test_svgbuilder_legend_dashed_border(tmp_path):
     """stroke_dash on the legend panel border is honoured."""
-    from techfig.utils.svg_builder import SVGBuilder
+    from scintillate.utils.svg_builder import SVGBuilder
 
     b = SVGBuilder(400, 300)
     b.add_legend(
@@ -248,7 +264,7 @@ def test_svgbuilder_legend_dashed_border(tmp_path):
 
 def test_svgbuilder_legend_connection(tmp_path):
     """A legend registered with an id can be the endpoint of a connection."""
-    from techfig.utils.svg_builder import SVGBuilder
+    from scintillate.utils.svg_builder import SVGBuilder
 
     b = SVGBuilder(400, 300)
     b.add_box(0, 0, 60, 40, text="Src", element_id="src")
@@ -263,7 +279,7 @@ def test_svgbuilder_legend_connection(tmp_path):
 
 def test_diagram_legend_element(tmp_path):
     """create_diagram accepts a 'legend' element type and renders it."""
-    from techfig.engines.diagrams import create_diagram
+    from scintillate.engines.diagrams import create_diagram
 
     elements = [
         {"type": "box", "id": "b1", "x": -200, "y": 0, "text": "Data"},
@@ -291,7 +307,7 @@ def test_diagram_legend_element(tmp_path):
 
 def test_diagram_legend_default_size(tmp_path):
     """A legend element with no w/h uses sensible defaults and still renders."""
-    from techfig.engines.diagrams import create_diagram
+    from scintillate.engines.diagrams import create_diagram
 
     elements = [
         {
@@ -306,7 +322,7 @@ def test_diagram_legend_default_size(tmp_path):
 
 def test_diagram_legend_in_schema_enum():
     """The sketch interpreter schema should list 'legend' in the element type enum."""
-    from techfig.engines.sketch_interpreter import DIAGRAM_SCHEMA, SKETCH_PROMPT
+    from scintillate.engines.sketch_interpreter import DIAGRAM_SCHEMA, SKETCH_PROMPT
 
     el_props = DIAGRAM_SCHEMA["properties"]["elements"]["items"]["properties"]
     assert "legend" in el_props["type"]["enum"]

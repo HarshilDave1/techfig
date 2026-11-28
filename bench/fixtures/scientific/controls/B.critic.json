@@ -1,0 +1,24 @@
+{
+  "status": "issues",
+  "summary": "The reflection figure is missing its normal and both rays point the wrong way.",
+  "findings": [
+    {
+      "id": "f1",
+      "severity": "blocking",
+      "issue": "The normal is missing: there is no perpendicular reference line through the incidence point.",
+      "evidence": "No element represents the normal."
+    },
+    {
+      "id": "f2",
+      "severity": "blocking",
+      "issue": "The incident arrow is reversed: its arrowhead points away from the incidence point.",
+      "evidence": "The incident arrow head is at (-180,-180), not at (0,0)."
+    },
+    {
+      "id": "f3",
+      "severity": "blocking",
+      "issue": "The reflected arrow is reversed: its tail is not at the incidence point.",
+      "evidence": "The reflected arrow runs from (-180,180) to (0,0)."
+    }
+  ]
+}

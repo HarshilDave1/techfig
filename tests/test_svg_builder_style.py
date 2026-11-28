@@ -8,7 +8,7 @@ Covers the fix from t_8e506a23 (merge: named-preset resolution):
 - Bare style_config dicts (no "name" key) must keep working (backward compat).
 - Override dicts passed alongside {"name": ...} must merge on top of the preset.
 """
-from techfig.utils.svg_builder import SVGBuilder
+from scintillate.utils.svg_builder import SVGBuilder
 
 
 def test_named_preset_strips_name_key():

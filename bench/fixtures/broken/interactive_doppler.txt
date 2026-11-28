@@ -1,0 +1,26 @@
+```file:model.py
+def f_observed(f_src, v_src, v_obs, c):
+    return f_src * (c + v_obs) / (c - v_src)
+
+
+def shift_percent(f_src, v_src, v_obs, c):
+    return 0.0
+```
+
+```file:spec.json
+{
+  "canvas": {"width": 1000, "height": 560},
+  "params": [
+    {"name": "f_src", "min": 100, "max": 2000, "step": 1, "value": 440, "label": "Source frequency", "unit": "Hz"},
+    {"name": "v_src", "min": -100, "max": 100, "step": 1, "value": 30, "label": "Source velocity", "unit": "m/s"},
+    {"name": "v_obs", "min": -100, "max": 100, "step": 1, "value": 0, "label": "Observer velocity", "unit": "m/s"}
+  ],
+  "model": {"file": "model.py"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -240, "text": "Doppler Effect", "font_size": 20},
+    {"type": "circle", "id": "source", "x": -240, "y": -20, "r": 14, "text": "S", "color": "#EB6834", "fill_opacity": 1.0},
+    {"type": "circle", "id": "observer", "x": -40, "y": -20, "r": 14, "text": "O", "color": "#1BAF7A", "fill_opacity": 1.0},
+    {"type": "circle", "id": "wf1", "x": -240, "y": -20, "r": 60, "color": "#2A78D6", "fill_opacity": 0.0}
+  ]
+}
+```

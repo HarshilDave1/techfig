@@ -1,0 +1,16 @@
+{
+  "goal": "Show an ideal lossless 50:50 optical beam splitter feeding two detectors.",
+  "constraints": [
+    "Exactly four boxes with IDs source, splitter, detector_a, detector_b.",
+    "Topology source -> splitter with separate splitter -> detector_a and splitter -> detector_b branches.",
+    "Label each output branch 50% of input power exactly once."
+  ],
+  "domain_notes": [
+    "Lossless and ideal are explicit assumptions; do not add measured losses."
+  ],
+  "done_when": [
+    "The figure is a fork, not a serial chain, and both branch fractions are visible without duplicate labels."
+  ],
+  "needs_clarification": false,
+  "reply": "The idealized assumptions and output fractions are explicit."
+}

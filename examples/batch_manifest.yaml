@@ -1,5 +1,5 @@
 # Batch generation manifest example
-# Run with: techfig batch --input examples/batch_manifest.yaml
+# Run with: scintillate batch --input examples/batch_manifest.yaml
 
 output_dir: ./output
 style: nature

@@ -1,7 +1,7 @@
 import pytest
 import json
 from unittest.mock import patch, MagicMock
-from techfig.engines.animations import create_animation, DiagramScene
+from scintillate.engines.animations import create_animation, DiagramScene
 
 # We use mocking extensively here because Manim relies on
 # heavy system dependencies (Cairo, FFMPEG) and we want these
@@ -24,7 +24,7 @@ def test_scene_initialization(sample_spec):
     scene = DiagramScene(sample_spec)
     assert scene.spec == sample_spec
 
-@patch("techfig.engines.animations.DiagramScene")
+@patch("scintillate.engines.animations.DiagramScene")
 def test_create_animation_mocked(mock_scene_class, sample_spec, tmp_path):
     mock_scene_instance = MagicMock()
     mock_scene_class.return_value = mock_scene_instance

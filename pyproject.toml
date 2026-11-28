@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "techfig"
-version = "1.0.1"
-description = "CLI toolkit for scientists to create publication-quality figures, editable SVG diagrams, and PowerPoint presentations."
+name = "scintillate"
+version = "1.1.0"
+description = "Scintillate: CLI toolkit for scientists to create publication-quality figures, editable SVG diagrams, and PowerPoint presentations."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -52,9 +52,11 @@ dev = [
     "pytest-cov>=4.0",
     "ruff>=0.4",
 ]
-all = ["techfig[web,genai,interactive,dev]"]
+all = ["scintillate[web,genai,interactive,dev]"]
 
 [project.scripts]
+scintillate = "scintillate.cli:main"
+# Legacy command name: prints a DeprecationWarning, then runs the same CLI.
 techfig = "techfig.cli:main"
 
 [project.urls]
@@ -66,6 +68,11 @@ line-length = 100
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+# Both top-level packages ship: the engine and the one-release `techfig` shim
+# that re-exports it so existing imports keep working.
+packages = ["scintillate", "techfig"]
 
 [tool.hatch.build.targets.sdist]
 exclude = [

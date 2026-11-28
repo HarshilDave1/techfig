@@ -1,4 +1,4 @@
-"""Benchmark diagram generator exercising new techfig features.
+"""Benchmark diagram generator exercising new scintillate features.
 
 This script demonstrates the features that are NOT reachable through the JSON
 spec format alone:
@@ -24,9 +24,9 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 import drawsvg as draw  # noqa: E402
 
-from techfig.utils.svg_builder import SVGBuilder  # noqa: E402
-from techfig.styles.presets import get_style  # noqa: E402
-from techfig.engines.equations import render_equation  # noqa: E402
+from scintillate.utils.svg_builder import SVGBuilder  # noqa: E402
+from scintillate.styles.presets import get_style  # noqa: E402
+from scintillate.engines.equations import render_equation  # noqa: E402
 
 
 def build_defs_benchmark(output_path: str) -> str:

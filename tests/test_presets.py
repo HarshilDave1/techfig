@@ -1,7 +1,7 @@
 """Test the style presets module."""
 import pytest
 import warnings
-from techfig.styles.presets import get_style, get_available_styles, load_custom_style
+from scintillate.styles.presets import get_style, get_available_styles, load_custom_style
 
 
 def test_get_available_styles():

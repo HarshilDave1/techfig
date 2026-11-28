@@ -1,0 +1,19 @@
+{
+  "canvas": {"width": 900, "height": 520},
+  "style": {"name": "nature"},
+  "elements": [
+    {"type": "text", "id": "title", "x": 0, "y": -200, "text": "Photolithography process flow", "font_size": 22},
+    {"type": "box", "id": "clean", "x": -350, "y": 0, "w": 150, "h": 80, "text": "Substrate clean", "color": "#2a78d6", "fill_opacity": 0.15},
+    {"type": "box", "id": "coat", "x": -175, "y": 0, "w": 150, "h": 80, "text": "Photoresist spin-coat", "color": "#2a78d6", "fill_opacity": 0.15},
+    {"type": "box", "id": "expose", "x": 0, "y": 0, "w": 150, "h": 80, "text": "UV exposure through mask", "color": "#eb6834", "fill_opacity": 0.15},
+    {"type": "box", "id": "develop", "x": 175, "y": 0, "w": 150, "h": 80, "text": "Development", "color": "#2a78d6", "fill_opacity": 0.15},
+    {"type": "box", "id": "etch", "x": 350, "y": 0, "w": 150, "h": 80, "text": "Etch", "color": "#eb6834", "fill_opacity": 0.15},
+    {"type": "text", "id": "key", "x": 0, "y": 170, "text": "Blue: wet chemistry      Orange: optical", "font_size": 14}
+  ],
+  "connections": [
+    {"from": "clean", "to": "coat", "style": "arrow"},
+    {"from": "coat", "to": "expose", "style": "arrow"},
+    {"from": "expose", "to": "develop", "style": "arrow"},
+    {"from": "develop", "to": "etch", "style": "arrow"}
+  ]
+}

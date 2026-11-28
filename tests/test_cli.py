@@ -4,7 +4,7 @@ import json
 
 def run_cli(args):
     return subprocess.run(
-        [sys.executable, "-m", "techfig.cli"] + args,
+        [sys.executable, "-m", "scintillate.cli"] + args,
         capture_output=True,
         text=True,
     )
@@ -12,7 +12,7 @@ def run_cli(args):
 def test_cli_help():
     res = run_cli(["--help"])
     assert res.returncode == 0
-    assert "TechFig: Technical Graphic Generator for Scientists" in res.stdout
+    assert "Scintillate: Technical Graphic Generator for Scientists" in res.stdout
 
 def test_cli_subcommands_help():
     subcommands = [

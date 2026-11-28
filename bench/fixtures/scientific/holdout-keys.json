@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "review_policy": "Holdout and challenge answer keys. Read by the deterministic checks and the integration tests only. Never included in a builder prompt, a demonstration, or a repair message.",
+  "reflection": {
+    "required_ids": ["mirror", "normal", "incident", "reflected", "theta_i", "theta_r"],
+    "mirror": "vertical line through (0,0)",
+    "normal": "horizontal line through (0,0), perpendicular to the mirror",
+    "incident": "arrow head at the incidence point (0,0), from the x<0 half-space",
+    "reflected": "arrow tail at the incidence point (0,0), staying in the same x<0 half-space",
+    "angles_deg": 45,
+    "transmission_allowed": false
+  },
+  "heat": {
+    "required_ids": ["hot", "cold"],
+    "temperatures": {"hot": "373 K", "cold": "273 K"},
+    "edges": [["hot", "cold", "Q"]],
+    "external_work_allowed": false
+  },
+  "detector": {
+    "required_ids": ["light", "photodiode", "tia", "adc"],
+    "edges": [["light", "photodiode", ""], ["photodiode", "tia", "photocurrent"], ["tia", "adc", "voltage"]],
+    "bypass_or_reversed_edges_allowed": false
+  },
+  "splitter": {
+    "required_ids": ["source", "splitter", "detector_a", "detector_b"],
+    "edges": [["source", "splitter", ""], ["splitter", "detector_a", "50%"], ["splitter", "detector_b", "50%"]],
+    "serial_chain_allowed": false,
+    "standalone_fraction_labels_allowed": false
+  }
+}

@@ -5,8 +5,8 @@ Covers SVGBuilder.add_plot and the create_diagram ``plot`` element type.
 import os
 import pytest
 
-from techfig.engines.diagrams import create_diagram
-from techfig.utils.svg_builder import SVGBuilder
+from scintillate.engines.diagrams import create_diagram
+from scintillate.utils.svg_builder import SVGBuilder
 
 
 # Reusable inline dataset so tests don't depend on a file path.
